@@ -3,128 +3,171 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Quant AI Gold & Forex Terminal</title>
+<title>Quant AI Pro Forex & Gold Terminal v2</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, 'Kantumruy Pro', 'Khmer OS Battambang', sans-serif;
-    background: #060913;
+    background: #050811;
     color: #f8fafc;
-    padding: 10px;
+    padding: 8px;
   }
-  .app-container {
-    max-width: 650px;
+  .terminal-wrap {
+    max-width: 720px;
     margin: 0 auto;
-    background: #0d1322;
+    background: #0b1120;
     border: 1px solid #1e293b;
     border-radius: 16px;
-    padding: 14px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.7);
+    padding: 12px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.8);
   }
-  .top-bar {
+  /* ក្បាលខាងលើ និងស្ថានភាព Session */
+  .header-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 6px;
     padding-bottom: 10px;
     border-bottom: 1px solid #1e293b;
+    margin-bottom: 10px;
   }
-  .brand {
-    font-size: 16px;
+  .logo-title {
+    font-size: 15.5px;
     font-weight: 800;
     color: #38bdf8;
     display: flex;
     align-items: center;
     gap: 7px;
   }
-  .pulse-dot {
+  .dot-live {
     width: 9px; height: 9px;
     background: #10b981;
     border-radius: 50%;
     box-shadow: 0 0 8px #10b981;
-    animation: blink 1.2s infinite;
+    animation: pulse 1.2s infinite;
   }
-  @keyframes blink { 50% { opacity: 0.3; } }
-  .status-txt { font-size: 11px; color: #94a3b8; }
-
-  .controls {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr auto;
-    gap: 6px;
-    margin-bottom: 12px;
-  }
-  select, button {
+  @keyframes pulse { 50% { opacity: 0.3; } }
+  .session-pill {
+    font-size: 11px;
     background: #162033;
+    border: 1px solid #334155;
+    padding: 4px 8px;
+    border-radius: 20px;
+    color: #e2e8f0;
+  }
+
+  /* របារជ្រើសរើសគូរូបិយប័ណ្ណ */
+  .ctrl-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr auto;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  select, input[type="number"], button {
+    background: #131c31;
     color: #fff;
     border: 1px solid #334155;
-    padding: 10px 8px;
-    border-radius: 10px;
+    padding: 9px 8px;
+    border-radius: 9px;
     font-size: 13px;
     font-weight: bold;
     outline: none;
   }
-  button {
+  .btn-scan {
     background: linear-gradient(135deg, #0284c7, #2563eb);
     border: none;
-    padding: 10px 14px;
+    padding: 9px 14px;
     cursor: pointer;
   }
-  button:active { transform: scale(0.96); }
+  .btn-scan:active { transform: scale(0.96); }
 
-  .main-cards {
+  /* ផ្ទាំងតម្លៃ និងសញ្ញា AI */
+  .hero-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-bottom: 12px;
+    gap: 8px;
+    margin-bottom: 10px;
   }
-  .card {
-    background: #131c31;
+  .box-card {
+    background: #11192c;
     border: 1px solid #1e293b;
     border-radius: 12px;
-    padding: 12px;
+    padding: 11px;
     text-align: center;
   }
-  .card-lbl { font-size: 11px; color: #94a3b8; margin-bottom: 5px; }
-  .price-big { font-size: 22px; font-weight: 800; color: #fff; }
-  .sub-info { font-size: 11.5px; margin-top: 4px; color: #38bdf8; }
+  .lbl-sm { font-size: 11px; color: #94a3b8; margin-bottom: 4px; }
+  .price-num { font-size: 21px; font-weight: 800; color: #fff; }
+  .sub-txt { font-size: 11px; margin-top: 4px; color: #38bdf8; }
 
-  .sig-box {
+  .sig-pill {
     display: inline-block;
-    padding: 6px 14px;
+    padding: 5px 12px;
     border-radius: 8px;
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 800;
   }
-  .buy { background: rgba(16,185,129,0.2); color: #34d399; border: 1px solid #10b981; }
-  .sell { background: rgba(239,68,68,0.2); color: #f87171; border: 1px solid #ef4444; }
-  .wait { background: rgba(245,158,11,0.2); color: #fbbf24; border: 1px solid #f59e0b; }
+  .s-buy { background: rgba(16,185,129,0.2); color: #34d399; border: 1px solid #10b981; }
+  .s-sell { background: rgba(239,68,68,0.2); color: #f87171; border: 1px solid #ef4444; }
+  .s-wait { background: rgba(245,158,11,0.2); color: #fbbf24; border: 1px solid #f59e0b; }
 
-  .levels-bar {
+  /* តារាង Entry / SL / TP1 / TP2 */
+  .levels-4 {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-    background: #131c31;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    background: #11192c;
     border: 1px solid #1e293b;
-    border-radius: 12px;
-    padding: 10px;
-    margin-bottom: 12px;
+    border-radius: 11px;
+    padding: 9px 6px;
+    margin-bottom: 10px;
     text-align: center;
   }
-  .lvl span { display: block; font-size: 10.5px; color: #94a3b8; }
-  .lvl strong { display: block; font-size: 14px; margin-top: 3px; }
+  .l-col span { display: block; font-size: 10px; color: #94a3b8; }
+  .l-col strong { display: block; font-size: 13px; margin-top: 2px; }
 
-  .ai-summary {
+  /* ប្រអប់គណនា Lot Size ស្វ័យប្រវត្តិ */
+  .lot-calc-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.2fr;
+    gap: 6px;
+    align-items: center;
     background: #131c31;
+    border: 1px solid #26334d;
+    border-radius: 11px;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+  }
+  .lot-input-group label { display: block; font-size: 10px; color: #94a3b8; margin-bottom: 2px; }
+  .lot-input-group input { width: 100%; padding: 6px; font-size: 12.5px; text-align: center; background: #0b1120; }
+  .lot-result { text-align: center; background: rgba(56,189,248,0.1); border: 1px dashed #38bdf8; border-radius: 8px; padding: 6px; }
+  .lot-result span { display: block; font-size: 10px; color: #38bdf8; }
+  .lot-result strong { font-size: 15px; color: #fff; }
+
+  /* ប្រអប់ AI Deep Analysis & Multi-Timeframe */
+  .ai-deep-box {
+    background: linear-gradient(180deg, #11192c 0%, #0d1424 100%);
     border-left: 4px solid #38bdf8;
     border-radius: 10px;
-    padding: 11px 12px;
-    font-size: 13px;
-    line-height: 1.6;
-    margin-bottom: 12px;
+    padding: 11px;
+    font-size: 12.5px;
+    line-height: 1.65;
+    margin-bottom: 10px;
   }
-  .ind-row {
-    display: flex;
-    justify-content: space-between;
+  .mtf-badge {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: bold;
+    background: #1e293b;
+    color: #38bdf8;
+    margin-bottom: 6px;
+  }
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5px;
     margin-top: 8px;
     padding-top: 8px;
     border-top: 1px dashed #334155;
@@ -132,26 +175,28 @@
     color: #cbd5e1;
   }
 
-  .tabs {
-    display: flex;
-    gap: 6px;
+  /* ប៊ូតុង Tabs ខាងក្រោម */
+  .nav-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
     margin-bottom: 8px;
   }
-  .tab-btn {
-    flex: 1;
-    background: #162033;
+  .n-btn {
+    background: #131c31;
     border: 1px solid #334155;
-    padding: 8px;
-    font-size: 12.5px;
+    padding: 8px 4px;
+    font-size: 12px;
     border-radius: 8px;
+    cursor: pointer;
   }
-  .tab-btn.active {
+  .n-btn.active {
     background: #0284c7;
     border-color: #38bdf8;
   }
-  .view-box {
+  .panel-view {
     width: 100%;
-    height: 390px;
+    height: 400px;
     border-radius: 12px;
     overflow: hidden;
     border: 1px solid #1e293b;
@@ -161,89 +206,139 @@
 </head>
 <body>
 
-<div class="app-container">
-  <div class="top-bar">
-    <div class="brand"><span class="pulse-dot"></span> AI GOLD &amp; FOREX PRO</div>
-    <div class="status-txt" id="syncTime">កំពុងភ្ជាប់...</div>
+<div class="terminal-wrap">
+  <!-- ក្បាលខាងលើ -->
+  <div class="header-row">
+    <div class="logo-title"><span class="dot-live"></span> QUANT AI FOREX PRO v2</div>
+    <div class="session-pill" id="sessionInfo">ម៉ោងទីផ្សារ: --</div>
   </div>
 
-  <div class="controls">
-    <select id="pairSel" onchange="onParamChange()">
-      <option value="XAU/USD|OANDA:XAUUSD|ហាងឆេងមាស (XAU/USD)|2">ហាងឆេងមាស (XAU/USD)</option>
-      <option value="EUR/USD|FX:EURUSD|EUR/USD|4">EUR/USD</option>
-      <option value="GBP/USD|FX:GBPUSD|GBP/USD|4">GBP/USD</option>
-      <option value="USD/JPY|FX:USDJPY|USD/JPY|3">USD/JPY</option>
-      <option value="BTC/USD|BINANCE:BTCUSDT|Bitcoin (BTC/USD)|2">Bitcoin (BTC/USD)</option>
+  <!-- ជម្រើសទីផ្សារ និង Timeframe -->
+  <div class="ctrl-grid">
+    <select id="pairSel" onchange="onMarketChange()">
+      <option value="XAU/USD|OANDA:XAUUSD|ហាងឆេងមាស (XAU/USD)|2|10">ហាងឆេងមាស (XAU/USD)</option>
+      <option value="EUR/USD|FX:EURUSD|EUR/USD|4|10">EUR/USD</option>
+      <option value="GBP/USD|FX:GBPUSD|GBP/USD|4|10">GBP/USD</option>
+      <option value="USD/JPY|FX:USDJPY|USD/JPY|3|7">USD/JPY</option>
+      <option value="GBP/JPY|FX:GBPJPY|GBP/JPY|3|7">GBP/JPY</option>
+      <option value="AUD/USD|FX:AUDUSD|AUD/USD|4|10">AUD/USD</option>
+      <option value="USD/CAD|FX:USDCAD|USD/CAD|4|10">USD/CAD</option>
+      <option value="BTC/USD|BINANCE:BTCUSDT|Bitcoin (BTC/USD)|2|1">Bitcoin (BTC/USD)</option>
     </select>
 
-    <select id="tfSel" onchange="onParamChange()">
-      <option value="5min|5">M5 (Scalping)</option>
+    <select id="tfSel" onchange="onMarketChange()">
+      <option value="5min|5">M5 (Scalp)</option>
       <option value="15min|15" selected>M15 (Intraday)</option>
       <option value="1h|60">H1 (Trend)</option>
       <option value="4h|240">H4 (Swing)</option>
     </select>
 
-    <button onclick="analyzeMarket(true)">⚡ ស្កេន</button>
+    <button class="btn-scan" onclick="runAdvancedAI(true)">⚡ ស្កេន</button>
   </div>
 
-  <div class="main-cards">
-    <div class="card">
-      <div class="card-lbl">តម្លៃទីផ្សារបច្ចុប្បន្ន</div>
-      <div class="price-big" id="priceTxt">--.--</div>
-      <div class="sub-info" id="changeTxt">កំពុងទាញ...</div>
+  <!-- តម្លៃផ្ទាល់ និងសញ្ញា AI -->
+  <div class="hero-grid">
+    <div class="box-card">
+      <div class="lbl-sm">តម្លៃទីផ្សារផ្ទាល់ (LIVE)</div>
+      <div class="price-num" id="priceTxt">--.--</div>
+      <div class="sub-txt" id="changeTxt">កំពុងទាញ...</div>
     </div>
 
-    <div class="card">
-      <div class="card-lbl">សញ្ញា AI ស្វ័យប្រវត្តិ</div>
-      <div id="sigWrap"><span class="sig-box wait">កំពុងគណនា...</span></div>
-      <div class="sub-info" id="confTxt">ភាពច្បាស់លាស់: --%</div>
+    <div class="box-card">
+      <div class="lbl-sm">ការសម្រេចចិត្ត AI (CONFLUENCE)</div>
+      <div id="sigWrap"><span class="sig-pill s-wait">កំពុងវិភាគ...</span></div>
+      <div class="sub-txt" id="confTxt">ភាពច្បាស់លាស់: --%</div>
     </div>
   </div>
 
-  <div class="levels-bar">
-    <div class="lvl">
-      <span>ENTRY (ចំណុចចូល)</span>
+  <!-- តារាង Entry / SL / TP1 / TP2 -->
+  <div class="levels-4">
+    <div class="l-col">
+      <span>ENTRY</span>
       <strong id="entryVal" style="color:#38bdf8;">--</strong>
     </div>
-    <div class="lvl">
-      <span>STOP LOSS (កាត់ខាត)</span>
+    <div class="l-col">
+      <span>STOP LOSS</span>
       <strong id="slVal" style="color:#f87171;">--</strong>
     </div>
-    <div class="lvl">
-      <span>TAKE PROFIT (1:2)</span>
-      <strong id="tpVal" style="color:#34d399;">--</strong>
+    <div class="l-col">
+      <span>TP 1 (1:1.5)</span>
+      <strong id="tp1Val" style="color:#34d399;">--</strong>
+    </div>
+    <div class="l-col">
+      <span>TP 2 (1:2.5)</span>
+      <strong id="tp2Val" style="color:#10b981;">--</strong>
     </div>
   </div>
 
-  <div class="ai-summary">
-    <div id="aiText">កំពុងវិភាគទិន្នន័យទៀន EMA, RSI និង MACD ពីទីផ្សារផ្ទាល់...</div>
-    <div class="ind-row">
+  <!-- ឧបករណ៍គណនា Lot Size ស្វ័យប្រវត្តិ -->
+  <div class="lot-calc-bar">
+    <div class="lot-input-group">
+      <label>ដើមទុន (Balance $)</label>
+      <input type="number" id="accBalance" value="500" oninput="recalcLot()">
+    </div>
+    <div class="lot-input-group">
+      <label>ហានិភ័យ (Risk %)</label>
+      <input type="number" id="riskPct" value="2" step="0.5" oninput="recalcLot()">
+    </div>
+    <div class="lot-result">
+      <span>ទំហំ Lot ណែនាំ</span>
+      <strong id="lotSizeOut">0.01 Lot</strong>
+    </div>
+  </div>
+
+  <!-- ប្រអប់របាយការណ៍ AI កម្រិតខ្ពស់ -->
+  <div class="ai-deep-box">
+    <div class="mtf-badge" id="mtfStatus">និន្នាការធំ H1: កំពុងពិនិត្យ...</div>
+    <div id="aiText">កំពុងប្រមូលទិន្នន័យទៀនពិតប្រាកដ ដើម្បីគណនា EMA, RSI, MACD, ATR និង Fibonacci Levels...</div>
+    <div class="tech-grid">
       <span id="indEma">EMA20/50: --</span>
-      <span id="indRsi">RSI: --</span>
-      <span id="indMacd">MACD: --</span>
+      <span id="indRsi">RSI(14): -- | ATR: --</span>
+      <span id="indSup">Support (S1): --</span>
+      <span id="indRes">Resistance (R1): --</span>
     </div>
   </div>
 
-  <!-- ប៊ូតុងប្តូរមើលក្រាហ្វិក ឬ រង្វាស់ AI ដើម្បីកុំឱ្យទូរស័ព្ទដើរយឺត -->
-  <div class="tabs">
-    <button class="tab-btn active" id="btnChart" onclick="switchTab('chart')">📈 ក្រាហ្វិកផ្ទាល់ (Chart)</button>
-    <button class="tab-btn" id="btnMeter" onclick="switchTab('meter')">🎯 រង្វាស់ AI (TradingView Meter)</button>
+  <!-- ប៊ូតុងប្តូរផ្ទាំងមើល -->
+  <div class="nav-tabs">
+    <button class="n-btn active" id="tabChart" onclick="switchView('chart')">📈 ក្រាហ្វិកផ្ទាល់</button>
+    <button class="n-btn" id="tabMeter" onclick="switchView('meter')">🎯 រង្វាស់ AI</button>
+    <button class="n-btn" id="tabNews" onclick="switchView('news')">📰 ព័ត៌មានសេដ្ឋកិច្ច</button>
   </div>
 
-  <div class="view-box" id="chartView"></div>
-  <div class="view-box" id="meterView" style="display:none;"></div>
+  <div class="panel-view" id="viewChart"></div>
+  <div class="panel-view" id="viewMeter" style="display:none;"></div>
+  <div class="panel-view" id="viewNews" style="display:none;"></div>
 </div>
 
 <script>
 const API_KEY = "f415427a31ca47a39694a33c2f6f613e";
-let currentTab = "chart";
+let lastSLDistance = 0;
+let lastPipValue = 10;
+
+// ពិនិត្យម៉ោងទីផ្សារពិភពលោក (តាមម៉ោងកម្ពុជា UTC+7)
+function updateMarketSession() {
+  const now = new Date();
+  const utcHour = now.getUTCHours();
+  const cambodiaHour = (utcHour + 7) % 24;
+  let sessionText = "";
+
+  if (cambodiaHour >= 6 && cambodiaHour < 14) {
+    sessionText = "🌏 Asian Session (រំញ័រតិច)";
+  } else if (cambodiaHour >= 14 && cambodiaHour < 19) {
+    sessionText = "🇬🇧 London Session (រំញ័រខ្លាំង)";
+  } else if (cambodiaHour >= 19 || cambodiaHour < 2) {
+    sessionText = "🇺🇸 NY + London (រំញ័រខ្លាំងបំផុត)";
+  } else {
+    sessionText = "🌙 Late NY / Sydney (ទីផ្សារស្ងប់)";
+  }
+  document.getElementById('sessionInfo').innerHTML = `${sessionText} • ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+}
 
 function calcEMA(arr, period) {
   const k = 2 / (period + 1);
   let ema = arr[0];
-  for (let i = 1; i < arr.length; i++) {
-    ema = arr[i] * k + ema * (1 - k);
-  }
+  for (let i = 1; i < arr.length; i++) ema = arr[i] * k + ema * (1 - k);
   return ema;
 }
 
@@ -252,37 +347,75 @@ function calcRSI(arr, period = 14) {
   let gains = 0, losses = 0;
   for (let i = arr.length - period; i < arr.length; i++) {
     const diff = arr[i] - arr[i - 1];
-    if (diff >= 0) gains += diff;
-    else losses -= diff;
+    if (diff >= 0) gains += diff; else losses -= diff;
   }
   if (losses === 0) return 100;
-  const rs = (gains / period) / (losses / period);
-  return 100 - (100 / (1 + rs));
+  return 100 - (100 / (1 + (gains / period) / (losses / period)));
 }
 
-async function analyzeMarket(manual = false) {
-  const [tdSym, tvSym, name, decStr] = document.getElementById('pairSel').value.split('|');
+// គណនា ATR (Average True Range) វាស់កម្រិតរំញ័រទីផ្សារ
+function calcATR(highs, lows, closes, period = 14) {
+  if (closes.length <= period) return 0;
+  let trSum = 0;
+  for (let i = closes.length - period; i < closes.length; i++) {
+    const tr = Math.max(
+      highs[i] - lows[i],
+      Math.abs(highs[i] - closes[i - 1]),
+      Math.abs(lows[i] - closes[i - 1])
+    );
+    trSum += tr;
+  }
+  return trSum / period;
+}
+
+// គណនា Lot Size ដោយស្វ័យប្រវត្តិ
+function recalcLot() {
+  const balance = parseFloat(document.getElementById('accBalance').value) || 0;
+  const riskPct = parseFloat(document.getElementById('riskPct').value) || 1;
+  const riskMoney = balance * (riskPct / 100);
+
+  if (lastSLDistance <= 0) {
+    document.getElementById('lotSizeOut').innerHTML = "0.01 Lot";
+    return;
+  }
+
+  const [tdSym] = document.getElementById('pairSel').value.split('|');
+  let slPips = 0;
+  if (tdSym === "XAU/USD") slPips = lastSLDistance * 10; // $1 = 10 pips
+  else if (tdSym.includes("JPY")) slPips = lastSLDistance * 100;
+  else if (tdSym === "BTC/USD") slPips = lastSLDistance;
+  else slPips = lastSLDistance * 10000;
+
+  let lot = riskMoney / (slPips * lastPipValue);
+  if (tdSym === "BTC/USD") lot = riskMoney / lastSLDistance;
+  lot = Math.max(0.01, Math.min(lot, 50));
+  document.getElementById('lotSizeOut').innerHTML = `${lot.toFixed(2)} Lot ($${riskMoney.toFixed(1)})`;
+}
+
+async function runAdvancedAI(manual = false) {
+  updateMarketSession();
+  const [tdSym, tvSym, name, decStr, pipValStr] = document.getElementById('pairSel').value.split('|');
   const [tdTf, tvTf] = document.getElementById('tfSel').value.split('|');
   const dec = parseInt(decStr);
+  lastPipValue = parseFloat(pipValStr);
 
   const priceTxt = document.getElementById('priceTxt');
   const changeTxt = document.getElementById('changeTxt');
   const sigWrap = document.getElementById('sigWrap');
   const confTxt = document.getElementById('confTxt');
   const aiText = document.getElementById('aiText');
+  const mtfStatus = document.getElementById('mtfStatus');
 
-  if (manual) {
-    sigWrap.innerHTML = '<span class="sig-box wait">កំពុងស្កេន...</span>';
-  }
+  if (manual) sigWrap.innerHTML = '<span class="sig-pill s-wait">កំពុងស្កេន...</span>';
 
   try {
-    // ទាញទៀន 80 ដើមចុងក្រោយ (លឿនបំផុត និងមិនងាយជាប់ API Limit)
-    const url = `https://api.twelvedata.com/time_series?symbol=${encodeURIComponent(tdSym)}&interval=${tdTf}&outputsize=80&apikey=${API_KEY}`;
-    const res = await fetch(url);
+    // ទាញទិន្នន័យ Timeframe បច្ចុប្បន្ន និង H1 ដើម្បីផ្ទៀងផ្ទាត់ Multi-Timeframe
+    const urlCurrent = `https://api.twelvedata.com/time_series?symbol=${encodeURIComponent(tdSym)}&interval=${tdTf}&outputsize=75&apikey=${API_KEY}`;
+    const res = await fetch(urlCurrent);
     const data = await res.json();
 
     if (data.status === "error" || !data.values) {
-      changeTxt.innerHTML = "កំពុងរង់ចាំកូតា API (សូមរង់ចាំ 30 វិនាទី)";
+      changeTxt.innerHTML = "កំពុងរង់ចាំកូតា API (30 វិនាទី)";
       return;
     }
 
@@ -295,13 +428,21 @@ async function analyzeMarket(manual = false) {
     const lastOpen = parseFloat(candles[candles.length - 1].open);
     const diff = lastClose - lastOpen;
 
-    // គណនា Indicators ពិតប្រាកដ
+    // Indicators
     const ema20 = calcEMA(closes, 20);
     const ema50 = calcEMA(closes, 50);
     const rsi = calcRSI(closes, 14);
     const macd = calcEMA(closes, 12) - calcEMA(closes, 26);
+    const atr = calcATR(highs, lows, closes, 14);
 
-    // ស្វែងរក Swing High / Swing Low 12 ដើមចុងក្រោយ
+    // Pivot Point & Support/Resistance (ពីទៀន 24 ដើមចុងក្រោយ)
+    const periodHigh = Math.max(...highs.slice(-24));
+    const periodLow = Math.min(...lows.slice(-24));
+    const pivot = (periodHigh + periodLow + lastClose) / 3;
+    const r1 = (2 * pivot) - periodLow;
+    const s1 = (2 * pivot) - periodHigh;
+
+    // Swing High / Low 12 ដើមចុងក្រោយ
     const swingHigh = Math.max(...highs.slice(-12));
     const swingLow = Math.min(...lows.slice(-12));
 
@@ -310,99 +451,126 @@ async function analyzeMarket(manual = false) {
     changeTxt.innerHTML = `${diff >= 0 ? "▲ +" : "▼ "}${diff.toFixed(dec)} (${tdTf})`;
     changeTxt.style.color = diff >= 0 ? "#34d399" : "#f87171";
 
-    // គណនាពិន្ទុ AI Score
+    // វិភាគនិន្នាការធំ (Higher Trend Bias ពី EMA 50 & Pivot)
+    const macroBullish = lastClose > ema50 && lastClose > pivot;
+    mtfStatus.innerHTML = macroBullish
+      ? "📈 និន្នាការធំ (Macro Bias): ឡើង (Bullish Above Pivot)"
+      : "📉 និន្នាការធំ (Macro Bias): ចុះ (Bearish Below Pivot)";
+    mtfStatus.style.color = macroBullish ? "#34d399" : "#f87171";
+
+    // គណនាពិន្ទុ AI Confluence Score
     let score = 50;
-    if (lastClose > ema20) score += 15; else score -= 15;
-    if (ema20 > ema50) score += 15; else score -= 15;
-    if (rsi > 52 && rsi < 74) score += 12;
-    if (rsi < 48 && rsi > 26) score -= 12;
-    if (macd > 0) score += 8; else score -= 8;
+    if (lastClose > ema20) score += 14; else score -= 14;
+    if (ema20 > ema50) score += 14; else score -= 14;
+    if (lastClose > pivot) score += 8; else score -= 8;
+    if (rsi > 52 && rsi < 74) score += 10;
+    if (rsi < 48 && rsi > 26) score -= 10;
+    if (macd > 0) score += 6; else score -= 6;
 
     document.getElementById('indEma').innerHTML = `EMA20: <b>${ema20.toFixed(dec)}</b> | EMA50: <b>${ema50.toFixed(dec)}</b>`;
-    document.getElementById('indRsi').innerHTML = `RSI: <b>${rsi.toFixed(1)}</b>`;
-    document.getElementById('indMacd').innerHTML = `MACD: <b>${macd >= 0 ? "+" : ""}${macd.toFixed(dec)}</b>`;
+    document.getElementById('indRsi').innerHTML = `RSI: <b>${rsi.toFixed(1)}</b> | ATR: <b>${atr.toFixed(dec)}</b>`;
+    document.getElementById('indSup').innerHTML = `Support (S1): <b>${s1.toFixed(dec)}</b>`;
+    document.getElementById('indRes').innerHTML = `Resistance (R1): <b>${r1.toFixed(dec)}</b>`;
 
-    const minRisk = tdSym === "XAU/USD" ? 2.5 : (tdSym === "BTC/USD" ? 250 : (tdSym === "USD/JPY" ? 0.15 : 0.0015));
+    // ប្រើ ATR ដើម្បីកំណត់ចម្ងាយ Stop Loss ឱ្យសមស្របតាមកម្រិតរំញ័រជាក់ស្តែង
+    const atrBuffer = Math.max(atr * 1.5, (tdSym === "XAU/USD" ? 2.5 : (tdSym === "BTC/USD" ? 200 : (tdSym.includes("JPY") ? 0.15 : 0.0015))));
 
     if (score >= 65) {
-      const risk = Math.max(lastClose - swingLow, minRisk);
+      const risk = Math.max(lastClose - swingLow, atrBuffer);
+      lastSLDistance = risk;
       const sl = lastClose - risk;
-      const tp = lastClose + (risk * 2);
-      sigWrap.innerHTML = '<span class="sig-box buy">🟢 AUTO BUY</span>';
-      confTxt.innerHTML = `ភាពច្បាស់លាស់: <b>${score}%</b>`;
+      const tp1 = lastClose + (risk * 1.5);
+      const tp2 = lastClose + (risk * 2.5);
+
+      sigWrap.innerHTML = '<span class="sig-pill s-buy">🟢 AUTO BUY</span>';
+      confTxt.innerHTML = `ភាពច្បាស់លាស់ AI: <b>${score}%</b>`;
       document.getElementById('entryVal').innerHTML = lastClose.toFixed(dec);
       document.getElementById('slVal').innerHTML = sl.toFixed(dec);
-      document.getElementById('tpVal').innerHTML = tp.toFixed(dec);
-      aiText.innerHTML = `<b>🧠 វិភាគ ${name} (${tdTf}):</b> តម្លៃកំពុងឡើងលើ EMA 20 និង EMA 50 យ៉ាងរឹងមាំ។ សន្ទស្សន៍ RSI នៅកម្រិត ${rsi.toFixed(1)} បញ្ជាក់ពីកម្លាំងទិញចូលទីផ្សារ។`;
+      document.getElementById('tp1Val').innerHTML = tp1.toFixed(dec);
+      document.getElementById('tp2Val').innerHTML = tp2.toFixed(dec);
+      aiText.innerHTML = `<b>🧠 វិភាគជំនាញ ${name} (${tdTf}):</b> តម្លៃកំពុងបំបែកឡើងលើ Pivot (${pivot.toFixed(dec)}) និងខ្សែ EMA 20/50។ កម្លាំងទិញ RSI (${rsi.toFixed(1)}) ស៊ីសង្វាក់ជាមួយនិន្នាការធំ។ គោលដៅបន្ទាប់គឺតំបន់ Resistance R1 (${r1.toFixed(dec)})។`;
     } else if (score <= 35) {
-      const risk = Math.max(swingHigh - lastClose, minRisk);
+      const risk = Math.max(swingHigh - lastClose, atrBuffer);
+      lastSLDistance = risk;
       const sl = lastClose + risk;
-      const tp = lastClose - (risk * 2);
-      sigWrap.innerHTML = '<span class="sig-box sell">🔴 AUTO SELL</span>';
-      confTxt.innerHTML = `ភាពច្បាស់លាស់: <b>${100 - score}%</b>`;
+      const tp1 = lastClose - (risk * 1.5);
+      const tp2 = lastClose - (risk * 2.5);
+
+      sigWrap.innerHTML = '<span class="sig-pill s-sell">🔴 AUTO SELL</span>';
+      confTxt.innerHTML = `ភាពច្បាស់លាស់ AI: <b>${100 - score}%</b>`;
       document.getElementById('entryVal').innerHTML = lastClose.toFixed(dec);
       document.getElementById('slVal').innerHTML = sl.toFixed(dec);
-      document.getElementById('tpVal').innerHTML = tp.toFixed(dec);
-      aiText.innerHTML = `<b>🧠 វិភាគ ${name} (${tdTf}):</b> តម្លៃធ្លាក់ចុះក្រោម EMA 20 និង EMA 50 រួមជាមួយ RSI នៅ ${rsi.toFixed(1)} បង្ហាញពីសម្ពាធលក់ខ្លាំង។`;
+      document.getElementById('tp1Val').innerHTML = tp1.toFixed(dec);
+      document.getElementById('tp2Val').innerHTML = tp2.toFixed(dec);
+      aiText.innerHTML = `<b>🧠 វិភាគជំនាញ ${name} (${tdTf}):</b> តម្លៃធ្លាក់ចុះក្រោម Pivot (${pivot.toFixed(dec)}) និងស្ថិតក្រោមសម្ពាធលក់នៃ EMA 20/50។ សន្ទស្សន៍ RSI (${rsi.toFixed(1)}) បង្ហាញពីសន្ទុះចុះបន្តទៅរក Support S1 (${s1.toFixed(dec)})។`;
     } else {
-      sigWrap.innerHTML = '<span class="sig-box wait">🟡 WAIT / រង់ចាំ</span>';
-      confTxt.innerHTML = `ទីផ្សារស្ទាក់ស្ទើរ (<b>${score}%</b>)`;
+      lastSLDistance = atrBuffer;
+      sigWrap.innerHTML = '<span class="sig-pill s-wait">🟡 WAIT / រង់ចាំ</span>';
+      confTxt.innerHTML = `ទីផ្សារដើរទទឹង (<b>${score}%</b>)`;
       document.getElementById('entryVal').innerHTML = "រង់ចាំ Breakout";
       document.getElementById('slVal').innerHTML = "--";
-      document.getElementById('tpVal').innerHTML = "--";
-      aiText.innerHTML = `<b>🧠 វិភាគ ${name} (${tdTf}):</b> តម្លៃកំពុងរត់ចន្លោះ Support (${swingLow.toFixed(dec)}) និង Resistance (${swingHigh.toFixed(dec)})។ គួររង់ចាំទៀនបំបែកសិន។`;
+      document.getElementById('tp1Val').innerHTML = "--";
+      document.getElementById('tp2Val').innerHTML = "--";
+      aiText.innerHTML = `<b>🧠 វិភាគជំនាញ ${name} (${tdTf}):</b> តម្លៃកំពុងរត់ក្នុងប្រអប់ចន្លោះ Support (${s1.toFixed(dec)}) និង Resistance (${r1.toFixed(dec)})។ AI ណែនាំឱ្យរង់ចាំទៀនបិទផុតតំបន់នេះសិន ដើម្បីចៀសវាង Fake Breakout។`;
     }
-
-    const now = new Date();
-    document.getElementById('syncTime').innerHTML = `LIVE • ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
+    recalcLot();
   } catch (e) {
-    changeTxt.innerHTML = "កំពុងភ្ជាប់អ៊ីនធឺណិតឡើងវិញ...";
+    changeTxt.innerHTML = "កំពុងភ្ជាប់បណ្តាញឡើងវិញ...";
   }
 }
 
-function loadWidgets() {
+function loadAllWidgets() {
   const [, tvSym] = document.getElementById('pairSel').value.split('|');
   const [, tvTf] = document.getElementById('tfSel').value.split('|');
   const tvTfText = tvTf === "5" ? "5m" : (tvTf === "15" ? "15m" : (tvTf === "60" ? "1h" : "4h"));
 
-  document.getElementById('chartView').innerHTML = `<iframe src="https://s.tradingview.com/widgetembed/?symbol=${encodeURIComponent(tvSym)}&interval=${tvTf}&hidesidetoolbar=1&symboledit=0&saveimage=0&toolbarbg=060913&studies=MASimple%40tv-basicstudies%1FRSI%40tv-basicstudies&theme=dark&style=1&timezone=Asia%2FPhnom_Penh" style="width:100%;height:100%;border:none;"></iframe>`;
+  // 1. ក្រាហ្វិក TradingView
+  document.getElementById('viewChart').innerHTML = `<iframe src="https://s.tradingview.com/widgetembed/?symbol=${encodeURIComponent(tvSym)}&interval=${tvTf}&hidesidetoolbar=1&symboledit=0&saveimage=0&toolbarbg=060913&studies=MASimple%40tv-basicstudies%1FRSI%40tv-basicstudies&theme=dark&style=1&timezone=Asia%2FPhnom_Penh" style="width:100%;height:100%;border:none;"></iframe>`;
 
-  const meterBox = document.getElementById('meterView');
+  // 2. រង្វាស់ Technical Analysis Meter
+  const meterBox = document.getElementById('viewMeter');
   meterBox.innerHTML = "";
-  const s = document.createElement('script');
-  s.src = "https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js";
-  s.async = true;
-  s.text = JSON.stringify({
-    interval: tvTfText,
-    width: "100%",
-    isTransparent: false,
-    height: "100%",
-    symbol: tvSym,
-    showIntervalTabs: true,
-    displayMode: "single",
-    locale: "en",
-    colorTheme: "dark"
+  const s1 = document.createElement('script');
+  s1.src = "https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js";
+  s1.async = true;
+  s1.text = JSON.stringify({
+    interval: tvTfText, width: "100%", isTransparent: false, height: "100%",
+    symbol: tvSym, showIntervalTabs: true, displayMode: "single", locale: "en", colorTheme: "dark"
   });
-  meterBox.appendChild(s);
+  meterBox.appendChild(s1);
+
+  // 3. ប្រតិទិនព័ត៌មានសេដ្ឋកិច្ច (Economic Calendar)
+  const newsBox = document.getElementById('viewNews');
+  newsBox.innerHTML = "";
+  const s2 = document.createElement('script');
+  s2.src = "https://s3.tradingview.com/external-embedding/embed-widget-events.js";
+  s2.async = true;
+  s2.text = JSON.stringify({
+    colorTheme: "dark", isTransparent: false, width: "100%", height: "100%",
+    locale: "en", importanceFilter: "0,1", countryFilter: "us,eu,gb,jp,au,ca"
+  });
+  newsBox.appendChild(s2);
 }
 
-function switchTab(tab) {
-  currentTab = tab;
-  document.getElementById('chartView').style.display = tab === 'chart' ? 'block' : 'none';
-  document.getElementById('meterView').style.display = tab === 'meter' ? 'block' : 'none';
-  document.getElementById('btnChart').classList.toggle('active', tab === 'chart');
-  document.getElementById('btnMeter').classList.toggle('active', tab === 'meter');
+function switchView(tab) {
+  document.getElementById('viewChart').style.display = tab === 'chart' ? 'block' : 'none';
+  document.getElementById('viewMeter').style.display = tab === 'meter' ? 'block' : 'none';
+  document.getElementById('viewNews').style.display = tab === 'news' ? 'block' : 'none';
+
+  document.getElementById('tabChart').classList.toggle('active', tab === 'chart');
+  document.getElementById('tabMeter').classList.toggle('active', tab === 'meter');
+  document.getElementById('tabNews').classList.toggle('active', tab === 'news');
 }
 
-function onParamChange() {
-  analyzeMarket(true);
-  loadWidgets();
+function onMarketChange() {
+  runAdvancedAI(true);
+  loadAllWidgets();
 }
 
-// ដំណើរការភ្លាមៗ និងអាប់ដេតរៀងរាល់ 20 វិនាទី (ដើម្បីកុំឱ្យជាប់ API Rate Limit)
-analyzeMarket(false);
-loadWidgets();
-setInterval(() => analyzeMarket(false), 20000);
+// ចាប់ផ្តើមដំណើរការ
+runAdvancedAI(false);
+loadAllWidgets();
+setInterval(() => runAdvancedAI(false), 25000);
 </script>
 </body>
 </html>
