@@ -309,14 +309,45 @@
     </div>
   </div>
 
-  <!-- ផ្ទាំងកំណត់ Groq AI & Telegram -->
+  <!-- ផ្ទាំងកំណត់   <!-- ផ្ទាំងកំណត់ Groq AI & Telegram -->
   <div class="settings-drawer" id="settingsBox">
     <h4>⚙️ ភ្ជាប់ AI ជាន់ទី ៤ (Groq Llama-3 70B) &amp; Telegram Alert</h4>
     <div class="set-grid">
       <input type="text" id="groqKeyInput" placeholder="Groq API Key (ឥតគិតថ្លៃពី console.groq.com)">
-      <input type="text" id="tgTokenInput" placeholder="Telegram Bot Token">
-      <input type="text" id="tgChatInput" placeholder="Telegram Chat ID">
-      <button class="save-cfg" onclick="saveSettings()">💾 រក្សាទុកការកំណត់</button>
+      <input type="text" id="tgTokenInput" placeholder="Telegram Bot Token (ឧទាហរណ៍: 7123456:AAH...)">
+      <input type="text" id="tgChatInput" placeholder="Telegram Chat ID (លេខសុទ្ធ ឧទាហរណ៍: 123456789)">
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px;">
+        <button class="save-cfg" onclick="saveSettings()">💾 រក្សាទុក</button>
+        <button class="save-cfg" style="background:#38bdf8;" onclick="testTelegramNow()">📨 តេស្ត Telegram</button>
+      <async function testTelegramNow() {
+  const token = document.getElementById('tgTokenInput').value.trim();
+  const chatId = document.getElementById('tgChatInput').value.trim();
+  if (!token || !chatId) {
+    alert("⚠️ សូមបំពេញ Bot Token និង Chat ID ជាមុនសិន!");
+    return;
+  }
+  localStorage.setItem('tg_token', token);
+  localStorage.setItem('tg_chat', chatId);
+  try {
+    const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: chatId,
+        text: "✅ <b>ជោគជ័យ!</b> ប្រព័ន្ធ QUANT AI PRO v6.0 បានភ្ជាប់ជាមួយ Telegram របស់អ្នករួចរាល់ហើយ!",
+        parse_mode: 'HTML'
+      })
+    });
+    const data = await res.json();
+    if (data.ok) {
+      alert("🎉 ផ្ញើសារជោគជ័យ! សូមពិនិត្យមើលក្នុង Telegram របស់អ្នក។");
+    } else {
+      alert("❌ បរាជ័យ៖ " + data.description + "\n(សូមពិនិត្យ Bot Token, Chat ID ឬចុច Start ក្នុង Bot)");
+    }
+  } catch (e) {
+    alert("❌ មានបញ្ហាអ៊ីនធឺណិត មិនអាចភ្ជាប់ទៅ Telegram បានទេ។");
+  }
+}
     </div>
   </div>
 
