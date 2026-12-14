@@ -3,23 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>QUANT AI ULTRA v7.5 - Live Candle Real-Time Engine</title>
+<title>QUANT AI APEX v8.0 - Beyond-Pro Crazii Terminal</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, 'Kantumruy Pro', 'Khmer OS Battambang', sans-serif;
-    background: #020409;
+    background: #020408;
     color: #f8fafc;
     padding: 8px;
-  }
-  .ultra-wrap {
-    max-width: 780px;
+  }ម
+  .apex-wrap {
+    max-width: 800px;
     margin: 0 auto;
-    background: #080d19;
+    background: #070b14;
     border: 1px solid #1e293b;
     border-radius: 16px;
     padding: 13px;
-    box-shadow: 0 20px 55px rgba(0,0,0,0.95);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.95);
   }
   .top-bar {
     display: flex;
@@ -31,10 +31,10 @@
     border-bottom: 1px solid #1e293b;
     margin-bottom: 11px;
   }
-  .brand-ultra {
+  .brand-apex {
     font-size: 14.5px;
     font-weight: 900;
-    background: linear-gradient(90deg, #38bdf8, #818cf8);
+    background: linear-gradient(90deg, #38bdf8, #a855f7);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     display: flex;
@@ -45,7 +45,7 @@
     width: 9px; height: 9px;
     background: #10b981;
     border-radius: 50%;
-    box-shadow: 0 0 10px #10b981;
+    box-shadow: 0 0 12px #10b981;
     animation: pulse 1s infinite;
   }
   @keyframes pulse { 50% { opacity: 0.2; } }
@@ -112,11 +112,11 @@
     outline: none;
   }
   .btn-turbo {
-    background: linear-gradient(135deg, #0284c7, #4f46e5);
+    background: linear-gradient(135deg, #0284c7, #7c3aed);
     border: none;
     padding: 10px 15px;
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    box-shadow: 0 4px 14px rgba(124, 58, 237, 0.4);
   }
   .btn-turbo:active { transform: scale(0.96); }
 
@@ -142,7 +142,7 @@
     color: #34d399;
   }
 
-  /* ផ្ទាំងតម្លៃ និងសញ្ញា Ultra */
+  /* ផ្ទាំងតម្លៃ និងសញ្ញា APEX */
   .hero-panel {
     background: linear-gradient(180deg, #111827 0%, #0a0f1c 100%);
     border: 1px solid #1e293b;
@@ -161,7 +161,7 @@
   .num-big { font-size: 29px; font-weight: 900; letter-spacing: 0.5px; }
   .num-diff { font-size: 12px; font-weight: bold; }
 
-  .ultra-pill {
+  .apex-pill {
     display: inline-block;
     padding: 8px 24px;
     border-radius: 10px;
@@ -169,9 +169,9 @@
     font-weight: 900;
     margin-bottom: 6px;
   }
-  .u-buy { background: rgba(16,185,129,0.2); color: #34d399; border: 1.5px solid #10b981; box-shadow: 0 0 22px rgba(16,185,129,0.25); }
-  .u-sell { background: rgba(239,68,68,0.2); color: #f87171; border: 1.5px solid #ef4444; box-shadow: 0 0 22px rgba(239,68,68,0.25); }
-  .u-wait { background: rgba(245,158,11,0.15); color: #fbbf24; border: 1px solid #f59e0b; }
+  .a-buy { background: rgba(16,185,129,0.2); color: #34d399; border: 1.5px solid #10b981; box-shadow: 0 0 22px rgba(16,185,129,0.3); }
+  .a-sell { background: rgba(239,68,68,0.2); color: #f87171; border: 1.5px solid #ef4444; box-shadow: 0 0 22px rgba(239,68,68,0.3); }
+  .a-wait { background: rgba(245,158,11,0.15); color: #fbbf24; border: 1px solid #f59e0b; }
 
   .conf-line { font-size: 12px; color: #94a3b8; }
 
@@ -207,7 +207,7 @@
     border-radius: 5px; position: relative; margin-bottom: 5px;
   }
   .smc-dot {
-    width: 14px; height: 14px; background: #fff; border: 3px solid #38bdf8;
+    width: 14px; height: 14px; background: #fff; border: 3px solid #a855f7;
     border-radius: 50%; position: absolute; top: -2.5px; transform: translateX(-50%);
     transition: left 0.35s ease;
   }
@@ -248,29 +248,29 @@
     color: #fff; padding: 5px; border-radius: 6px; text-align: center; font-size: 12.5px; font-weight: bold;
   }
   .l-out {
-    text-align: center; background: rgba(56,189,248,0.1);
-    border: 1px dashed #38bdf8; border-radius: 8px; padding: 5px;
+    text-align: center; background: rgba(168, 85, 247, 0.12);
+    border: 1px dashed #a855f7; border-radius: 8px; padding: 5px;
   }
-  .l-out span { display: block; font-size: 9.5px; color: #38bdf8; }
+  .l-out span { display: block; font-size: 9.5px; color: #c084fc; }
   .l-out strong { font-size: 13.5px; color: #fff; }
 
-  /* តារាងវិភាគ 10 ចំណុច Ultra Matrix */
-  .matrix-ultra {
+  /* តារាងវិភាគ 12 ចំណុច Beyond-Pro Matrix */
+  .matrix-apex {
     background: #111827;
     border: 1px solid #1e293b;
     border-radius: 11px;
     padding: 10px;
     margin-bottom: 10px;
   }
-  .mu-title { font-size: 11px; color: #38bdf8; font-weight: bold; margin-bottom: 6px; }
-  .mu-grid {
+  .ma-title { font-size: 11px; color: #c084fc; font-weight: bold; margin-bottom: 6px; }
+  .ma-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 5px;
     font-size: 11px;
   }
-  .mu-item {
-    background: #080d19;
+  .ma-item {
+    background: #070b14;
     padding: 6px 8px;
     border-radius: 6px;
     border: 1px solid #1e293b;
@@ -281,7 +281,7 @@
   /* ប្រអប់ AI Analyst */
   .ai-card {
     background: linear-gradient(180deg, #111827 0%, #0b1120 100%);
-    border-left: 4px solid #38bdf8;
+    border-left: 4px solid #a855f7;
     border-radius: 10px;
     padding: 11px;
     font-size: 12.5px;
@@ -297,17 +297,14 @@
     margin-bottom: 8px;
   }
   .ai-badge {
-    background: linear-gradient(90deg, #0284c7, #4f46e5);
+    background: linear-gradient(90deg, #0284c7, #7c3aed);
     color: #fff;
     font-size: 10px;
     font-weight: bold;
     padding: 3px 8px;
     border-radius: 5px;
   }
-  .mode-switch {
-    display: flex;
-    gap: 4px;
-  }
+  .mode-switch { display: flex; gap: 4px; }
   .m-btn {
     background: #1e293b;
     border: 1px solid #334155;
@@ -318,9 +315,9 @@
     cursor: pointer;
   }
   .m-btn.active {
-    background: #38bdf8;
-    color: #000;
-    border-color: #38bdf8;
+    background: #a855f7;
+    color: #fff;
+    border-color: #a855f7;
   }
   .push-tg-btn {
     width: 100%;
@@ -348,28 +345,56 @@
     color: #94a3b8;
   }
 
-  /* Tabs ក្រាហ្វិក & ព័ត៌មាន */
+  /* ផ្នែក Crazii.com & Live Canvas Chart */
+  .chart-header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
   .tabs-nav {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: 1fr 1fr;
     gap: 5px;
-    margin-bottom: 8px;
+    flex: 1;
   }
   .tb-btn {
     background: #111827; border: 1px solid #334155;
-    padding: 8px 4px; font-size: 11.5px; border-radius: 8px; cursor: pointer;
+    padding: 8px 6px; font-size: 11.5px; border-radius: 8px; cursor: pointer;
   }
-  .tb-btn.active { background: #0284c7; border-color: #38bdf8; }
+  .tb-btn.active { background: #7c3aed; border-color: #a855f7; }
+  .ext-crazii-btn {
+    background: #0284c7;
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-weight: bold;
+    white-space: nowrap;
+  }
   .view-frame {
-    width: 100%; height: 400px; border-radius: 12px; overflow: hidden; border: 1px solid #1e293b;
+    width: 100%;
+    height: 440px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #1e293b;
+    background: #050811;
+    position: relative;
+  }
+  canvas#liveCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
   }
 </style>
 </head>
 <body>
 
-<div class="ultra-wrap">
+<div class="apex-wrap">
   <div class="top-bar">
-    <div class="brand-ultra"><span class="live-orb"></span> QUANT AI ULTRA v7.5 (LIVE)</div>
+    <div class="brand-apex"><span class="live-orb"></span> QUANT AI APEX v8.0 (CRAZII)</div>
     <div class="top-actions">
       <span class="ses-tag" id="sesPill">ម៉ោងទីផ្សារ...</span>
       <button class="btn-cfg" onclick="toggleCfg()">⚙️ Telegram &amp; AI</button>
@@ -382,7 +407,7 @@
     <div class="cfg-inputs">
       <input type="text" id="tgTokIn" placeholder="1. Telegram Bot Token (ពី @BotFather)">
       <input type="text" id="tgIdIn" placeholder="2. Telegram Chat ID (លេខសុទ្ធ ពី @userinfobot)">
-      <input type="text" id="groqIn" placeholder="3. Groq API Key (ឥតគិតថ្លៃពី console.groq.com - ស្រេចចិត្ត)">
+      <input type="text" id="groqIn" placeholder="3. Groq API Key (ឥតគិតថ្លៃពី console.groq.com)">
       <div class="cfg-btns">
         <button class="btn-save" onclick="saveCfg()">💾 រក្សាទុក</button>
         <button class="btn-test-tg" onclick="testTelegram()">📨 តេស្ត Telegram</button>
@@ -393,23 +418,23 @@
   <!-- ជម្រើសទីផ្សារ -->
   <div class="market-bar">
     <select id="pairSel" onchange="onMarketSwitch()">
-      <option value="XAU/USD|OANDA:XAUUSD|ហាងឆេងមាស (XAU/USD)|2|10">ហាងឆេងមាស (XAU/USD)</option>
-      <option value="EUR/USD|FX:EURUSD|EUR/USD|4|10">EUR/USD</option>
-      <option value="GBP/USD|FX:GBPUSD|GBP/USD|4|10">GBP/USD</option>
-      <option value="USD/JPY|FX:USDJPY|USD/JPY|3|7">USD/JPY</option>
-      <option value="GBP/JPY|FX:GBPJPY|GBP/JPY|3|7">GBP/JPY</option>
-      <option value="AUD/USD|FX:AUDUSD|AUD/USD|4|10">AUD/USD</option>
-      <option value="BTC/USD|BINANCE:BTCUSDT|Bitcoin (BTC/USD)|2|1">Bitcoin (BTC/USD)</option>
+      <option value="XAU/USD|ហាងឆេងមាស (XAU/USD)|2|10">ហាងឆេងមាស (XAU/USD)</option>
+      <option value="EUR/USD|EUR/USD|4|10">EUR/USD</option>
+      <option value="GBP/USD|GBP/USD|4|10">GBP/USD</option>
+      <option value="USD/JPY|USD/JPY|3|7">USD/JPY</option>
+      <option value="GBP/JPY|GBP/JPY|3|7">GBP/JPY</option>
+      <option value="AUD/USD|AUD/USD|4|10">AUD/USD</option>
+      <option value="BTC/USD|Bitcoin (BTC/USD)|2|1">Bitcoin (BTC/USD)</option>
     </select>
 
     <select id="tfSel" onchange="onMarketSwitch()">
-      <option value="1min|1">M1 (Ultra Scalp)</option>
-      <option value="5min|5" selected>M5 (Fast Scalp)</option>
-      <option value="15min|15">M15 (Intraday)</option>
-      <option value="1h|60">H1 (Trend)</option>
+      <option value="1min">M1 (Ultra Scalp)</option>
+      <option value="5min" selected>M5 (Fast Scalp)</option>
+      <option value="15min">M15 (Intraday)</option>
+      <option value="1h">H1 (Trend)</option>
     </select>
 
-    <button class="btn-turbo" onclick="runUltraAI(true)">⚡ ស្កេនភ្លាម</button>
+    <button class="btn-turbo" onclick="runApexAI(true)">⚡ ស្កេន APEX</button>
   </div>
 
   <!-- ប៊ូតុងប្តូរ Live Candle vs Closed Candle -->
@@ -424,8 +449,8 @@
       <span class="num-big" id="pBig">--.--</span>
       <span class="num-diff" id="pDiff">--</span>
     </div>
-    <div id="sigPillWrap"><span class="ultra-pill u-wait">កំពុងវិភាគ Live Candle...</span></div>
-    <div class="conf-line" id="confLine">កំពុងស្កេនទៀនកំពុងរត់ផ្ទាល់ + H1 + H4 + News...</div>
+    <div id="sigPillWrap"><span class="apex-pill a-wait">កំពុងវិភាគ APEX AI...</span></div>
+    <div class="conf-line" id="confLine">កំពុងផ្ទៀងផ្ទាត់ 12 ចំណុចស្ថាប័ន + 3 Timeframes + News...</div>
   </div>
 
   <!-- របារ 4-Tier Alignment -->
@@ -440,7 +465,7 @@
   <div class="smc-box">
     <div class="smc-head">
       <span style="color:#34d399;">DISCOUNT (តំបន់ទិញ)</span>
-      <span id="pdPct" style="color:#38bdf8;">50.0%</span>
+      <span id="pdPct" style="color:#c084fc;">50.0%</span>
       <span style="color:#f87171;">PREMIUM (តំបន់លក់)</span>
     </div>
     <div class="smc-bar"><div class="smc-dot" id="pdDot" style="left:50%;"></div></div>
@@ -476,59 +501,69 @@
     </div>
   </div>
 
-  <!-- តារាងវិភាគ 10 ចំណុច Ultra Matrix -->
-  <div class="matrix-ultra">
-    <div class="mu-title">🔬 តារាងវិភាគ LIVE CANDLE &amp; SMC 10 ចំណុច (REAL-TIME MATRIX)</div>
-    <div class="mu-grid">
-      <div class="mu-item"><span>1. ទម្រង់ទៀន (PA):</span> <strong id="uPat">--</strong></div>
-      <div class="mu-item"><span>2. Smart Money (FVG):</span> <strong id="uFvg">--</strong></div>
-      <div class="mu-item"><span>3. Liquidity Sweep:</span> <strong id="uLiq">--</strong></div>
-      <div class="mu-item"><span>4. កម្លាំងនិន្នាការ (ADX):</span> <strong id="uAdx">--</strong></div>
-      <div class="mu-item"><span>5. សន្ទុះ RSI (14):</span> <strong id="uRsi">--</strong></div>
-      <div class="mu-item"><span>6. និន្នាការ EMA 200:</span> <strong id="uEma">--</strong></div>
-      <div class="mu-item"><span>7. Bollinger Squeeze:</span> <strong id="uBb">--</strong></div>
-      <div class="mu-item"><span>8. រំញ័រ ATR (14):</span> <strong id="uAtr">--</strong></div>
-      <div class="mu-item"><span>9. Support (S1):</span> <strong id="uSup">--</strong></div>
-      <div class="mu-item"><span>10. Resistance (R1):</span> <strong id="uRes">--</strong></div>
+  <!-- តារាងវិភាគ 12 ចំណុច Beyond-Pro Matrix -->
+  <div class="matrix-apex">
+    <div class="ma-title">🔬 តារាងវិភាគ BEYOND-PRO 12 ចំណុច (INSTITUTIONAL APEX MATRIX)</div>
+    <div class="ma-grid">
+      <div class="ma-item"><span>1. Market Structure:</span> <strong id="uMss">--</strong></div>
+      <div class="ma-item"><span>2. Order Block (OB):</span> <strong id="uOb">--</strong></div>
+      <div class="ma-item"><span>3. Smart Money (FVG):</span> <strong id="uFvg">--</strong></div>
+      <div class="ma-item"><span>4. Liquidity Sweep:</span> <strong id="uLiq">--</strong></div>
+      <div class="ma-item"><span>5. ទម្រង់ទៀន (PA):</span> <strong id="uPat">--</strong></div>
+      <div class="ma-item"><span>6. កម្លាំង ADX (14):</span> <strong id="uAdx">--</strong></div>
+      <div class="ma-item"><span>7. សន្ទុះ RSI (14):</span> <strong id="uRsi">--</strong></div>
+      <div class="ma-item"><span>8. និន្នាការ EMA 200:</span> <strong id="uEma">--</strong></div>
+      <div class="ma-item"><span>9. Bollinger Squeeze:</span> <strong id="uBb">--</strong></div>
+      <div class="ma-item"><span>10. រំញ័រ ATR (14):</span> <strong id="uAtr">--</strong></div>
+      <div class="ma-item"><span>11. Support (S1):</span> <strong id="uSup">--</strong></div>
+      <div class="ma-item"><span>12. Resistance (R1):</span> <strong id="uRes">--</strong></div>
     </div>
   </div>
 
-  <!-- ប្រអប់ AI Analyst (ប្តូរខ្លី / វែង និងផ្ញើ Telegram) -->
+  <!-- ប្រអប់ AI Analyst -->
   <div class="ai-card">
     <div class="ai-controls-top">
-      <span class="ai-badge" id="aiTag">🔥 LIVE CANDLE AI ENGINE</span>
+      <span class="ai-badge" id="aiTag">🚀 APEX BEYOND-PRO AI</span>
       <div class="mode-switch">
         <button class="m-btn active" id="btnShort" onclick="switchReportMode('short')">⚡ វិភាគខ្លី</button>
         <button class="m-btn" id="btnLong" onclick="switchReportMode('long')">📖 វិភាគវែងលម្អិត</button>
       </div>
     </div>
-    <div id="aiOutput">កំពុងវិភាគទៀនដែលកំពុងរត់ផ្ទាល់...</div>
+    <div id="aiOutput">កំពុងវិភាគទិន្នន័យកម្រិតស្ថាប័ន...</div>
     <button class="push-tg-btn" onclick="pushCurrentToTelegram()">📤 ផ្ញើការវិភាគនេះចូល Telegram ភ្លាមៗ</button>
     <div class="news-line" id="newsLine">📰 <strong>ព័ត៌មានទីផ្សារ៖</strong> កំពុងស្កេន...</div>
   </div>
 
-  <!-- Tabs ក្រាហ្វិក / រង្វាស់ / ប្រតិទិនព័ត៌មាន -->
-  <div class="tabs-nav">
-    <button class="tb-btn active" id="tabC" onclick="switchTab('c')">📈 ក្រាហ្វិកផ្ទាល់</button>
-    <button class="tb-btn" id="tabM" onclick="switchTab('m')">🎯 រង្វាស់ AI</button>
-    <button class="tb-btn" id="tabN" onclick="switchTab('n')">📰 ប្រតិទិនព័ត៌មាន</button>
+  <!-- ផ្នែកក្រាហ្វិក Crazii.com & Live Chart -->
+  <div class="chart-header-bar">
+    <div class="tabs-nav">
+      <button class="tb-btn active" id="tabCrazii" onclick="switchChartTab('crazii')">🌐 ក្រាហ្វិក Crazii.com</button>
+      <button class="tb-btn" id="tabLiveChart" onclick="switchChartTab('canvas')">📊 ក្រាហ្វិកផ្ទាល់ AI</button>
+    </div>
+    <a href="https://crazii.com" target="_blank" rel="noopener" class="ext-crazii-btn">↗️ បើក Crazii</a>
   </div>
 
-  <div class="view-frame" id="frmC"></div>
-  <div class="view-frame" id="frmM" style="display:none;"></div>
-  <div class="view-frame" id="frmN" style="display:none;"></div>
+  <div class="view-frame" id="frmCrazii">
+    <iframe src="https://crazii.com" style="width:100%;height:100%;border:none;" allow="fullscreen"></iframe>
+  </div>
+
+  <div class="view-frame" id="frmCanvas" style="display:none;">
+    <canvas id="liveCanvas"></canvas>
+  </div>
 </div>
 
 <script>
 const API_TD = "f415427a31ca47a39694a33c2f6f613e";
 let riskDistance = 0;
 let pipValue = 10;
-let candleMode = "live"; // លំនាំដើមគឺ Live Candle (ចេញសញ្ញាលឿនបំផុត)
+let candleMode = "live";
 let reportMode = "short";
 let shortAnalysisText = "";
 let longAnalysisText = "";
 let latestTelegramPayload = "";
 let autoSentSignature = "";
+let latestCandlesForCanvas = [];
+let latestLevelsForCanvas = {};
 
 const dataCache = {};
 
@@ -538,11 +573,19 @@ window.addEventListener('DOMContentLoaded', () => {
   document.getElementById('groqIn').value = localStorage.getItem('groq_key') || '';
 });
 
+function switchChartTab(tab) {
+  document.getElementById('frmCrazii').style.display = tab === 'crazii' ? 'block' : 'none';
+  document.getElementById('frmCanvas').style.display = tab === 'canvas' ? 'block' : 'none';
+  document.getElementById('tabCrazii').classList.toggle('active', tab === 'crazii');
+  document.getElementById('tabLiveChart').classList.toggle('active', tab === 'canvas');
+  if (tab === 'canvas') drawLiveCandlestickChart();
+}
+
 function setCandleMode(mode) {
   candleMode = mode;
   document.getElementById('modeLive').classList.toggle('active', mode === 'live');
   document.getElementById('modeClosed').classList.toggle('active', mode === 'closed');
-  runUltraAI(true);
+  runApexAI(true);
 }
 
 function toggleCfg() {
@@ -556,7 +599,7 @@ function saveCfg() {
   localStorage.setItem('groq_key', document.getElementById('groqIn').value.trim());
   alert("✅ រក្សាទុកការកំណត់រួចរាល់!");
   toggleCfg();
-  runUltraAI(true);
+  runApexAI(true);
 }
 
 async function sendTgMessage(text) {
@@ -585,9 +628,9 @@ async function testTelegram() {
   }
   localStorage.setItem('tg_token', tok);
   localStorage.setItem('tg_chat', cid);
-  const res = await sendTgMessage("✅ <b>តេស្តជោគជ័យ!</b> QUANT AI ULTRA v7.5 (Live Candle Mode) បានភ្ជាប់ជាមួយ Telegram របស់អ្នករួចរាល់ហើយ។");
+  const res = await sendTgMessage("✅ <b>តេស្តជោគជ័យ!</b> QUANT AI APEX v8.0 (Beyond-Pro Crazii Edition) បានភ្ជាប់ជាមួយ Telegram របស់អ្នករួចរាល់។");
   if (res.ok) alert("🎉 ផ្ញើសារជោគជ័យ! សូមពិនិត្យក្នុង Telegram របស់អ្នក។");
-  else alert("❌ បរាជ័យ៖ " + res.error + "\n(សូមប្រាកដថាអ្នកបានចុច /start ក្នុង Bot របស់អ្នករួចហើយ)");
+  else alert("❌ បរាជ័យ៖ " + res.error);
 }
 
 async function pushCurrentToTelegram() {
@@ -681,9 +724,32 @@ function detectLiquiditySweep(sliceArr) {
   const prevHighs = sliceArr.slice(-11, -1).map(x => x.h);
   const minL = Math.min(...prevLows);
   const maxH = Math.max(...prevHighs);
-  if (last.l < minL && last.c > minL) return "🟢 Bullish Sweep (បោសបាត)";
-  if (last.h > maxH && last.c < maxH) return "🔴 Bearish Sweep (បោសកំពូល)";
+  if (last.l < minL && last.c > minL) return "🟢 Bullish Sweep";
+  if (last.h > maxH && last.c < maxH) return "🔴 Bearish Sweep";
   return "⚪ គ្មាន Sweep";
+}
+
+function detectMarketStructure(sliceArr) {
+  const recentHigh = Math.max(...sliceArr.slice(-15, -3).map(x => x.h));
+  const recentLow = Math.min(...sliceArr.slice(-15, -3).map(x => x.l));
+  const lastClose = sliceArr[sliceArr.length - 1].c;
+  if (lastClose > recentHigh) return "🟢 Bullish BOS (បំបែកឡើង)";
+  if (lastClose < recentLow) return "🔴 Bearish BOS (បំបែកចុះ)";
+  return "🟡 Consolidation";
+}
+
+function detectOrderBlock(sliceArr, dec) {
+  for (let i = sliceArr.length - 3; i >= sliceArr.length - 12; i--) {
+    const c = sliceArr[i];
+    const next = sliceArr[i + 1];
+    if (c.c < c.o && next.c > next.o && (next.c - next.o) > Math.abs(c.c - c.o) * 1.6) {
+      return `🟢 Bull OB (${c.l.toFixed(dec)})`;
+    }
+    if (c.c > c.o && next.c < next.o && (next.o - next.c) > Math.abs(c.c - c.o) * 1.6) {
+      return `🔴 Bear OB (${c.h.toFixed(dec)})`;
+    }
+  }
+  return "⚪ មិនទាន់មាន OB ថ្មី";
 }
 
 function updateLot() {
@@ -759,7 +825,7 @@ async function askGroqDualMode(promptData) {
         messages: [
           {
             role: "system",
-            content: "អ្នកជាអ្នកជំនាញវិភាគ Forex & Gold កម្រិតស្ថាប័ន។ សូមឆ្លើយជាភាសាខ្មែរដោយបែងចែកជា 2 ផ្នែកដាច់ពីគ្នាដោយសញ្ញា ||| ៖ ផ្នែកទី 1 (មុន |||) សរសេរវិភាគខ្លីបំផុត 2 ប្រយោគសម្រាប់ Scalping។ ផ្នែកទី 2 (ក្រោយ |||) សរសេរវិភាគវែងលម្អិត 5 ប្រយោគ អំពីរចនាសម្ព័ន្ធ Live Candle/H1/H4, Smart Money, ព័ត៌មានសេដ្ឋកិច្ច និងការគ្រប់គ្រងហានិភ័យ។"
+            content: "អ្នកជាអ្នកជំនាញវិភាគ Forex & Gold កម្រិតស្ថាប័ន (Hedge Fund Quant)។ សូមឆ្លើយជាភាសាខ្មែរដោយបែងចែកជា 2 ផ្នែកដាច់ពីគ្នាដោយសញ្ញា ||| ៖ ផ្នែកទី 1 (មុន |||) សរសេរវិភាគខ្លីបំផុត 2 ប្រយោគសម្រាប់ Scalping។ ផ្នែកទី 2 (ក្រោយ |||) សរសេរវិភាគវែងលម្អិត 5 ប្រយោគ អំពីរចនាសម្ព័ន្ធ Market Structure, Order Block, H1/H4, ព័ត៌មានសេដ្ឋកិច្ច និងការគ្រប់គ្រងហានិភ័យ។"
           },
           { role: "user", content: promptData }
         ],
@@ -779,18 +845,99 @@ async function askGroqDualMode(promptData) {
   }
 }
 
-async function runUltraAI(manual = false) {
+function drawLiveCandlestickChart() {
+  const canvas = document.getElementById('liveCanvas');
+  if (!canvas || latestCandlesForCanvas.length === 0) return;
+  const rect = canvas.parentElement.getBoundingClientRect();
+  canvas.width = rect.width * 2;
+  canvas.height = rect.height * 2;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(2, 2);
+
+  const w = rect.width;
+  const h = rect.height;
+  ctx.fillStyle = "#050811";
+  ctx.fillRect(0, 0, w, h);
+
+  const data = latestCandlesForCanvas.slice(-45);
+  const highs = data.map(d => d.h);
+  const lows = data.map(d => d.l);
+  const maxP = Math.max(...highs);
+  const minP = Math.min(...lows);
+  const range = (maxP - minP) || 1;
+  const pad = 25;
+
+  const toY = (val) => pad + ((maxP - val) / range) * (h - pad * 2);
+
+  // គូសបន្ទាត់ Grid
+  ctx.strokeStyle = "#1e293b";
+  ctx.lineWidth = 0.5;
+  for (let i = 0; i <= 4; i++) {
+    const y = pad + (i / 4) * (h - pad * 2);
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(w - 55, y);
+    ctx.stroke();
+
+    const priceLbl = maxP - (i / 4) * range;
+    ctx.fillStyle = "#64748b";
+    ctx.font = "10px sans-serif";
+    ctx.fillText(priceLbl.toFixed(latestLevelsForCanvas.dec || 2), w - 52, y + 3);
+  }
+
+  // គូសទៀន Candlestick
+  const candleW = (w - 65) / data.length;
+  data.forEach((c, idx) => {
+    const x = idx * candleW + candleW / 2 + 5;
+    const isBull = c.c >= c.o;
+    ctx.strokeStyle = isBull ? "#10b981" : "#ef4444";
+    ctx.fillStyle = isBull ? "#10b981" : "#ef4444";
+    ctx.lineWidth = 1.2;
+
+    // Wick
+    ctx.beginPath();
+    ctx.moveTo(x, toY(c.h));
+    ctx.lineTo(x, toY(c.l));
+    ctx.stroke();
+
+    // Body
+    const yO = toY(c.o);
+    const yC = toY(c.c);
+    const bodyH = Math.max(2, Math.abs(yC - yO));
+    ctx.fillRect(x - candleW * 0.32, Math.min(yO, yC), candleW * 0.64, bodyH);
+  });
+
+  // គូសបន្ទាត់ SL និង TP1 បើមានសញ្ញា
+  if (latestLevelsForCanvas.sl) {
+    const drawLine = (val, color, label) => {
+      if (val < minP || val > maxP) return;
+      const y = toY(val);
+      ctx.strokeStyle = color;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(w - 55, y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = color;
+      ctx.fillText(label, 8, y - 4);
+    };
+    drawLine(latestLevelsForCanvas.sl, "#ef4444", "SL");
+    drawLine(latestLevelsForCanvas.tp1, "#10b981", "TP1");
+  }
+}
+
+async function runApexAI(manual = false) {
   updateSession();
-  const [sym, , name, decStr, pipStr] = document.getElementById('pairSel').value.split('|');
-  const [tf] = document.getElementById('tfSel').value.split('|');
+  const [sym, name, decStr, pipStr] = document.getElementById('pairSel').value.split('|');
+  const tf = document.getElementById('tfSel').value;
   const dec = parseInt(decStr);
   pipValue = parseFloat(pipStr);
 
   const pillWrap = document.getElementById('sigPillWrap');
   const confLine = document.getElementById('confLine');
-  if (manual) pillWrap.innerHTML = '<span class="ultra-pill u-wait">⚡ កំពុងស្កេន Live Candle...</span>';
+  if (manual) pillWrap.innerHTML = '<span class="apex-pill a-wait">⚡ កំពុងស្កេន APEX 12 ចំណុច...</span>';
 
-  // ទាញទិន្នន័យព្រមគ្នា (Entry TF cache ត្រឹម 5 វិនាទី ដើម្បីចាប់ទៀនកំពុងរត់ផ្ទាល់)
   const [cEntry, cH1, cH4, news] = await Promise.all([
     fetchFastCandles(sym, tf, 85, 5000),
     tf === "1h" ? Promise.resolve(null) : fetchFastCandles(sym, "1h", 60, 120000),
@@ -802,16 +949,15 @@ async function runUltraAI(manual = false) {
   document.getElementById('newsLine').innerHTML = `📰 <strong>ព័ត៌មានទីផ្សារ៖</strong> ${news.headline}`;
 
   if (!cEntry) {
-    confLine.innerHTML = "⚠️ កំពុងរង់ចាំកូតា API (សូមរង់ចាំ 15 វិនាទី ហើយចុច ស្កេនភ្លាម)";
+    confLine.innerHTML = "⚠️ កំពុងរង់ចាំកូតា API (សូមរង់ចាំ 15 វិនាទី ហើយចុច ស្កេន APEX)";
     return;
   }
 
+  latestCandlesForCanvas = cEntry;
   const h1List = cH1 || cEntry;
   const h4List = cH4 || h1List;
 
-  // ជ្រើសរើសទៀនសម្រាប់វិភាគ៖ Live Candle (រួមទាំងទៀនកំពុងរត់) ឬ Closed Candle
   const analysisCandles = candleMode === "live" ? cEntry : cEntry.slice(0, -1);
-
   const live = cEntry[cEntry.length - 1];
   const target1 = analysisCandles[analysisCandles.length - 1];
   const target2 = analysisCandles[analysisCandles.length - 2];
@@ -828,7 +974,7 @@ async function runUltraAI(manual = false) {
   document.getElementById('pDiff').innerHTML = `${diff >= 0 ? "▲ +" : "▼ "}${diff.toFixed(dec)} (${tf} ${candleMode === 'live' ? 'LIVE' : 'CLOSED'})`;
   document.getElementById('pDiff').style.color = diff >= 0 ? "#34d399" : "#f87171";
 
-  // 1. វិភាគ 3 Timeframes លើទៀនកំពុងរត់ផ្ទាល់
+  // 1. វិភាគ 3 Timeframes
   const e20 = calcEMA(closes, 20), e50 = calcEMA(closes, 50), e200 = calcEMA(closes, Math.min(200, closes.length));
   const entryBull = target1.c > e20 && e20 > e50;
   const entryBear = target1.c < e20 && e20 < e50;
@@ -857,13 +1003,15 @@ async function runUltraAI(manual = false) {
   document.getElementById('lEq').innerHTML = `EQ: ${eq.toFixed(dec)}`;
   document.getElementById('lHigh').innerHTML = `High: ${rHigh.toFixed(dec)}`;
 
-  // 3. 10-Point Ultra Indicators លើទៀនកំពុងរត់ផ្ទាល់
+  // 3. 12-Point Beyond-Pro Institutional Indicators
   const rsi = calcRSI(closes, 14);
   const atr = calcATR(highs, lows, closes, 14);
   const adx = calcADX(highs, lows, closes, 14);
   const pat = detectPatterns(target2, target1);
   const fvg = detectFVG(target3, target2, target1);
   const liq = detectLiquiditySweep(analysisCandles);
+  const mss = detectMarketStructure(analysisCandles);
+  const ob = detectOrderBlock(analysisCandles, dec);
 
   const sl20 = closes.slice(-20);
   const m20 = sl20.reduce((a, b) => a + b, 0) / 20;
@@ -874,9 +1022,11 @@ async function runUltraAI(manual = false) {
   const piv = (pH + pL + price) / 3;
   const r1 = (2 * piv) - pL, s1 = (2 * piv) - pH;
 
-  document.getElementById('uPat').innerHTML = pat;
+  document.getElementById('uMss').innerHTML = mss;
+  document.getElementById('uOb').innerHTML = ob;
   document.getElementById('uFvg').innerHTML = fvg;
   document.getElementById('uLiq').innerHTML = liq;
+  document.getElementById('uPat').innerHTML = pat;
   document.getElementById('uAdx').innerHTML = `${adx.toFixed(1)} ${adx > 22 ? "(ខ្លាំង)" : "(ខ្សោយ)"}`;
   document.getElementById('uRsi').innerHTML = `${rsi.toFixed(1)}`;
   document.getElementById('uEma').innerHTML = price > e200 ? "🟢 លើ EMA200" : "🔴 ក្រោម EMA200";
@@ -885,17 +1035,19 @@ async function runUltraAI(manual = false) {
   document.getElementById('uSup').innerHTML = s1.toFixed(dec);
   document.getElementById('uRes').innerHTML = r1.toFixed(dec);
 
-  // 4. គណនាពិន្ទុ Live-Candle Ultra AI (បន្ថែមពិន្ទុ Momentum ភ្លាមៗពេលទៀនកំពុងស្ទុះ)
+  // 4. គណនាពិន្ទុ APEX Beyond-Pro AI
   let bScore = 0, sScore = 0;
-  if (entryBull) bScore += 24; if (entryBear) sScore += 24;
-  if (h1Bull) bScore += 22; if (h1Bear) sScore += 22;
+  if (entryBull) bScore += 22; if (entryBear) sScore += 22;
+  if (h1Bull) bScore += 20; if (h1Bear) sScore += 20;
   if (h4Bull) bScore += 14; if (h4Bear) sScore += 14;
-  if (pdPct < 68 && rsi > 51 && rsi < 74) bScore += 14;
-  if (pdPct > 32 && rsi < 49 && rsi > 26) sScore += 14;
-  if (adx > 19) { bScore += 8; sScore += 8; }
-  if (pat.includes("Bullish") || pat.includes("Strong Bull") || fvg.includes("Bullish") || liq.includes("Bullish")) bScore += 10;
-  if (pat.includes("Bearish") || pat.includes("Strong Bear") || fvg.includes("Bearish") || liq.includes("Bearish")) sScore += 10;
-  if (news.score > 0) bScore += 8; if (news.score < 0) sScore += 8;
+  if (pdPct < 68 && rsi > 51 && rsi < 74) bScore += 12;
+  if (pdPct > 32 && rsi < 49 && rsi > 26) sScore += 12;
+  if (adx > 19) { bScore += 7; sScore += 7; }
+  if (mss.includes("Bullish") || ob.includes("Bull")) bScore += 9;
+  if (mss.includes("Bearish") || ob.includes("Bear")) sScore += 9;
+  if (pat.includes("Bullish") || pat.includes("Strong Bull") || fvg.includes("Bullish") || liq.includes("Bullish")) bScore += 9;
+  if (pat.includes("Bearish") || pat.includes("Strong Bear") || fvg.includes("Bearish") || liq.includes("Bearish")) sScore += 9;
+  if (news.score > 0) bScore += 7; if (news.score < 0) sScore += 7;
 
   const swingHigh = Math.max(...highs.slice(-10));
   const swingLow = Math.min(...lows.slice(-10));
@@ -903,48 +1055,54 @@ async function runUltraAI(manual = false) {
 
   let action = "WAIT";
   let entryStr = "--", slStr = "--", tp1Str = "--", tp2Str = "--", tp3Str = "--";
-
-  // ប្រើកម្រិត ≥ 70% ក្នុង Live Candle Mode ដើម្បីឱ្យចេញសញ្ញាលឿនទាន់សន្ទុះទីផ្សារ
   const threshold = candleMode === "live" ? 70 : 74;
+
+  latestLevelsForCanvas = { dec };
 
   if (bScore >= threshold && entryBull && pdPct < 80) {
     action = "BUY";
     const risk = Math.max(price - swingLow, minRisk);
     riskDistance = risk;
+    const slVal = price - risk;
+    const tp1Val = price + risk * 1.5;
     entryStr = price.toFixed(dec);
-    slStr = (price - risk).toFixed(dec);
-    tp1Str = (price + risk * 1.5).toFixed(dec);
+    slStr = slVal.toFixed(dec);
+    tp1Str = tp1Val.toFixed(dec);
     tp2Str = (price + risk * 2.5).toFixed(dec);
     tp3Str = (price + risk * 4.0).toFixed(dec);
+    latestLevelsForCanvas = { dec, sl: slVal, tp1: tp1Val };
 
-    pillWrap.innerHTML = `<span class="ultra-pill u-buy">🟢 ${candleMode === 'live' ? 'LIVE SNIPER BUY' : 'CLOSED SNIPER BUY'}</span>`;
-    confLine.innerHTML = `កម្រិតច្បាស់លាស់ AI: <b style="color:#34d399;">${Math.min(bScore, 98)}%</b> (${candleMode === 'live' ? 'ទៀនកំពុងរត់ផ្ទាល់' : 'ទៀនបិទរួច'})`;
+    pillWrap.innerHTML = `<span class="apex-pill a-buy">🟢 APEX INSTITUTIONAL BUY</span>`;
+    confLine.innerHTML = `កម្រិតច្បាស់លាស់ APEX: <b style="color:#34d399;">${Math.min(bScore, 99)}%</b> (${mss})`;
 
-    shortAnalysisText = `⚡ <b>សង្ខេបខ្លី (${name} - ${tf} LIVE):</b> ចូល <b>BUY</b> នៅ <b>${entryStr}</b> | SL: <b>${slStr}</b> | TP1: <b>${tp1Str}</b> (សន្ទុះទៀនកំពុងស្ទុះឡើងលើ EMA20/50 ជាមួយ RSI ${rsi.toFixed(1)})។`;
-    longAnalysisText = `📖 <b>របាយការណ៍វិភាគលម្អិត (${name} - ${tf} LIVE):</b><br>1. <b>ចលនាទៀនផ្ទាល់៖</b> ទៀនបច្ចុប្បន្នកំពុងបំបែកឡើងលើខ្សែ EMA 20/50 យ៉ាងរឹងមាំ ដោយមានកម្លាំងទិញ RSI ${rsi.toFixed(1)} និងសន្ទុះ ${pat}។<br>2. <b>រចនាសម្ព័ន្ធធំ & SMC៖</b> និន្នាការ H1 គាំទ្រការឡើង ហើយតម្លៃស្ថិតនៅកម្រិត ${pdPct.toFixed(0)}% នៃប្រអប់ SMC (${liq} / ${fvg})។<br>3. <b>ផែនការជួញដូរ៖</b> ចូលទិញនៅ <b>${entryStr}</b> ដាក់ SL នៅ <b>${slStr}</b> ហើយរំកិល SL មកស្មើដើមពេលតម្លៃប៉ះ TP1 (<b>${tp1Str}</b>) ដើម្បីទុករកប្រាក់ចំណេញធំនៅ TP2 (<b>${tp2Str}</b>) និង TP3 (<b>${tp3Str}</b>)។`;
+    shortAnalysisText = `⚡ <b>សង្ខេបខ្លី (${name} - ${tf}):</b> ចូល <b>BUY</b> នៅ <b>${entryStr}</b> | SL: <b>${slStr}</b> | TP1: <b>${tp1Str}</b> (${mss} និង Order Block គាំទ្រការឡើង)។`;
+    longAnalysisText = `📖 <b>របាយការណ៍វិភាគលម្អិត (${name} - ${tf}):</b><br>1. <b>រចនាសម្ព័ន្ធស្ថាប័ន៖</b> ទីផ្សារបង្ហាញសញ្ញា ${mss} ជាមួយ ${ob} ដោយតម្លៃឈរនៅលើ EMA 20/50 និង EMA 200។<br>2. <b>Smart Money & Momentum៖</b> តម្លៃស្ថិតនៅកម្រិត ${pdPct.toFixed(0)}% នៃប្រអប់ SMC (${liq} / ${fvg}) ជាមួយកម្លាំងទិញ RSI ${rsi.toFixed(1)}។<br>3. <b>ផែនការជួញដូរ៖</b> ចូលទិញនៅ <b>${entryStr}</b> ដាក់ SL នៅ <b>${slStr}</b> ហើយរំកិល SL មកស្មើដើមពេលប៉ះ TP1 (<b>${tp1Str}</b>) រួចបន្តទៅ TP2 (<b>${tp2Str}</b>) និង TP3 (<b>${tp3Str}</b>)។`;
   } else if (sScore >= threshold && entryBear && pdPct > 20) {
     action = "SELL";
     const risk = Math.max(swingHigh - price, minRisk);
     riskDistance = risk;
+    const slVal = price + risk;
+    const tp1Val = price - risk * 1.5;
     entryStr = price.toFixed(dec);
-    slStr = (price + risk).toFixed(dec);
-    tp1Str = (price - risk * 1.5).toFixed(dec);
+    slStr = slVal.toFixed(dec);
+    tp1Str = tp1Val.toFixed(dec);
     tp2Str = (price - risk * 2.5).toFixed(dec);
     tp3Str = (price - risk * 4.0).toFixed(dec);
+    latestLevelsForCanvas = { dec, sl: slVal, tp1: tp1Val };
 
-    pillWrap.innerHTML = `<span class="ultra-pill u-sell">🔴 ${candleMode === 'live' ? 'LIVE SNIPER SELL' : 'CLOSED SNIPER SELL'}</span>`;
-    confLine.innerHTML = `កម្រិតច្បាស់លាស់ AI: <b style="color:#f87171;">${Math.min(sScore, 98)}%</b> (${candleMode === 'live' ? 'ទៀនកំពុងរត់ផ្ទាល់' : 'ទៀនបិទរួច'})`;
+    pillWrap.innerHTML = `<span class="apex-pill a-sell">🔴 APEX INSTITUTIONAL SELL</span>`;
+    confLine.innerHTML = `កម្រិតច្បាស់លាស់ APEX: <b style="color:#f87171;">${Math.min(sScore, 99)}%</b> (${mss})`;
 
-    shortAnalysisText = `⚡ <b>សង្ខេបខ្លី (${name} - ${tf} LIVE):</b> ចូល <b>SELL</b> នៅ <b>${entryStr}</b> | SL: <b>${slStr}</b> | TP1: <b>${tp1Str}</b> (សម្ពាធទៀនកំពុងទម្លាក់ចុះក្រោម EMA20/50 ជាមួយ RSI ${rsi.toFixed(1)})។`;
-    longAnalysisText = `📖 <b>របាយការណ៍វិភាគលម្អិត (${name} - ${tf} LIVE):</b><br>1. <b>ចលនាទៀនផ្ទាល់៖</b> ទៀនបច្ចុប្បន្នកំពុងទម្លាក់ចុះក្រោមខ្សែ EMA 20/50 យ៉ាងលឿន ដោយមានសម្ពាធលក់ RSI ${rsi.toFixed(1)} និងទម្រង់ ${pat}។<br>2. <b>រចនាសម្ព័ន្ធធំ & SMC៖</b> និន្នាការ H1 ស្ថិតក្រោមសម្ពាធលក់ ហើយតម្លៃស្ថិតនៅកម្រិត ${pdPct.toFixed(0)}% នៃប្រអប់ SMC (${liq} / ${fvg})។<br>3. <b>ផែនការជួញដូរ៖</b> ចូលលក់នៅ <b>${entryStr}</b> ដាក់ SL នៅ <b>${slStr}</b> ហើយរំកិល SL ស្មើដើមពេលប៉ះ TP1 (<b>${tp1Str}</b>) រួចបន្តទៅ TP2 (<b>${tp2Str}</b>) និង TP3 (<b>${tp3Str}</b>)។`;
+    shortAnalysisText = `⚡ <b>សង្ខេបខ្លី (${name} - ${tf}):</b> ចូល <b>SELL</b> នៅ <b>${entryStr}</b> | SL: <b>${slStr}</b> | TP1: <b>${tp1Str}</b> (${mss} និង Order Block គាំទ្រការចុះ)។`;
+    longAnalysisText = `📖 <b>របាយការណ៍វិភាគលម្អិត (${name} - ${tf}):</b><br>1. <b>រចនាសម្ព័ន្ធស្ថាប័ន៖</b> ទីផ្សារបង្ហាញសញ្ញា ${mss} ជាមួយ ${ob} ដោយតម្លៃបិទនៅក្រោម EMA 20/50។<br>2. <b>Smart Money & Momentum៖</b> តម្លៃស្ថិតនៅកម្រិត ${pdPct.toFixed(0)}% នៃប្រអប់ SMC (${liq} / ${fvg}) ជាមួយសម្ពាធលក់ RSI ${rsi.toFixed(1)}។<br>3. <b>ផែនការជួញដូរ៖</b> ចូលលក់នៅ <b>${entryStr}</b> ដាក់ SL នៅ <b>${slStr}</b> ហើយរំកិល SL ស្មើដើមពេលប៉ះ TP1 (<b>${tp1Str}</b>) រួចបន្តទៅ TP2 (<b>${tp2Str}</b>) និង TP3 (<b>${tp3Str}</b>)។`;
   } else {
     riskDistance = minRisk;
     entryStr = "រង់ចាំ";
-    pillWrap.innerHTML = '<span class="ultra-pill u-wait">🟡 NO SETUP / រង់ចាំសន្ទុះ</span>';
+    pillWrap.innerHTML = '<span class="apex-pill a-wait">🟡 NO APEX SETUP / រង់ចាំ</span>';
     confLine.innerHTML = `ពិន្ទុបច្ចុប្បន្ន (Buy: ${bScore}% | Sell: ${sScore}%) — ត្រូវការ ≥ ${threshold}% ទើបចូល`;
 
     shortAnalysisText = `⚡ <b>សង្ខេបខ្លី (${name} - ${tf}):</b> <b>កុំទាន់ចូល!</b> តម្លៃកំពុងរត់ចន្លោះ Support (${s1.toFixed(dec)}) និង Resistance (${r1.toFixed(dec)})។`;
-    longAnalysisText = `📖 <b>របាយការណ៍វិភាគលម្អិត (${name} - ${tf}):</b><br>1. <b>ស្ថានភាពបច្ចុប្បន្ន៖</b> ទៀនកំពុងរត់ផ្ទាល់មិនទាន់បំបែកចេញពីតំបន់តុល្យភាព (${pdPct.toFixed(0)}%) ទេ ហើយនិន្នាការធំ និងតូចមិនទាន់ស៊ីសង្វាក់គ្នាពេញលេញ។<br>2. <b>តំបន់ឃ្លាំមើល៖</b> សូមរង់ចាំឱ្យតម្លៃបំបែក Resistance R1 (<b>${r1.toFixed(dec)}</b>) ដើម្បីរកឱកាសទិញ ឬបំបែក Support S1 (<b>${s1.toFixed(dec)}</b>) ដើម្បីរកឱកាសលក់។<br>3. <b>វិន័យការពារដើមទុន៖</b> រង់ចាំឱ្យពិន្ទុ AI លោតដល់ ≥ ${threshold}% សិនមុននឹងចុចបញ្ជាទិញ/លក់។`;
+    longAnalysisText = `📖 <b>របាយការណ៍វិភាគលម្អិត (${name} - ${tf}):</b><br>1. <b>ស្ថានភាពបច្ចុប្បន្ន៖</b> ទីផ្សារមិនទាន់បំបែករចនាសម្ព័ន្ធ (${mss}) ឱ្យស្របជាមួយ H1 និង H4 នៅឡើយទេ ហើយតម្លៃស្ថិតនៅតំបន់កណ្តាល (${pdPct.toFixed(0)}%)។<br>2. <b>តំបន់ឃ្លាំមើល៖</b> រង់ចាំការបំបែក Resistance R1 (<b>${r1.toFixed(dec)}</b>) ឬ Support S1 (<b>${s1.toFixed(dec)}</b>)។<br>3. <b>វិន័យស្ថាប័ន៖</b> កុំបង្ខំចូលទីផ្សារពេលពិន្ទុ APEX នៅក្រោម ${threshold}%។`;
   }
 
   document.getElementById('xEntry').innerHTML = entryStr;
@@ -954,15 +1112,17 @@ async function runUltraAI(manual = false) {
   document.getElementById('xTP3').innerHTML = tp3Str;
   updateLot();
 
-  // បង្កើតសារសម្រាប់ Telegram
-  latestTelegramPayload = `📊 <b>QUANT AI ULTRA (${name} - ${tf} ${candleMode.toUpperCase()})</b>\n` +
-    `🚦 សញ្ញា៖ <b>${action === "BUY" ? "🟢 LIVE SNIPER BUY" : (action === "SELL" ? "🔴 LIVE SNIPER SELL" : "🟡 WAIT / រង់ចាំ")}</b>\n` +
+  if (document.getElementById('frmCanvas').style.display === 'block') {
+    drawLiveCandlestickChart();
+  }
+
+  latestTelegramPayload = `📊 <b>QUANT AI APEX (${name} - ${tf})</b>\n` +
+    `🚦 សញ្ញា៖ <b>${action === "BUY" ? "🟢 APEX BUY" : (action === "SELL" ? "🔴 APEX SELL" : "🟡 WAIT / រង់ចាំ")}</b>\n` +
     `💵 តម្លៃបច្ចុប្បន្ន៖ <b>${price.toFixed(dec)}</b>\n` +
     (action !== "WAIT" ? `🎯 Entry: <b>${entryStr}</b>\n🛑 SL: <b>${slStr}</b>\n✅ TP1: <b>${tp1Str}</b>\n🚀 TP2: <b>${tp2Str}</b>\n💎 TP3: <b>${tp3Str}</b>\n` : `🧱 Support: ${s1.toFixed(dec)} | Resistance: ${r1.toFixed(dec)}\n`) +
-    `📈 H1: ${h1Bull ? "ឡើង" : (h1Bear ? "ចុះ" : "ទទឹង")} | H4: ${h4Bull ? "ឡើង" : (h4Bear ? "ចុះ" : "ទទឹង")}\n` +
-    `📰 News: ${news.label}`;
+    `🏛 Structure: ${mss} | ${ob}\n` +
+    `📈 H1: ${h1Bull ? "ឡើង" : (h1Bear ? "ចុះ" : "ទទឹង")} | H4: ${h4Bull ? "ឡើង" : (h4Bear ? "ចុះ" : "ទទឹង")}`;
 
-  // ផ្ញើចូល Telegram ស្វ័យប្រវត្តិពេលមានសញ្ញា BUY ឬ SELL ថ្មី
   if (action !== "WAIT") {
     const sigId = `${action}_${sym}_${tf}_${Math.floor(price)}`;
     if (autoSentSignature !== sigId) {
@@ -971,72 +1131,28 @@ async function runUltraAI(manual = false) {
     }
   }
 
-  // ប្រសិនបើមាន Groq API Key ឱ្យ Llama-3 70B សរសេរទាំងរបៀបខ្លី និងវែង
   const groqKey = localStorage.getItem('groq_key');
   if (groqKey) {
-    document.getElementById('aiTag').innerHTML = "🧠 GROQ LLAMA-3 70B LIVE";
-    const prompt = `គូ: ${name} (${tf} Live Candle), តម្លៃ: ${price.toFixed(dec)}, សញ្ញា: ${action}, Entry: ${entryStr}, SL: ${slStr}, TP1: ${tp1Str}, H1: ${h1Bull ? 'ឡើង' : 'ចុះ'}, H4: ${h4Bull ? 'ឡើង' : 'ចុះ'}, RSI: ${rsi.toFixed(1)}, ADX: ${adx.toFixed(1)}, SMC: ${pdPct.toFixed(0)}%, Liquidity: ${liq}, News: ${news.headline}`;
+    document.getElementById('aiTag').innerHTML = "🧠 GROQ LLAMA-3 70B APEX";
+    const prompt = `គូ: ${name} (${tf}), តម្លៃ: ${price.toFixed(dec)}, សញ្ញា: ${action}, Entry: ${entryStr}, SL: ${slStr}, TP1: ${tp1Str}, Structure: ${mss}, OrderBlock: ${ob}, H1: ${h1Bull ? 'ឡើង' : 'ចុះ'}, H4: ${h4Bull ? 'ឡើង' : 'ចុះ'}, RSI: ${rsi.toFixed(1)}, ADX: ${adx.toFixed(1)}, SMC: ${pdPct.toFixed(0)}%, News: ${news.headline}`;
     const aiDual = await askGroqDualMode(prompt);
     if (aiDual) {
       shortAnalysisText = `⚡ <b>AI សង្ខេបខ្លី៖</b> ${aiDual.short}`;
       longAnalysisText = `📖 <b>AI វិភាគលម្អិត៖</b> ${aiDual.long}`;
     }
   } else {
-    document.getElementById('aiTag').innerHTML = "🔥 LIVE CANDLE AI ENGINE";
+    document.getElementById('aiTag').innerHTML = "🚀 APEX BEYOND-PRO AI";
   }
 
   document.getElementById('aiOutput').innerHTML = reportMode === 'short' ? shortAnalysisText : longAnalysisText;
 }
 
-function loadWidgets() {
-  const [, tvSym] = document.getElementById('pairSel').value.split('|');
-  const [, tvTf] = document.getElementById('tfSel').value.split('|');
-  const tvStr = tvTf === "1" ? "1m" : (tvTf === "5" ? "5m" : (tvTf === "15" ? "15m" : "1h"));
-
-  document.getElementById('frmC').innerHTML = `<iframe src="https://s.tradingview.com/widgetembed/?symbol=${encodeURIComponent(tvSym)}&interval=${tvTf}&hidesidetoolbar=1&symboledit=0&saveimage=0&toolbarbg=020409&studies=MASimple%40tv-basicstudies%1FRSI%40tv-basicstudies&theme=dark&style=1&timezone=Asia%2FPhnom_Penh" style="width:100%;height:100%;border:none;"></iframe>`;
-
-  const mBox = document.getElementById('frmM');
-  mBox.innerHTML = "";
-  const s1 = document.createElement('script');
-  s1.src = "https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js";
-  s1.async = true;
-  s1.text = JSON.stringify({
-    interval: tvStr, width: "100%", isTransparent: false, height: "100%",
-    symbol: tvSym, showIntervalTabs: true, displayMode: "single", locale: "en", colorTheme: "dark"
-  });
-  mBox.appendChild(s1);
-
-  const nBox = document.getElementById('frmN');
-  nBox.innerHTML = "";
-  const s2 = document.createElement('script');
-  s2.src = "https://s3.tradingview.com/external-embedding/embed-widget-events.js";
-  s2.async = true;
-  s2.text = JSON.stringify({
-    colorTheme: "dark", isTransparent: false, width: "100%", height: "100%",
-    locale: "en", importanceFilter: "0,1", countryFilter: "us,eu,gb,jp,au"
-  });
-  nBox.appendChild(s2);
-}
-
-function switchTab(t) {
-  document.getElementById('frmC').style.display = t === 'c' ? 'block' : 'none';
-  document.getElementById('frmM').style.display = t === 'm' ? 'block' : 'none';
-  document.getElementById('frmN').style.display = t === 'n' ? 'block' : 'none';
-
-  document.getElementById('tabC').classList.toggle('active', t === 'c');
-  document.getElementById('tabM').classList.toggle('active', t === 'm');
-  document.getElementById('tabN').classList.toggle('active', t === 'n');
-}
-
 function onMarketSwitch() {
-  runUltraAI(true);
-  loadWidgets();
+  runApexAI(true);
 }
 
-runUltraAI(false);
-loadWidgets();
-// អាប់ដេតរៀងរាល់ 15 វិនាទីម្តង ដើម្បីចាប់ទៀនកំពុងរត់ផ្ទាល់បានរហ័សទាន់ចិត្ត
-setInterval(() => runUltraAI(false), 15000);
+runApexAI(false);
+setInterval(() => runApexAI(false), 15000);
 </script>
 </body>
 </html>
