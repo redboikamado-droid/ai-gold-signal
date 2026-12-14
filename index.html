@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>QUANT AI APEX v9.0 - KotaCharting & Non-Stop Engine</title>
+<title>QUANT AI APEX v10.0 - Ultra-Reliable Live Engine</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -154,9 +154,9 @@
   .feed-badge {
     display: inline-block;
     font-size: 10px;
-    background: rgba(56, 189, 248, 0.12);
-    color: #38bdf8;
-    padding: 2px 8px;
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+    padding: 3px 9px;
     border-radius: 10px;
     margin-bottom: 5px;
   }
@@ -354,39 +354,43 @@
     color: #94a3b8;
   }
 
-  /* ផ្នែកក្រាហ្វិក KotaCharting.com & AI Live Chart */
+  /* ផ្នែកក្រាហ្វិក Live AI Chart & ប៊ូតុង KotaCharting */
   .chart-header-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    background: #111827;
+    border: 1px solid #1e293b;
+    border-bottom: none;
+    border-radius: 12px 12px 0 0;
+    padding: 8px 10px;
     gap: 6px;
-    margin-bottom: 8px;
   }
-  .tabs-nav {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 5px;
-    flex: 1;
+  .legend-pills { display: flex; align-items: center; gap: 8px; font-size: 10.5px; }
+  .chart-right-btns { display: flex; align-items: center; gap: 5px; }
+  .z-btn {
+    background: #1e293b;
+    border: 1px solid #334155;
+    color: #fff;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    cursor: pointer;
   }
-  .tb-btn {
-    background: #111827; border: 1px solid #334155;
-    padding: 8px 6px; font-size: 11.5px; border-radius: 8px; cursor: pointer;
-  }
-  .tb-btn.active { background: #7c3aed; border-color: #a855f7; }
   .ext-kota-btn {
     background: #0284c7;
     color: #fff;
     text-decoration: none;
-    padding: 8px 10px;
-    border-radius: 8px;
-    font-size: 11.5px;
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-size: 11px;
     font-weight: bold;
     white-space: nowrap;
   }
   .view-frame {
     width: 100%;
-    height: 440px;
-    border-radius: 12px;
+    height: 360px;
+    border-radius: 0 0 12px 12px;
     overflow: hidden;
     border: 1px solid #1e293b;
     background: #050811;
@@ -403,7 +407,7 @@
 
 <div class="apex-wrap">
   <div class="top-bar">
-    <div class="brand-apex"><span class="live-orb"></span> QUANT AI APEX v9.0</div>
+    <div class="brand-apex"><span class="live-orb"></span> QUANT AI APEX v10.0</div>
     <div class="top-actions">
       <span class="ses-tag" id="sesPill">ម៉ោងទីផ្សារ...</span>
       <button class="btn-cfg" onclick="toggleCfg()">⚙️ Telegram &amp; AI</button>
@@ -427,20 +431,20 @@
   <!-- ជម្រើសទីផ្សារ -->
   <div class="market-bar">
     <select id="pairSel" onchange="onMarketSwitch()">
-      <option value="XAU/USD|PAXGUSDT|ហាងឆេងមាស (XAU/USD)|2|10">ហាងឆេងមាស (XAU/USD)</option>
-      <option value="EUR/USD|EURUSDT|EUR/USD|4|10">EUR/USD</option>
-      <option value="GBP/USD|GBPUSDT|GBP/USD|4|10">GBP/USD</option>
+      <option value="XAU/USD|PAXG-USDT|ហាងឆេងមាស (XAU/USD)|2|10">ហាងឆេងមាស (XAU/USD)</option>
+      <option value="EUR/USD|EUR-USDT|EUR/USD|4|10">EUR/USD</option>
+      <option value="GBP/USD|GBP-USDT|GBP/USD|4|10">GBP/USD</option>
       <option value="USD/JPY|NONE|USD/JPY|3|7">USD/JPY</option>
       <option value="GBP/JPY|NONE|GBP/JPY|3|7">GBP/JPY</option>
-      <option value="AUD/USD|AUDUSDT|AUD/USD|4|10">AUD/USD</option>
-      <option value="BTC/USD|BTCUSDT|Bitcoin (BTC/USD)|2|1">Bitcoin (BTC/USD)</option>
+      <option value="AUD/USD|AUD-USDT|AUD/USD|4|10">AUD/USD</option>
+      <option value="BTC/USD|BTC-USDT|Bitcoin (BTC/USD)|2|1">Bitcoin (BTC/USD)</option>
     </select>
 
     <select id="tfSel" onchange="onMarketSwitch()">
       <option value="1min|1m">M1 (Ultra Scalp)</option>
       <option value="5min|5m" selected>M5 (Fast Scalp)</option>
       <option value="15min|15m">M15 (Intraday)</option>
-      <option value="1h|1h">H1 (Trend)</option>
+      <option value="1h|1H">H1 (Trend)</option>
     </select>
 
     <button class="btn-turbo" onclick="runApexAI(true)">⚡ ស្កេន APEX</button>
@@ -454,7 +458,7 @@
 
   <!-- ផ្ទាំងតម្លៃ និងសញ្ញា -->
   <div class="hero-panel">
-    <div class="feed-badge" id="feedSourceTag">📡 កំពុងភ្ជាប់ទិន្នន័យ Real-Time...</div>
+    <div class="feed-badge" id="feedSourceTag">📡 កំពុងតភ្ជាប់ម៉ាស៊ីនទិន្នន័យ...</div>
     <div class="price-box">
       <span class="num-big" id="pBig">--.--</span>
       <span class="num-diff" id="pDiff">--</span>
@@ -544,20 +548,21 @@
     <div class="news-line" id="newsLine">📰 <strong>ព័ត៌មានទីផ្សារ៖</strong> កំពុងស្កេន...</div>
   </div>
 
-  <!-- ផ្នែកក្រាហ្វិក KotaCharting.com & AI Live Chart -->
+  <!-- ផ្នែកក្រាហ្វិក Candlestick ផ្ទាល់ខ្លួនរបស់ AI + ប៊ូតុង KotaCharting.com -->
   <div class="chart-header-bar">
-    <div class="tabs-nav">
-      <button class="tb-btn active" id="tabKota" onclick="switchChartTab('kota')">📈 ក្រាហ្វិក KotaCharting</button>
-      <button class="tb-btn" id="tabCanvas" onclick="switchChartTab('canvas')">⚡ ក្រាហ្វិក AI ផ្ទាល់</button>
+    <div class="legend-pills">
+      <span style="color:#38bdf8;font-weight:bold;">📊 AI LIVE CHART</span>
+      <span style="color:#facc15;">— EMA20</span>
+      <span style="color:#c084fc;">— EMA50</span>
     </div>
-    <a href="https://kotacharting.com" target="_blank" rel="noopener" class="ext-kota-btn">↗️ បើក KotaCharting</a>
+    <div class="chart-right-btns">
+      <button class="z-btn" onclick="changeZoom(-10)">➕</button>
+      <button class="z-btn" onclick="changeZoom(10)">➖</button>
+      <a href="https://kotacharting.com" target="_blank" rel="noopener" class="ext-kota-btn">↗️ KotaCharting</a>
+    </div>
   </div>
 
-  <div class="view-frame" id="frmKota">
-    <iframe src="https://kotacharting.com" style="width:100%;height:100%;border:none;" allow="fullscreen"></iframe>
-  </div>
-
-  <div class="view-frame" id="frmCanvas" style="display:none;">
+  <div class="view-frame" id="frmCanvas">
     <canvas id="liveCanvas"></canvas>
   </div>
 </div>
@@ -574,6 +579,7 @@ let latestTelegramPayload = "";
 let autoSentSignature = "";
 let latestCandlesForCanvas = [];
 let latestLevelsForCanvas = {};
+let visibleCandlesCount = 45;
 
 const dataCache = {};
 
@@ -581,14 +587,13 @@ window.addEventListener('DOMContentLoaded', () => {
   document.getElementById('tgTokIn').value = localStorage.getItem('tg_token') || '';
   document.getElementById('tgIdIn').value = localStorage.getItem('tg_chat') || '';
   document.getElementById('groqIn').value = localStorage.getItem('groq_key') || '';
+  runApexAI(false);
+  setInterval(() => runApexAI(false), 20000);
 });
 
-function switchChartTab(tab) {
-  document.getElementById('frmKota').style.display = tab === 'kota' ? 'block' : 'none';
-  document.getElementById('frmCanvas').style.display = tab === 'canvas' ? 'block' : 'none';
-  document.getElementById('tabKota').classList.toggle('active', tab === 'kota');
-  document.getElementById('tabCanvas').classList.toggle('active', tab === 'canvas');
-  if (tab === 'canvas') drawLiveCandlestickChart();
+function changeZoom(delta) {
+  visibleCandlesCount = Math.max(20, Math.min(80, visibleCandlesCount + delta));
+  drawLiveCandlestickChart();
 }
 
 function setCandleMode(mode) {
@@ -638,7 +643,7 @@ async function testTelegram() {
   }
   localStorage.setItem('tg_token', tok);
   localStorage.setItem('tg_chat', cid);
-  const res = await sendTgMessage("✅ <b>តេស្តជោគជ័យ!</b> QUANT AI APEX v9.0 (KotaCharting Edition) បានភ្ជាប់ជាមួយ Telegram របស់អ្នករួចរាល់។");
+  const res = await sendTgMessage("✅ <b>តេស្តជោគជ័យ!</b> QUANT AI APEX v10.0 បានភ្ជាប់ជាមួយ Telegram របស់អ្នករួចរាល់។");
   if (res.ok) alert("🎉 ផ្ញើសារជោគជ័យ! សូមពិនិត្យក្នុង Telegram របស់អ្នក។");
   else alert("❌ បរាជ័យ៖ " + res.error);
 }
@@ -784,44 +789,61 @@ function updateLot() {
   document.getElementById('lotRes').innerHTML = `${lot.toFixed(2)} Lot ($${rUSD.toFixed(1)})`;
 }
 
-// ប្រព័ន្ធទាញទិន្នន័យ 3 ប្រភព (Triple-Source Failover) ការពារកុំឱ្យជាប់គាំងដាច់ខាត
-async function fetchResilientCandles(tdSym, binanceSym, tdTf, binanceTf, size, ttlMs = 15000) {
+// ប្រព័ន្ធទាញទិន្នន័យ CORS-Free សម្រាប់ Safari/iPhone & Chrome (OKX + TwelveData + CryptoCompare)
+async function fetchCorsFreeCandles(tdSym, okxSym, tdTf, okxTf, size, ttlMs = 15000) {
   const key = `${tdSym}_${tdTf}`;
   const now = Date.now();
   if (dataCache[key] && (now - dataCache[key].ts < ttlMs)) {
     return { candles: dataCache[key].data, source: dataCache[key].source };
   }
 
-  // ប្រភពទី 1: TwelveData
-  try {
-    const r = await fetch(`https://api.twelvedata.com/time_series?symbol=${encodeURIComponent(tdSym)}&interval=${tdTf}&outputsize=${size}&apikey=${API_TD}`);
-    const d = await r.json();
-    if (d && d.values && d.values.length > 25) {
-      const parsed = d.values.slice().reverse().map(x => ({
-        o: parseFloat(x.open), h: parseFloat(x.high), l: parseFloat(x.low), c: parseFloat(x.close)
-      }));
-      dataCache[key] = { ts: now, data: parsed, source: "TwelveData Institutional Feed" };
-      return { candles: parsed, source: "TwelveData Institutional Feed" };
-    }
-  } catch (e) {}
-
-  // ប្រភពទី 2: Binance Global Real-Time (Unlimited 24/7 សម្រាប់ Gold PAXG, BTC, EUR, GBP, AUD)
-  if (binanceSym && binanceSym !== "NONE") {
+  // ប្រភពទី 1: OKX Global Institutional API (CORS-Enabled 100% លើ iPhone/Safari គ្មានដែនកំណត់ 24/7)
+  if (okxSym && okxSym !== "NONE") {
     try {
-      const r2 = await fetch(`https://api.binance.com/api/v3/klines?symbol=${binanceSym}&interval=${binanceTf}&limit=${size}`);
-      const d2 = await r2.json();
-      if (Array.isArray(d2) && d2.length > 25) {
-        const parsed2 = d2.map(k => ({
+      const rOkx = await fetch(`https://www.okx.com/api/v5/market/candles?instId=${okxSym}&bar=${okxTf}&limit=${size}`);
+      const dOkx = await rOkx.json();
+      if (dOkx && dOkx.code === "0" && Array.isArray(dOkx.data) && dOkx.data.length > 25) {
+        const parsedOkx = dOkx.data.slice().reverse().map(k => ({
           o: parseFloat(k[1]), h: parseFloat(k[2]), l: parseFloat(k[3]), c: parseFloat(k[4])
         }));
-        const srcName = tdSym === "XAU/USD" ? "Real-Time Gold Feed (24/7)" : "Real-Time Global Feed";
-        dataCache[key] = { ts: now, data: parsed2, source: srcName };
-        return { candles: parsed2, source: srcName };
+        const labelSrc = tdSym === "XAU/USD" ? "OKX Institutional Gold Feed (24/7)" : "OKX Global Live Feed";
+        dataCache[key] = { ts: now, data: parsedOkx, source: labelSrc };
+        return { candles: parsedOkx, source: labelSrc };
       }
     } catch (e) {}
   }
 
-  // ប្រភពទី 3: ប្រើ Cache ចាស់បើមាន
+  // ប្រភពទី 2: TwelveData API
+  try {
+    const rTd = await fetch(`https://api.twelvedata.com/time_series?symbol=${encodeURIComponent(tdSym)}&interval=${tdTf}&outputsize=${size}&apikey=${API_TD}`);
+    const dTd = await rTd.json();
+    if (dTd && dTd.values && dTd.values.length > 25) {
+      const parsedTd = dTd.values.slice().reverse().map(x => ({
+        o: parseFloat(x.open), h: parseFloat(x.high), l: parseFloat(x.low), c: parseFloat(x.close)
+      }));
+      dataCache[key] = { ts: now, data: parsedTd, source: "TwelveData Institutional Feed" };
+      return { candles: parsedTd, source: "TwelveData Institutional Feed" };
+    }
+  } catch (e) {}
+
+  // ប្រភពទី 3: CryptoCompare Minute/Hour API (CORS-Free 100%)
+  if (tdSym === "XAU/USD" || tdSym === "BTC/USD") {
+    try {
+      const fsym = tdSym === "XAU/USD" ? "PAXG" : "BTC";
+      const ep = tdTf.includes("h") ? "histohour" : "histominute";
+      const agg = tdTf === "5min" ? 5 : (tdTf === "15min" ? 15 : 1);
+      const rCc = await fetch(`https://min-api.cryptocompare.com/data/v2/${ep}?fsym=${fsym}&tsym=USD&limit=${size}&aggregate=${agg}`);
+      const dCc = await rCc.json();
+      if (dCc && dCc.Data && Array.isArray(dCc.Data.Data) && dCc.Data.Data.length > 25) {
+        const parsedCc = dCc.Data.Data.map(x => ({
+          o: x.open, h: x.high, l: x.low, c: x.close
+        }));
+        dataCache[key] = { ts: now, data: parsedCc, source: "CryptoCompare Backup Feed" };
+        return { candles: parsedCc, source: "CryptoCompare Backup Feed" };
+      }
+    } catch (e) {}
+  }
+
   if (dataCache[key]) {
     return { candles: dataCache[key].data, source: dataCache[key].source + " (Cached)" };
   }
@@ -905,9 +927,9 @@ function drawLiveCandlestickChart() {
   const ema20All = calcEMASeries(allCloses, 20);
   const ema50All = calcEMASeries(allCloses, 50);
 
-  const data = latestCandlesForCanvas.slice(-45);
-  const ema20 = ema20All.slice(-45);
-  const ema50 = ema50All.slice(-45);
+  const data = latestCandlesForCanvas.slice(-visibleCandlesCount);
+  const ema20 = ema20All.slice(-visibleCandlesCount);
+  const ema50 = ema50All.slice(-visibleCandlesCount);
 
   const highs = data.map(d => d.h);
   const lows = data.map(d => d.l);
@@ -966,12 +988,46 @@ function drawLiveCandlestickChart() {
     const bodyH = Math.max(2, Math.abs(yC - yO));
     ctx.fillRect(x - candleW * 0.32, Math.min(yO, yC), candleW * 0.64, bodyH);
   });
+
+  const lastPrice = data[data.length - 1].c;
+  const liveY = toY(lastPrice);
+  ctx.strokeStyle = "#38bdf8";
+  ctx.setLineDash([2, 2]);
+  ctx.beginPath();
+  ctx.moveTo(0, liveY);
+  ctx.lineTo(w - 58, liveY);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = "#0284c7";
+  ctx.fillRect(w - 58, liveY - 8, 56, 16);
+  ctx.fillStyle = "#fff";
+  ctx.font = "bold 9.5px sans-serif";
+  ctx.fillText(lastPrice.toFixed(dec), w - 55, liveY + 3);
+
+  if (latestLevelsForCanvas.sl) {
+    const drawTarget = (val, color, label) => {
+      if (val < minP || val > maxP) return;
+      const y = toY(val);
+      ctx.strokeStyle = color;
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(w - 58, y);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = color;
+      ctx.font = "bold 10px sans-serif";
+      ctx.fillText(`${label}: ${val.toFixed(dec)}`, 6, y - 4);
+    };
+    drawTarget(latestLevelsForCanvas.sl, "#ef4444", "SL");
+    drawTarget(latestLevelsForCanvas.tp1, "#10b981", "TP1");
+  }
 }
 
 async function runApexAI(manual = false) {
   updateSession();
-  const [sym, binSym, name, decStr, pipStr] = document.getElementById('pairSel').value.split('|');
-  const [tdTf, binTf] = document.getElementById('tfSel').value.split('|');
+  const [sym, okxSym, name, decStr, pipStr] = document.getElementById('pairSel').value.split('|');
+  const [tdTf, okxTf] = document.getElementById('tfSel').value.split('|');
   const dec = parseInt(decStr);
   pipValue = parseFloat(pipStr);
 
@@ -979,10 +1035,9 @@ async function runApexAI(manual = false) {
   const confLine = document.getElementById('confLine');
   if (manual) pillWrap.innerHTML = '<span class="apex-pill a-wait">⚡ កំពុងស្កេន APEX...</span>';
 
-  // ទាញទិន្នន័យដោយប្រើ Triple-Source Engine
-  const entryRes = await fetchResilientCandles(sym, binSym, tdTf, binTf, 90, 12000);
-  const h1Res = tdTf === "1h" ? entryRes : await fetchResilientCandles(sym, binSym, "1h", "1h", 60, 180000);
-  const h4Res = await fetchResilientCandles(sym, binSym, "4h", "4h", 60, 300000);
+  const entryRes = await fetchCorsFreeCandles(sym, okxSym, tdTf, okxTf, 90, 10000);
+  const h1Res = tdTf === "1h" ? entryRes : await fetchCorsFreeCandles(sym, okxSym, "1h", "1H", 60, 180000);
+  const h4Res = await fetchCorsFreeCandles(sym, okxSym, "4h", "4H", 60, 300000);
   const news = await fetchNewsFast(sym);
 
   document.getElementById('tNews').innerHTML = news.label;
@@ -990,7 +1045,7 @@ async function runApexAI(manual = false) {
 
   if (!entryRes || !entryRes.candles) {
     document.getElementById('feedSourceTag').innerHTML = "⚠️ កំពុងភ្ជាប់ឡើងវិញ...";
-    confLine.innerHTML = "⚠️ សូមរង់ចាំ 10 វិនាទី ហើយចុច ស្កេន APEX ម្តងទៀត";
+    confLine.innerHTML = "⚠️ សូមពិនិត្យអ៊ីនធឺណិត ហើយចុច ស្កេន APEX ម្តងទៀត";
     return;
   }
 
@@ -1017,7 +1072,6 @@ async function runApexAI(manual = false) {
   document.getElementById('pDiff').innerHTML = `${diff >= 0 ? "▲ +" : "▼ "}${diff.toFixed(dec)} (${tdTf} ${candleMode === 'live' ? 'LIVE' : 'CLOSED'})`;
   document.getElementById('pDiff').style.color = diff >= 0 ? "#34d399" : "#f87171";
 
-  // 1. វិភាគ 3 Timeframes
   const e20 = calcEMA(closes, 20), e50 = calcEMA(closes, 50), e200 = calcEMA(closes, Math.min(200, closes.length));
   const entryBull = target1.c > e20 && e20 > e50;
   const entryBear = target1.c < e20 && e20 < e50;
@@ -1034,7 +1088,6 @@ async function runApexAI(manual = false) {
   document.getElementById('tH1').innerHTML = h1Bull ? "🟢 BULL" : (h1Bear ? "🔴 BEAR" : "🟡 RANGE");
   document.getElementById('tH4').innerHTML = h4Bull ? "🟢 BULL" : (h4Bear ? "🔴 BEAR" : "🟡 RANGE");
 
-  // 2. SMC Premium / Discount
   const h1H = h1List.map(x => x.h), h1L = h1List.map(x => x.l);
   const rHigh = Math.max(...h1H.slice(-30)), rLow = Math.min(...h1L.slice(-30));
   const eq = (rHigh + rLow) / 2;
@@ -1046,7 +1099,6 @@ async function runApexAI(manual = false) {
   document.getElementById('lEq').innerHTML = `EQ: ${eq.toFixed(dec)}`;
   document.getElementById('lHigh').innerHTML = `High: ${rHigh.toFixed(dec)}`;
 
-  // 3. 12-Point Beyond-Pro Institutional Indicators
   const rsi = calcRSI(closes, 14);
   const atr = calcATR(highs, lows, closes, 14);
   const adx = calcADX(highs, lows, closes, 14);
@@ -1078,7 +1130,6 @@ async function runApexAI(manual = false) {
   document.getElementById('uSup').innerHTML = s1.toFixed(dec);
   document.getElementById('uRes').innerHTML = r1.toFixed(dec);
 
-  // 4. គណនាពិន្ទុ APEX Beyond-Pro AI
   let bScore = 0, sScore = 0;
   if (entryBull) bScore += 22; if (entryBear) sScore += 22;
   if (h1Bull) bScore += 20; if (h1Bear) sScore += 20;
@@ -1155,9 +1206,8 @@ async function runApexAI(manual = false) {
   document.getElementById('xTP3').innerHTML = tp3Str;
   updateLot();
 
-  if (document.getElementById('frmCanvas').style.display === 'block') {
-    drawLiveCandlestickChart();
-  }
+  // គូសក្រាហ្វិក Candlestick ភ្លាមៗ
+  drawLiveCandlestickChart();
 
   latestTelegramPayload = `📊 <b>QUANT AI APEX (${name} - ${tdTf})</b>\n` +
     `🚦 សញ្ញា៖ <b>${action === "BUY" ? "🟢 APEX BUY" : (action === "SELL" ? "🔴 APEX SELL" : "🟡 WAIT / រង់ចាំ")}</b>\n` +
@@ -1194,8 +1244,7 @@ function onMarketSwitch() {
   runApexAI(true);
 }
 
-runApexAI(false);
-setInterval(() => runApexAI(false), 20000);
+window.addEventListener('resize', drawLiveCandlestickChart);
 </script>
 </body>
 </html>
