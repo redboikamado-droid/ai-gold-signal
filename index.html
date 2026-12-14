@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>QUANT AI APEX v8.0 - Beyond-Pro Crazii Terminal</title>
+<title>QUANT AI APEX v8.5 - Standalone Beyond-Pro Terminal</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -11,7 +11,7 @@
     background: #020408;
     color: #f8fafc;
     padding: 8px;
-  }ម
+  }
   .apex-wrap {
     max-width: 800px;
     margin: 0 auto;
@@ -345,39 +345,33 @@
     color: #94a3b8;
   }
 
-  /* ផ្នែក Crazii.com & Live Canvas Chart */
-  .chart-header-bar {
+  /* ផ្នែកក្រាហ្វិក AI Candlestick ផ្ទាល់ខ្លួន (មិនត្រូវការ Login ឬ Sponsor Code) */
+  .chart-toolbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 6px;
-    margin-bottom: 8px;
-  }
-  .tabs-nav {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 5px;
-    flex: 1;
-  }
-  .tb-btn {
-    background: #111827; border: 1px solid #334155;
-    padding: 8px 6px; font-size: 11.5px; border-radius: 8px; cursor: pointer;
-  }
-  .tb-btn.active { background: #7c3aed; border-color: #a855f7; }
-  .ext-crazii-btn {
-    background: #0284c7;
-    color: #fff;
-    text-decoration: none;
+    background: #111827;
+    border: 1px solid #1e293b;
+    border-bottom: none;
+    border-radius: 12px 12px 0 0;
     padding: 8px 10px;
-    border-radius: 8px;
     font-size: 11.5px;
-    font-weight: bold;
-    white-space: nowrap;
+  }
+  .legend-pills { display: flex; gap: 8px; font-size: 10.5px; }
+  .zoom-btns { display: flex; gap: 5px; }
+  .z-btn {
+    background: #1e293b;
+    border: 1px solid #334155;
+    color: #fff;
+    padding: 3px 9px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
   }
   .view-frame {
     width: 100%;
-    height: 440px;
-    border-radius: 12px;
+    height: 360px;
+    border-radius: 0 0 12px 12px;
     overflow: hidden;
     border: 1px solid #1e293b;
     background: #050811;
@@ -394,7 +388,7 @@
 
 <div class="apex-wrap">
   <div class="top-bar">
-    <div class="brand-apex"><span class="live-orb"></span> QUANT AI APEX v8.0 (CRAZII)</div>
+    <div class="brand-apex"><span class="live-orb"></span> QUANT AI APEX v8.5</div>
     <div class="top-actions">
       <span class="ses-tag" id="sesPill">ម៉ោងទីផ្សារ...</span>
       <button class="btn-cfg" onclick="toggleCfg()">⚙️ Telegram &amp; AI</button>
@@ -534,20 +528,19 @@
     <div class="news-line" id="newsLine">📰 <strong>ព័ត៌មានទីផ្សារ៖</strong> កំពុងស្កេន...</div>
   </div>
 
-  <!-- ផ្នែកក្រាហ្វិក Crazii.com & Live Chart -->
-  <div class="chart-header-bar">
-    <div class="tabs-nav">
-      <button class="tb-btn active" id="tabCrazii" onclick="switchChartTab('crazii')">🌐 ក្រាហ្វិក Crazii.com</button>
-      <button class="tb-btn" id="tabLiveChart" onclick="switchChartTab('canvas')">📊 ក្រាហ្វិកផ្ទាល់ AI</button>
+  <!-- ក្រាហ្វិក Candlestick ផ្ទាល់ខ្លួនរបស់ AI (គូស EMA20, EMA50, SL, TP1 ស្វ័យប្រវត្តិ) -->
+  <div class="chart-toolbar">
+    <div class="legend-pills">
+      <span style="color:#38bdf8;font-weight:bold;">📊 AI LIVE CHART</span>
+      <span style="color:#facc15;">— EMA20</span>
+      <span style="color:#c084fc;">— EMA50</span>
     </div>
-    <a href="https://crazii.com" target="_blank" rel="noopener" class="ext-crazii-btn">↗️ បើក Crazii</a>
+    <div class="zoom-btns">
+      <button class="z-btn" onclick="changeZoom(-10)">➕</button>
+      <button class="z-btn" onclick="changeZoom(10)">➖</button>
+    </div>
   </div>
-
-  <div class="view-frame" id="frmCrazii">
-    <iframe src="https://crazii.com" style="width:100%;height:100%;border:none;" allow="fullscreen"></iframe>
-  </div>
-
-  <div class="view-frame" id="frmCanvas" style="display:none;">
+  <div class="view-frame" id="frmCanvas">
     <canvas id="liveCanvas"></canvas>
   </div>
 </div>
@@ -564,6 +557,7 @@ let latestTelegramPayload = "";
 let autoSentSignature = "";
 let latestCandlesForCanvas = [];
 let latestLevelsForCanvas = {};
+let visibleCandlesCount = 45;
 
 const dataCache = {};
 
@@ -573,12 +567,9 @@ window.addEventListener('DOMContentLoaded', () => {
   document.getElementById('groqIn').value = localStorage.getItem('groq_key') || '';
 });
 
-function switchChartTab(tab) {
-  document.getElementById('frmCrazii').style.display = tab === 'crazii' ? 'block' : 'none';
-  document.getElementById('frmCanvas').style.display = tab === 'canvas' ? 'block' : 'none';
-  document.getElementById('tabCrazii').classList.toggle('active', tab === 'crazii');
-  document.getElementById('tabLiveChart').classList.toggle('active', tab === 'canvas');
-  if (tab === 'canvas') drawLiveCandlestickChart();
+function changeZoom(delta) {
+  visibleCandlesCount = Math.max(20, Math.min(80, visibleCandlesCount + delta));
+  drawLiveCandlestickChart();
 }
 
 function setCandleMode(mode) {
@@ -628,7 +619,7 @@ async function testTelegram() {
   }
   localStorage.setItem('tg_token', tok);
   localStorage.setItem('tg_chat', cid);
-  const res = await sendTgMessage("✅ <b>តេស្តជោគជ័យ!</b> QUANT AI APEX v8.0 (Beyond-Pro Crazii Edition) បានភ្ជាប់ជាមួយ Telegram របស់អ្នករួចរាល់។");
+  const res = await sendTgMessage("✅ <b>តេស្តជោគជ័យ!</b> QUANT AI APEX v8.5 បានភ្ជាប់ជាមួយ Telegram របស់អ្នករួចរាល់ហើយ។");
   if (res.ok) alert("🎉 ផ្ញើសារជោគជ័យ! សូមពិនិត្យក្នុង Telegram របស់អ្នក។");
   else alert("❌ បរាជ័យ៖ " + res.error);
 }
@@ -664,6 +655,15 @@ function calcEMA(arr, p) {
   let e = arr[0];
   for (let i = 1; i < arr.length; i++) e = arr[i] * k + e * (1 - k);
   return e;
+}
+
+function calcEMASeries(arr, p) {
+  const k = 2 / (p + 1);
+  let res = [arr[0]];
+  for (let i = 1; i < arr.length; i++) {
+    res.push(arr[i] * k + res[i - 1] * (1 - k));
+  }
+  return res;
 }
 
 function calcRSI(arr, p = 14) {
@@ -859,71 +859,110 @@ function drawLiveCandlestickChart() {
   ctx.fillStyle = "#050811";
   ctx.fillRect(0, 0, w, h);
 
-  const data = latestCandlesForCanvas.slice(-45);
+  const allCloses = latestCandlesForCanvas.map(d => d.c);
+  const ema20All = calcEMASeries(allCloses, 20);
+  const ema50All = calcEMASeries(allCloses, 50);
+
+  const data = latestCandlesForCanvas.slice(-visibleCandlesCount);
+  const ema20 = ema20All.slice(-visibleCandlesCount);
+  const ema50 = ema50All.slice(-visibleCandlesCount);
+
   const highs = data.map(d => d.h);
   const lows = data.map(d => d.l);
   const maxP = Math.max(...highs);
   const minP = Math.min(...lows);
   const range = (maxP - minP) || 1;
-  const pad = 25;
+  const pad = 22;
+  const dec = latestLevelsForCanvas.dec || 2;
 
   const toY = (val) => pad + ((maxP - val) / range) * (h - pad * 2);
 
-  // គូសបន្ទាត់ Grid
+  // Grid & Price Axis
   ctx.strokeStyle = "#1e293b";
   ctx.lineWidth = 0.5;
   for (let i = 0; i <= 4; i++) {
     const y = pad + (i / 4) * (h - pad * 2);
     ctx.beginPath();
     ctx.moveTo(0, y);
-    ctx.lineTo(w - 55, y);
+    ctx.lineTo(w - 58, y);
     ctx.stroke();
 
     const priceLbl = maxP - (i / 4) * range;
     ctx.fillStyle = "#64748b";
     ctx.font = "10px sans-serif";
-    ctx.fillText(priceLbl.toFixed(latestLevelsForCanvas.dec || 2), w - 52, y + 3);
+    ctx.fillText(priceLbl.toFixed(dec), w - 54, y + 3);
   }
 
-  // គូសទៀន Candlestick
   const candleW = (w - 65) / data.length;
+
+  // គូសខ្សែ EMA 20 និង EMA 50
+  const drawEMA = (series, color) => {
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    series.forEach((val, idx) => {
+      const x = idx * candleW + candleW / 2 + 4;
+      const y = toY(val);
+      if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+  };
+  drawEMA(ema20, "#facc15");
+  drawEMA(ema50, "#c084fc");
+
+  // គូសទៀន Candlestick
   data.forEach((c, idx) => {
-    const x = idx * candleW + candleW / 2 + 5;
+    const x = idx * candleW + candleW / 2 + 4;
     const isBull = c.c >= c.o;
     ctx.strokeStyle = isBull ? "#10b981" : "#ef4444";
     ctx.fillStyle = isBull ? "#10b981" : "#ef4444";
     ctx.lineWidth = 1.2;
 
-    // Wick
     ctx.beginPath();
     ctx.moveTo(x, toY(c.h));
     ctx.lineTo(x, toY(c.l));
     ctx.stroke();
 
-    // Body
     const yO = toY(c.o);
     const yC = toY(c.c);
     const bodyH = Math.max(2, Math.abs(yC - yO));
     ctx.fillRect(x - candleW * 0.32, Math.min(yO, yC), candleW * 0.64, bodyH);
   });
 
+  // គូសបន្ទាត់តម្លៃបច្ចុប្បន្ន (Live Price Line)
+  const lastPrice = data[data.length - 1].c;
+  const liveY = toY(lastPrice);
+  ctx.strokeStyle = "#38bdf8";
+  ctx.setLineDash([2, 2]);
+  ctx.beginPath();
+  ctx.moveTo(0, liveY);
+  ctx.lineTo(w - 58, liveY);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = "#0284c7";
+  ctx.fillRect(w - 58, liveY - 8, 56, 16);
+  ctx.fillStyle = "#fff";
+  ctx.font = "bold 9.5px sans-serif";
+  ctx.fillText(lastPrice.toFixed(dec), w - 55, liveY + 3);
+
   // គូសបន្ទាត់ SL និង TP1 បើមានសញ្ញា
   if (latestLevelsForCanvas.sl) {
-    const drawLine = (val, color, label) => {
+    const drawTarget = (val, color, label) => {
       if (val < minP || val > maxP) return;
       const y = toY(val);
       ctx.strokeStyle = color;
       ctx.setLineDash([4, 4]);
       ctx.beginPath();
       ctx.moveTo(0, y);
-      ctx.lineTo(w - 55, y);
+      ctx.lineTo(w - 58, y);
       ctx.stroke();
       ctx.setLineDash([]);
       ctx.fillStyle = color;
-      ctx.fillText(label, 8, y - 4);
+      ctx.font = "bold 10px sans-serif";
+      ctx.fillText(`${label}: ${val.toFixed(dec)}`, 6, y - 4);
     };
-    drawLine(latestLevelsForCanvas.sl, "#ef4444", "SL");
-    drawLine(latestLevelsForCanvas.tp1, "#10b981", "TP1");
+    drawTarget(latestLevelsForCanvas.sl, "#ef4444", "SL");
+    drawTarget(latestLevelsForCanvas.tp1, "#10b981", "TP1");
   }
 }
 
@@ -939,7 +978,7 @@ async function runApexAI(manual = false) {
   if (manual) pillWrap.innerHTML = '<span class="apex-pill a-wait">⚡ កំពុងស្កេន APEX 12 ចំណុច...</span>';
 
   const [cEntry, cH1, cH4, news] = await Promise.all([
-    fetchFastCandles(sym, tf, 85, 5000),
+    fetchFastCandles(sym, tf, 90, 5000),
     tf === "1h" ? Promise.resolve(null) : fetchFastCandles(sym, "1h", 60, 120000),
     fetchFastCandles(sym, "4h", 60, 180000),
     fetchNewsFast(sym)
@@ -1112,9 +1151,8 @@ async function runApexAI(manual = false) {
   document.getElementById('xTP3').innerHTML = tp3Str;
   updateLot();
 
-  if (document.getElementById('frmCanvas').style.display === 'block') {
-    drawLiveCandlestickChart();
-  }
+  // គូសក្រាហ្វិក Candlestick ភ្លាមៗដោយមិនត្រូវការ Login ឬ Sponsor Code
+  drawLiveCandlestickChart();
 
   latestTelegramPayload = `📊 <b>QUANT AI APEX (${name} - ${tf})</b>\n` +
     `🚦 សញ្ញា៖ <b>${action === "BUY" ? "🟢 APEX BUY" : (action === "SELL" ? "🔴 APEX SELL" : "🟡 WAIT / រង់ចាំ")}</b>\n` +
@@ -1151,6 +1189,7 @@ function onMarketSwitch() {
   runApexAI(true);
 }
 
+window.addEventListener('resize', drawLiveCandlestickChart);
 runApexAI(false);
 setInterval(() => runApexAI(false), 15000);
 </script>
