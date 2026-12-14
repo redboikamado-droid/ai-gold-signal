@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Institutional Quant & AI Terminal v5.0</title>
+<title>QUANT AI PRO v6.0 - 4-Tier Hybrid Trading System</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -21,7 +21,6 @@
     padding: 13px;
     box-shadow: 0 20px 50px rgba(0,0,0,0.95);
   }
-  /* របារខាងលើ */
   .top-header {
     display: flex;
     justify-content: space-between;
@@ -59,15 +58,16 @@
   }
   .cfg-btn {
     background: #1e293b;
-    border: 1px solid #334155;
+    border: 1px solid #38bdf8;
     color: #38bdf8;
     padding: 4px 9px;
     border-radius: 8px;
     font-size: 11px;
+    font-weight: bold;
     cursor: pointer;
   }
 
-  /* ផ្ទាំងកំណត់ AI API & Telegram (លាក់ទុក បើកពេលចុច Settings) */
+  /* ផ្ទាំងកំណត់ AI & Telegram */
   .settings-drawer {
     display: none;
     background: #11192c;
@@ -84,7 +84,7 @@
     background: #060913;
     border: 1px solid #334155;
     color: #fff;
-    padding: 7px 9px;
+    padding: 8px 9px;
     border-radius: 7px;
     font-size: 12px;
   }
@@ -92,13 +92,12 @@
     background: #10b981;
     color: #000;
     border: none;
-    padding: 7px;
+    padding: 8px;
     border-radius: 7px;
     font-weight: bold;
     cursor: pointer;
   }
 
-  /* របារជ្រើសរើសទីផ្សារ */
   .ctrl-bar {
     display: grid;
     grid-template-columns: 1.5fr 1fr auto;
@@ -123,7 +122,7 @@
   }
   .btn-run:active { transform: scale(0.96); }
 
-  /* ផ្ទាំងតម្លៃ និងសញ្ញា AI កម្រិត Pro */
+  /* ផ្ទាំងតម្លៃ និងសញ្ញា AI */
   .signal-hero {
     background: linear-gradient(180deg, #11192c 0%, #0b1120 100%);
     border: 1px solid #1e293b;
@@ -156,22 +155,22 @@
 
   .score-meter { font-size: 12px; color: #94a3b8; }
 
-  /* Triple Timeframe Bar (M15 + H1 + H4) */
+  /* របារ 4-Tier Status (Entry + H1 + H4 + News Sentiment) */
   .mtf-bar {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
     margin-bottom: 10px;
   }
   .mtf-card {
     background: #11192c;
     border: 1px solid #1e293b;
     border-radius: 9px;
-    padding: 7px;
+    padding: 7px 4px;
     text-align: center;
-    font-size: 11.5px;
+    font-size: 11px;
   }
-  .mtf-card span { display: block; font-size: 10px; color: #94a3b8; margin-bottom: 2px; }
+  .mtf-card span { display: block; font-size: 9.5px; color: #94a3b8; margin-bottom: 2px; }
 
   /* Premium / Discount SMC Bar */
   .smc-zone {
@@ -194,7 +193,7 @@
   }
   .smc-bot { display: flex; justify-content: space-between; font-size: 10px; color: #94a3b8; }
 
-  /* ផែនការជួញដូរ 4 ប្រអប់ */
+  /* ផែនការជួញដូរ */
   .trade-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -235,7 +234,7 @@
   .r-out span { display: block; font-size: 9.5px; color: #38bdf8; }
   .r-out strong { font-size: 14px; color: #fff; }
 
-  /* តារាងវិភាគ 8 ចំណុច Pro Matrix */
+  /* តារាងវិភាគ 8 ចំណុច */
   .pro-matrix {
     background: #11192c;
     border: 1px solid #1e293b;
@@ -259,7 +258,7 @@
     justify-content: space-between;
   }
 
-  /* ប្រអប់ AI Deep Analyst */
+  /* ប្រអប់ AI Deep Analyst & Live News */
   .ai-report-card {
     background: linear-gradient(180deg, #11192c 0%, #0c1322 100%);
     border-left: 4px solid #38bdf8;
@@ -273,6 +272,14 @@
     display: inline-block; background: #0284c7; color: #fff;
     font-size: 10px; font-weight: bold; padding: 2px 7px; border-radius: 4px; margin-bottom: 5px;
   }
+  .news-ticker {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed #334155;
+    font-size: 11.5px;
+    color: #94a3b8;
+  }
+  .news-ticker strong { color: #fbbf24; }
 
   /* Tabs ក្រាហ្វិក & ព័ត៌មាន */
   .view-tabs {
@@ -294,22 +301,21 @@
 <body>
 
 <div class="pro-terminal">
-  <!-- ក្បាលខាងលើ -->
   <div class="top-header">
-    <div class="brand-name"><span class="pulse-dot"></span> QUANT AI PRO v5.0</div>
+    <div class="brand-name"><span class="pulse-dot"></span> QUANT AI PRO v6.0 (4-TIER)</div>
     <div class="header-tools">
       <span class="ses-badge" id="sessionPill">ម៉ោងទីផ្សារ...</span>
       <button class="cfg-btn" onclick="toggleSettings()">⚙️ AI &amp; Alert</button>
     </div>
   </div>
 
-  <!-- ផ្ទាំងកំណត់ Groq AI & Telegram Alert -->
+  <!-- ផ្ទាំងកំណត់ Groq AI & Telegram -->
   <div class="settings-drawer" id="settingsBox">
-    <h4>⚙️ ភ្ជាប់ AI ជំនាន់ខ្ពស់ (Groq Llama-3) &amp; Telegram Alert (ស្រេចចិត្ត)</h4>
+    <h4>⚙️ ភ្ជាប់ AI ជាន់ទី ៤ (Groq Llama-3 70B) &amp; Telegram Alert</h4>
     <div class="set-grid">
       <input type="text" id="groqKeyInput" placeholder="Groq API Key (ឥតគិតថ្លៃពី console.groq.com)">
-      <input type="text" id="tgTokenInput" placeholder="Telegram Bot Token (សម្រាប់ផ្ញើសញ្ញាចូល Telegram)">
-      <input type="text" id="tgChatInput" placeholder="Telegram Chat ID របស់អ្នក">
+      <input type="text" id="tgTokenInput" placeholder="Telegram Bot Token">
+      <input type="text" id="tgChatInput" placeholder="Telegram Chat ID">
       <button class="save-cfg" onclick="saveSettings()">💾 រក្សាទុកការកំណត់</button>
     </div>
   </div>
@@ -332,7 +338,7 @@
       <option value="1h|60">H1 (Trend)</option>
     </select>
 
-    <button class="btn-run" onclick="runProEngine(true)">⚡ ស្កេន AI</button>
+    <button class="btn-run" onclick="runHybrid4TierAI(true)">⚡ ស្កេន AI</button>
   </div>
 
   <!-- ផ្ទាំងតម្លៃ និងការសម្រេចចិត្ត -->
@@ -341,18 +347,19 @@
       <span class="p-big" id="livePrice">--.--</span>
       <span class="p-diff" id="liveDiff">--</span>
     </div>
-    <div id="verdictWrap"><span class="sig-badge b-wait">កំពុងវិភាគ 3 Timeframes...</span></div>
-    <div class="score-meter" id="confluenceScore">កំពុងផ្ទៀងផ្ទាត់ M15 + H1 + H4 និង Smart Money...</div>
+    <div id="verdictWrap"><span class="sig-badge b-wait">កំពុងដំណើរការ AI 4 ជាន់...</span></div>
+    <div class="score-meter" id="confluenceScore">កំពុងវិភាគ Technical + 3 Timeframes + News Sentiment...</div>
   </div>
 
-  <!-- Triple Timeframe Alignment -->
+  <!-- របារ 4-Tier Alignment -->
   <div class="mtf-bar">
     <div class="mtf-card"><span>ENTRY TF</span><strong id="tfEntryTrend">--</strong></div>
     <div class="mtf-card"><span>H1 STRUCTURE</span><strong id="tfH1Trend">--</strong></div>
-    <div class="mtf-card"><span>H4 MACRO TREND</span><strong id="tfH4Trend">--</strong></div>
+    <div class="mtf-card"><span>H4 MACRO</span><strong id="tfH4Trend">--</strong></div>
+    <div class="mtf-card"><span>NEWS SENTIMENT</span><strong id="newsSentBadge">--</strong></div>
   </div>
 
-  <!-- Premium / Discount Zone -->
+  <!-- Premium / Discount SMC Zone -->
   <div class="smc-zone">
     <div class="smc-top">
       <span style="color:#34d399;">DISCOUNT (តំបន់ទិញ)</span>
@@ -391,7 +398,7 @@
     </div>
   </div>
 
-  <!-- តារាងវិភាគ 8 ចំណុច Pro Matrix -->
+  <!-- តារាងវិភាគ 8 ចំណុច -->
   <div class="pro-matrix">
     <div class="pm-head">🔬 តារាងវិភាគបច្ចេកទេស &amp; SMC 8 ចំណុច (INSTITUTIONAL MATRIX)</div>
     <div class="pm-grid">
@@ -406,17 +413,20 @@
     </div>
   </div>
 
-  <!-- របាយការណ៍ AI Analyst -->
+  <!-- របាយការណ៍ AI Analyst & ព័ត៌មានសេដ្ឋកិច្ច -->
   <div class="ai-report-card">
-    <span class="ai-tag" id="aiEngineTag">🤖 QUANT AI ANALYST</span>
-    <div id="aiNarrative">កំពុងវិភាគទិន្នន័យទីផ្សារពិតប្រាកដពី 3 Timeframes...</div>
+    <span class="ai-tag" id="aiEngineTag">🤖 HYBRID 4-TIER AI ANALYST</span>
+    <div id="aiNarrative">កំពុងវិភាគទិន្នន័យទីផ្សារពិតប្រាកដ និងព័ត៌មានសេដ្ឋកិច្ចសកល...</div>
+    <div class="news-ticker" id="latestNewsLine">
+      📰 <strong>ព័ត៌មានទីផ្សារចុងក្រោយ៖</strong> កំពុងស្កេនព័ត៌មានសេដ្ឋកិច្ច...
+    </div>
   </div>
 
-  <!-- Tabs ក្រាហ្វិក / រង្វាស់ / ព័ត៌មាន -->
+  <!-- Tabs ក្រាហ្វិក / រង្វាស់ / ប្រតិទិនព័ត៌មាន -->
   <div class="view-tabs">
     <button class="v-btn active" id="tChart" onclick="setTab('chart')">📈 ក្រាហ្វិកផ្ទាល់</button>
     <button class="v-btn" id="tMeter" onclick="setTab('meter')">🎯 រង្វាស់ AI</button>
-    <button class="v-btn" id="tNews" onclick="setTab('news')">📰 ព័ត៌មានសេដ្ឋកិច្ច</button>
+    <button class="v-btn" id="tNews" onclick="setTab('news')">📰 ប្រតិទិនព័ត៌មាន</button>
   </div>
 
   <div class="frame-container" id="fChart"></div>
@@ -430,7 +440,6 @@ let currentRiskDist = 0;
 let currentPipVal = 10;
 let lastSentSignalKey = "";
 
-// ផ្ទុកការកំណត់ដែលបានរក្សាទុក
 window.addEventListener('DOMContentLoaded', () => {
   document.getElementById('groqKeyInput').value = localStorage.getItem('groq_key') || '';
   document.getElementById('tgTokenInput').value = localStorage.getItem('tg_token') || '';
@@ -448,10 +457,9 @@ function saveSettings() {
   localStorage.setItem('tg_chat', document.getElementById('tgChatInput').value.trim());
   alert("✅ រក្សាទុកការកំណត់ AI និង Telegram រួចរាល់!");
   toggleSettings();
-  runProEngine(true);
+  runHybrid4TierAI(true);
 }
 
-// បន្លឺសំឡេងរោទ៍ពេលមានសញ្ញា A+
 function playAlertBeep() {
   try {
     const ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -466,7 +474,6 @@ function playAlertBeep() {
   } catch (e) {}
 }
 
-// ផ្ញើសារចូល Telegram ស្វ័យប្រវត្តិ
 async function sendTelegramSignal(msg) {
   const token = localStorage.getItem('tg_token');
   const chatId = localStorage.getItem('tg_chat');
@@ -480,7 +487,37 @@ async function sendTelegramSignal(msg) {
   } catch (e) {}
 }
 
-// ហៅ Groq AI (Llama 3 70B) ដើម្បីសរសេរការវិភាគស៊ីជម្រៅជាភាសាខ្មែរ
+// ជាន់ទី ៣៖ ទាញព័ត៌មានសេដ្ឋកិច្ច និងវិភាគ Sentiment ដោយស្វ័យប្រវត្តិ
+async function fetchNewsSentiment(symbol) {
+  try {
+    const query = symbol.includes("XAU") ? "gold+price+XAUUSD+federal+reserve" : (symbol.includes("BTC") ? "bitcoin+crypto+market" : "forex+USD+interest+rate");
+    const rssUrl = `https://api.rss2json.com/v1/api.json?rss_url=https://news.google.com/rss/search?q=${query}&hl=en-US&gl=US&ceid=US:en`;
+    const res = await fetch(rssUrl);
+    const data = await res.json();
+
+    if (data && data.items && data.items.length > 0) {
+      const topTitles = data.items.slice(0, 4).map(i => i.title);
+      const combinedText = topTitles.join(" ").toLowerCase();
+
+      // វិភាគពាក្យគន្លឹះសេដ្ឋកិច្ច (Sentiment NLP Scoring)
+      let sentimentScore = 0;
+      const bullWords = ["surge", "rise", "jump", "gain", "high", "rally", "rate cut", "dovish", "inflation", "safe haven", "climb"];
+      const bearWords = ["fall", "drop", "plunge", "decline", "low", "rate hike", "hawkish", "strong dollar", "slump", "retreat"];
+
+      bullWords.forEach(w => { if (combinedText.includes(w)) sentimentScore += 1; });
+      bearWords.forEach(w => { if (combinedText.includes(w)) sentimentScore -= 1; });
+
+      return {
+        headline: topTitles[0],
+        score: sentimentScore,
+        label: sentimentScore > 0 ? "🟢 Bullish News" : (sentimentScore < 0 ? "🔴 Bearish News" : "⚪ Neutral News")
+      };
+    }
+  } catch (e) {}
+  return { headline: "ទីផ្សារកំពុងរង់ចាំទិន្នន័យសេដ្ឋកិច្ចបន្ទាប់", score: 0, label: "⚪ Neutral" };
+}
+
+// ជាន់ទី ៤៖ Groq Llama-3 70B Reasoning Engine
 async function askGroqAIAnalyst(summaryPrompt) {
   const groqKey = localStorage.getItem('groq_key');
   if (!groqKey) return null;
@@ -494,11 +531,11 @@ async function askGroqAIAnalyst(summaryPrompt) {
       body: JSON.stringify({
         model: "llama-3.3-70b-versatile",
         messages: [
-          { role: "system", content: "អ្នកគឺជាអ្នកជំនាញវិភាគទីផ្សារ Forex និងហាងឆេងមាសកម្រិតស្ថាប័ន (Institutional Trader)។ សូមសរសេរការវិភាគខ្លី ច្បាស់លាស់ ជាភាសាខ្មែរ ត្រឹម 3 ប្រយោគ ដោយផ្អែកលើទិន្នន័យបច្ចេកទេសដែលបានផ្តល់ឱ្យ។" },
+          { role: "system", content: "អ្នកគឺជាអ្នកជំនាញវិភាគទីផ្សារ Forex និងហាងឆេងមាសកម្រិតស្ថាប័ន (Institutional Quant Trader)។ សូមសរសេរការវិភាគច្បាស់លាស់ ជាភាសាខ្មែរ ត្រឹម 3 ប្រយោគ ដោយបញ្ចូលទាំងការវិភាគបច្ចេកទេស និងព័ត៌មានសេដ្ឋកិច្ចដែលបានផ្តល់ឱ្យ។" },
           { role: "user", content: summaryPrompt }
         ],
         temperature: 0.3,
-        max_tokens: 220
+        max_tokens: 240
       })
     });
     const data = await res.json();
@@ -543,7 +580,6 @@ function calcATR(h, l, c, p = 14) {
   return sum / p;
 }
 
-// គណនាកម្លាំង ADX (Trend Strength)
 function calcADX(h, l, c, p = 14) {
   if (c.length <= p * 2) return 20;
   let plusDM = 0, minusDM = 0, trSum = 0;
@@ -557,13 +593,10 @@ function calcADX(h, l, c, p = 14) {
   if (trSum === 0) return 20;
   const plusDI = (plusDM / trSum) * 100;
   const minusDI = (minusDM / trSum) * 100;
-  const dx = Math.abs(plusDI - minusDI) / (plusDI + minusDI + 0.0001) * 100;
-  return dx;
+  return Math.abs(plusDI - minusDI) / (plusDI + minusDI + 0.0001) * 100;
 }
 
-// ចាប់ទម្រង់ទៀន Candlestick Patterns
 function detectCandlePattern(c1, c2) {
-  const body1 = Math.abs(c1.c - c1.o);
   const body2 = Math.abs(c2.c - c2.o);
   const upperWick = c2.h - Math.max(c2.o, c2.c);
   const lowerWick = Math.min(c2.o, c2.c) - c2.l;
@@ -575,7 +608,6 @@ function detectCandlePattern(c1, c2) {
   return "⚪ Standard Bar";
 }
 
-// ចាប់ Fair Value Gap (SMC Imbalance)
 function detectFVG(c1, c2, c3) {
   if (c3.l > c1.h) return "🟢 Bullish FVG";
   if (c3.h < c1.l) return "🔴 Bearish FVG";
@@ -610,7 +642,7 @@ async function fetchCandles(sym, tf, size) {
   return null;
 }
 
-async function runProEngine(manual = false) {
+async function runHybrid4TierAI(manual = false) {
   updateClockSession();
   const [sym, , name, decStr, pipStr] = document.getElementById('pairSel').value.split('|');
   const [tf] = document.getElementById('tfSel').value.split('|');
@@ -621,14 +653,18 @@ async function runProEngine(manual = false) {
   const scoreMeter = document.getElementById('confluenceScore');
   const aiNarrative = document.getElementById('aiNarrative');
 
-  if (manual) verdictWrap.innerHTML = '<span class="sig-badge b-wait">កំពុងស្កេន M15 + H1 + H4...</span>';
+  if (manual) verdictWrap.innerHTML = '<span class="sig-badge b-wait">កំពុងវិភាគ AI 4 ជាន់...</span>';
 
-  // ទាញទិន្នន័យ 3 Timeframe ព្រមគ្នា
-  const [cEntry, cH1, cH4] = await Promise.all([
+  // ទាញទិន្នន័យព្រមគ្នា៖ Entry TF, H1, H4 និង Live News Sentiment
+  const [cEntry, cH1, cH4, newsData] = await Promise.all([
     fetchCandles(sym, tf, 90),
     tf === "1h" ? Promise.resolve(null) : fetchCandles(sym, "1h", 60),
-    fetchCandles(sym, "4h", 60)
+    fetchCandles(sym, "4h", 60),
+    fetchNewsSentiment(sym)
   ]);
+
+  document.getElementById('newsSentBadge').innerHTML = newsData.label;
+  document.getElementById('latestNewsLine').innerHTML = `📰 <strong>ព័ត៌មានទីផ្សារចុងក្រោយ៖</strong> ${newsData.headline}`;
 
   if (!cEntry) {
     scoreMeter.innerHTML = "⚠️ កំពុងរង់ចាំកូតា API (សូមរង់ចាំ 30 វិនាទី ហើយចុច ស្កេន AI)";
@@ -671,7 +707,7 @@ async function runProEngine(manual = false) {
   document.getElementById('tfH1Trend').innerHTML = h1Bull ? "🟢 BULLISH" : (h1Bear ? "🔴 BEARISH" : "🟡 RANGE");
   document.getElementById('tfH4Trend').innerHTML = h4Bull ? "🟢 BULLISH" : (h4Bear ? "🔴 BEARISH" : "🟡 RANGE");
 
-  // 2. Premium & Discount Zone (ពី H1 30 ដើម)
+  // 2. Premium & Discount Zone
   const h1H = h1List.map(x => x.h), h1L = h1List.map(x => x.l);
   const rHigh = Math.max(...h1H.slice(-30));
   const rLow = Math.min(...h1L.slice(-30));
@@ -691,13 +727,11 @@ async function runProEngine(manual = false) {
   const pattern = detectCandlePattern(conf2, conf1);
   const fvg = detectFVG(conf3, conf2, conf1);
 
-  // Bollinger Bands Squeeze Check
   const slice20 = closes.slice(-20);
   const mean20 = slice20.reduce((a, b) => a + b, 0) / 20;
   const std20 = Math.sqrt(slice20.map(x => Math.pow(x - mean20, 2)).reduce((a, b) => a + b, 0) / 20);
   const bbWidth = (std20 * 4) / mean20 * 100;
 
-  // Pivot S1 / R1
   const pHigh = Math.max(...highs.slice(-24)), pLow = Math.min(...lows.slice(-24));
   const pivot = (pHigh + pLow + price) / 3;
   const r1 = (2 * pivot) - pLow, s1 = (2 * pivot) - pHigh;
@@ -711,16 +745,17 @@ async function runProEngine(manual = false) {
   document.getElementById('mSup').innerHTML = s1.toFixed(dec);
   document.getElementById('mRes').innerHTML = r1.toFixed(dec);
 
-  // 4. គណនាពិន្ទុ AI Confluence Score (0 - 100%)
+  // 4. គណនាពិន្ទុ Hybrid AI Score (Technical + SMC + News Sentiment)
   let buyScore = 0, sellScore = 0;
-  if (entryBull) buyScore += 25; if (entryBear) sellScore += 25;
-  if (h1Bull) buyScore += 25; if (h1Bear) sellScore += 25;
+  if (entryBull) buyScore += 22; if (entryBear) sellScore += 22;
+  if (h1Bull) buyScore += 23; if (h1Bear) sellScore += 23;
   if (h4Bull) buyScore += 15; if (h4Bear) sellScore += 15;
   if (pdPct < 65 && rsi > 50 && rsi < 72) buyScore += 15;
   if (pdPct > 35 && rsi < 50 && rsi > 28) sellScore += 15;
-  if (adx > 20) { buyScore += 10; sellScore += 10; }
-  if (pattern.includes("Bullish") || fvg.includes("Bullish")) buyScore += 10;
-  if (pattern.includes("Bearish") || fvg.includes("Bearish")) sellScore += 10;
+  if (adx > 20) { buyScore += 8; sellScore += 8; }
+  if (pattern.includes("Bullish") || fvg.includes("Bullish")) buyScore += 9;
+  if (pattern.includes("Bearish") || fvg.includes("Bearish")) sellScore += 9;
+  if (newsData.score > 0) buyScore += 8; if (newsData.score < 0) sellScore += 8;
 
   const swingHigh = Math.max(...highs.slice(-10));
   const swingLow = Math.min(...lows.slice(-10));
@@ -737,20 +772,20 @@ async function runProEngine(manual = false) {
     const tp1 = price + (risk * 1.5);
     const tp2 = price + (risk * 3.0);
 
-    verdictWrap.innerHTML = '<span class="sig-badge b-buy">🟢 A+ INSTITUTIONAL BUY</span>';
-    scoreMeter.innerHTML = `កម្រិតទំនុកចិត្ត AI: <b style="color:#34d399;">${Math.min(buyScore, 98)}%</b> (Triple-TF Aligned)`;
+    verdictWrap.innerHTML = '<span class="sig-badge b-buy">🟢 A+ HYBRID AI BUY</span>';
+    scoreMeter.innerHTML = `កម្រិតទំនុកចិត្ត AI 4 ជាន់: <b style="color:#34d399;">${Math.min(buyScore, 98)}%</b>`;
     document.getElementById('vEntry').innerHTML = price.toFixed(dec);
     document.getElementById('vSL').innerHTML = sl.toFixed(dec);
     document.getElementById('vTP1').innerHTML = tp1.toFixed(dec);
     document.getElementById('vTP2').innerHTML = tp2.toFixed(dec);
 
-    narrativeText = `ប្រព័ន្ធ AI រកឃើញសញ្ញាទិញកម្រិតខ្ពស់លើ <b>${name} (${tf})</b> ដោយសារនិន្នាការ H1 និង ${tf} ស៊ីសង្វាក់គ្នាឡើងលើ ហើយតម្លៃស្ថិតនៅកម្រិត ${pdPct.toFixed(0)}% នៃប្រអប់ SMC។ ចូលទិញនៅ <b>${price.toFixed(dec)}</b> ដាក់ SL នៅ <b>${sl.toFixed(dec)}</b> ហើយពេលដល់ TP1 (<b>${tp1.toFixed(dec)}</b>) សូមរំកិល SL មកស្មើដើម។`;
+    narrativeText = `ប្រព័ន្ធ AI ទាំង ៤ ជាន់បញ្ជាក់សញ្ញាទិញលើ <b>${name} (${tf})</b> ដោយនិន្នាការ H1/Entry ឡើងស្របគ្នា ជាមួយអារម្មណ៍ព័ត៌មានទីផ្សារ (${newsData.label})។ ចូលទិញនៅ <b>${price.toFixed(dec)}</b> ដាក់ SL នៅ <b>${sl.toFixed(dec)}</b> ហើយរំកិល SL មកស្មើដើមពេលប៉ះ TP1 (<b>${tp1.toFixed(dec)}</b>)។`;
 
     const sigKey = `BUY_${sym}_${tf}_${Math.floor(price)}`;
     if (lastSentSignalKey !== sigKey) {
       lastSentSignalKey = sigKey;
       playAlertBeep();
-      sendTelegramSignal(`🟢 <b>A+ SNIPER BUY: ${name} (${tf})</b>\n💰 Entry: ${price.toFixed(dec)}\n🛑 SL: ${sl.toFixed(dec)}\n🎯 TP1: ${tp1.toFixed(dec)}\n🚀 TP2: ${tp2.toFixed(dec)}\n📊 AI Score: ${Math.min(buyScore, 98)}%`);
+      sendTelegramSignal(`🟢 <b>A+ HYBRID AI BUY: ${name} (${tf})</b>\n💰 Entry: ${price.toFixed(dec)}\n🛑 SL: ${sl.toFixed(dec)}\n🎯 TP1: ${tp1.toFixed(dec)}\n🚀 TP2: ${tp2.toFixed(dec)}\n📰 Sentiment: ${newsData.label}\n📊 AI Score: ${Math.min(buyScore, 98)}%`);
     }
   } else if (sellScore >= 75 && entryBear && pdPct > 22) {
     finalAction = "SELL";
@@ -760,20 +795,20 @@ async function runProEngine(manual = false) {
     const tp1 = price - (risk * 1.5);
     const tp2 = price - (risk * 3.0);
 
-    verdictWrap.innerHTML = '<span class="sig-badge b-sell">🔴 A+ INSTITUTIONAL SELL</span>';
-    scoreMeter.innerHTML = `កម្រិតទំនុកចិត្ត AI: <b style="color:#f87171;">${Math.min(sellScore, 98)}%</b> (Triple-TF Aligned)`;
+    verdictWrap.innerHTML = '<span class="sig-badge b-sell">🔴 A+ HYBRID AI SELL</span>';
+    scoreMeter.innerHTML = `កម្រិតទំនុកចិត្ត AI 4 ជាន់: <b style="color:#f87171;">${Math.min(sellScore, 98)}%</b>`;
     document.getElementById('vEntry').innerHTML = price.toFixed(dec);
     document.getElementById('vSL').innerHTML = sl.toFixed(dec);
     document.getElementById('vTP1').innerHTML = tp1.toFixed(dec);
     document.getElementById('vTP2').innerHTML = tp2.toFixed(dec);
 
-    narrativeText = `ប្រព័ន្ធ AI រកឃើញសញ្ញាលក់កម្រិតខ្ពស់លើ <b>${name} (${tf})</b> ដោយនិន្នាការធំ និងតូចស្ថិតក្រោមសម្ពាធលក់ដូចគ្នា ជាមួយកម្លាំង ADX ${adx.toFixed(1)}។ ចូលលក់នៅ <b>${price.toFixed(dec)}</b> ដាក់ SL នៅ <b>${sl.toFixed(dec)}</b> ហើយរំកិល SL ស្មើដើមពេលប៉ះ TP1 (<b>${tp1.toFixed(dec)}</b>)។`;
+    narrativeText = `ប្រព័ន្ធ AI ទាំង ៤ ជាន់បញ្ជាក់សញ្ញាលក់លើ <b>${name} (${tf})</b> ដោយសារសម្ពាធលក់ពី H1 និង Entry TF ស៊ីសង្វាក់គ្នា រួមជាមួយព័ត៌មានទីផ្សារ (${newsData.label})។ ចូលលក់នៅ <b>${price.toFixed(dec)}</b> ដាក់ SL នៅ <b>${sl.toFixed(dec)}</b> ហើយរំកិល SL ស្មើដើមពេលប៉ះ TP1 (<b>${tp1.toFixed(dec)}</b>)។`;
 
     const sigKey = `SELL_${sym}_${tf}_${Math.floor(price)}`;
     if (lastSentSignalKey !== sigKey) {
       lastSentSignalKey = sigKey;
       playAlertBeep();
-      sendTelegramSignal(`🔴 <b>A+ SNIPER SELL: ${name} (${tf})</b>\n💰 Entry: ${price.toFixed(dec)}\n🛑 SL: ${sl.toFixed(dec)}\n🎯 TP1: ${tp1.toFixed(dec)}\n🚀 TP2: ${tp2.toFixed(dec)}\n📊 AI Score: ${Math.min(sellScore, 98)}%`);
+      sendTelegramSignal(`🔴 <b>A+ HYBRID AI SELL: ${name} (${tf})</b>\n💰 Entry: ${price.toFixed(dec)}\n🛑 SL: ${sl.toFixed(dec)}\n🎯 TP1: ${tp1.toFixed(dec)}\n🚀 TP2: ${tp2.toFixed(dec)}\n📰 Sentiment: ${newsData.label}\n📊 AI Score: ${Math.min(sellScore, 98)}%`);
     }
   } else {
     currentRiskDist = minRisk;
@@ -784,20 +819,19 @@ async function runProEngine(manual = false) {
     document.getElementById('vTP1').innerHTML = "--";
     document.getElementById('vTP2').innerHTML = "--";
 
-    narrativeText = `បច្ចុប្បន្ន <b>${name} (${tf})</b> មិនទាន់មានសញ្ញាកម្រិត A+ ទេ ដោយសារ Timeframe ធំ និងតូចមិនទាន់រត់ស្របគ្នា ឬតម្លៃកំពុងស្ថិតនៅតំបន់កណ្តាល (${pdPct.toFixed(0)}%)។ កំពូល Trader នឹងរង់ចាំឱ្យតម្លៃបំបែក Support (${s1.toFixed(dec)}) ឬ Resistance (${r1.toFixed(dec)}) សិន។`;
+    narrativeText = `បច្ចុប្បន្ន <b>${name} (${tf})</b> មិនទាន់មានសញ្ញាកម្រិត A+ ទេ ដោយសារ Timeframe ធំ និងតូចមិនទាន់រត់ស្របគ្នា ឬតម្លៃស្ថិតនៅតំបន់កណ្តាល (${pdPct.toFixed(0)}%)។ សូមរង់ចាំឱ្យតម្លៃបំបែក Support (${s1.toFixed(dec)}) ឬ Resistance (${r1.toFixed(dec)}) សិន។`;
   }
 
   calcLotSize();
 
-  // ប្រសិនបើបានបញ្ចូល Groq API Key ឱ្យ Llama-3 70B សរសេរការវិភាគជំនួស
   const groqKey = localStorage.getItem('groq_key');
   if (groqKey) {
-    document.getElementById('aiEngineTag').innerHTML = "🧠 GROQ LLAMA-3 70B PRO ANALYST";
-    const prompt = `គូរូបិយប័ណ្ណ: ${name}, Timeframe: ${tf}, តម្លៃ: ${price.toFixed(dec)}, ការសម្រេចចិត្ត: ${finalAction}, H1 Trend: ${h1Bull ? 'ឡើង' : (h1Bear ? 'ចុះ' : 'ទទឹង')}, H4 Trend: ${h4Bull ? 'ឡើង' : (h4Bear ? 'ចុះ' : 'ទទឹង')}, RSI: ${rsi.toFixed(1)}, ADX: ${adx.toFixed(1)}, SMC Zone: ${pdPct.toFixed(0)}%, Pattern: ${pattern}. សូមវិភាគ និងណែនាំការគ្រប់គ្រងហានិភ័យ។`;
+    document.getElementById('aiEngineTag').innerHTML = "🧠 TIER-4 GROQ LLAMA-3 70B ANALYST";
+    const prompt = `គូរូបិយប័ណ្ណ: ${name} (${tf}), តម្លៃ: ${price.toFixed(dec)}, ការសម្រេចចិត្ត: ${finalAction}, H1: ${h1Bull ? 'ឡើង' : (h1Bear ? 'ចុះ' : 'ទទឹង')}, H4: ${h4Bull ? 'ឡើង' : (h4Bear ? 'ចុះ' : 'ទទឹង')}, RSI: ${rsi.toFixed(1)}, ADX: ${adx.toFixed(1)}, SMC Zone: ${pdPct.toFixed(0)}%, ព័ត៌មានសេដ្ឋកិច្ចចុងក្រោយ: "${newsData.headline}" (${newsData.label})។ សូមវិភាគ និងណែនាំការគ្រប់គ្រងហានិភ័យ។`;
     const llmReply = await askGroqAIAnalyst(prompt);
     aiNarrative.innerHTML = llmReply || narrativeText;
   } else {
-    document.getElementById('aiEngineTag').innerHTML = "🤖 QUANT RULE-BASED AI ANALYST";
+    document.getElementById('aiEngineTag').innerHTML = "🤖 HYBRID 4-TIER AI ANALYST";
     aiNarrative.innerHTML = narrativeText;
   }
 }
@@ -843,13 +877,13 @@ function setTab(t) {
 }
 
 function onMarketSwitch() {
-  runProEngine(true);
+  runHybrid4TierAI(true);
   renderWidgets();
 }
 
-runProEngine(false);
+runHybrid4TierAI(false);
 renderWidgets();
-setInterval(() => runProEngine(false), 35000);
+setInterval(() => runHybrid4TierAI(false), 35000);
 </script>
 </body>
 </html>
