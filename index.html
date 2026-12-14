@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>QUANT AI APEX v10.0 - Ultra-Reliable Live Engine</title>
+<title>QUANT AI APEX v11.0 - Unblocked Live Engine</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -407,7 +407,7 @@
 
 <div class="apex-wrap">
   <div class="top-bar">
-    <div class="brand-apex"><span class="live-orb"></span> QUANT AI APEX v10.0</div>
+    <div class="brand-apex"><span class="live-orb"></span> QUANT AI APEX v11.0</div>
     <div class="top-actions">
       <span class="ses-tag" id="sesPill">ម៉ោងទីផ្សារ...</span>
       <button class="btn-cfg" onclick="toggleCfg()">⚙️ Telegram &amp; AI</button>
@@ -431,20 +431,20 @@
   <!-- ជម្រើសទីផ្សារ -->
   <div class="market-bar">
     <select id="pairSel" onchange="onMarketSwitch()">
-      <option value="XAU/USD|PAXG-USDT|ហាងឆេងមាស (XAU/USD)|2|10">ហាងឆេងមាស (XAU/USD)</option>
-      <option value="EUR/USD|EUR-USDT|EUR/USD|4|10">EUR/USD</option>
-      <option value="GBP/USD|GBP-USDT|GBP/USD|4|10">GBP/USD</option>
-      <option value="USD/JPY|NONE|USD/JPY|3|7">USD/JPY</option>
-      <option value="GBP/JPY|NONE|GBP/JPY|3|7">GBP/JPY</option>
-      <option value="AUD/USD|AUD-USDT|AUD/USD|4|10">AUD/USD</option>
-      <option value="BTC/USD|BTC-USDT|Bitcoin (BTC/USD)|2|1">Bitcoin (BTC/USD)</option>
+      <option value="XAU/USD|PAXGUSD|ហាងឆេងមាស (XAU/USD)|2|10">ហាងឆេងមាស (XAU/USD)</option>
+      <option value="EUR/USD|EURUSD|EUR/USD|4|10">EUR/USD</option>
+      <option value="GBP/USD|GBPUSD|GBP/USD|4|10">GBP/USD</option>
+      <option value="USD/JPY|USDJPY|USD/JPY|3|7">USD/JPY</option>
+      <option value="GBP/JPY|GBPJPY|GBP/JPY|3|7">GBP/JPY</option>
+      <option value="AUD/USD|AUDUSD|AUD/USD|4|10">AUD/USD</option>
+      <option value="BTC/USD|XBTUSD|Bitcoin (BTC/USD)|2|1">Bitcoin (BTC/USD)</option>
     </select>
 
     <select id="tfSel" onchange="onMarketSwitch()">
-      <option value="1min|1m">M1 (Ultra Scalp)</option>
-      <option value="5min|5m" selected>M5 (Fast Scalp)</option>
-      <option value="15min|15m">M15 (Intraday)</option>
-      <option value="1h|1H">H1 (Trend)</option>
+      <option value="1|1min">M1 (Ultra Scalp)</option>
+      <option value="5|5min" selected>M5 (Fast Scalp)</option>
+      <option value="15|15min">M15 (Intraday)</option>
+      <option value="60|1h">H1 (Trend)</option>
     </select>
 
     <button class="btn-turbo" onclick="runApexAI(true)">⚡ ស្កេន APEX</button>
@@ -588,7 +588,7 @@ window.addEventListener('DOMContentLoaded', () => {
   document.getElementById('tgIdIn').value = localStorage.getItem('tg_chat') || '';
   document.getElementById('groqIn').value = localStorage.getItem('groq_key') || '';
   runApexAI(false);
-  setInterval(() => runApexAI(false), 20000);
+  setInterval(() => runApexAI(false), 18000);
 });
 
 function changeZoom(delta) {
@@ -643,7 +643,7 @@ async function testTelegram() {
   }
   localStorage.setItem('tg_token', tok);
   localStorage.setItem('tg_chat', cid);
-  const res = await sendTgMessage("✅ <b>តេស្តជោគជ័យ!</b> QUANT AI APEX v10.0 បានភ្ជាប់ជាមួយ Telegram របស់អ្នករួចរាល់។");
+  const res = await sendTgMessage("✅ <b>តេស្តជោគជ័យ!</b> QUANT AI APEX v11.0 បានភ្ជាប់ជាមួយ Telegram របស់អ្នករួចរាល់។");
   if (res.ok) alert("🎉 ផ្ញើសារជោគជ័យ! សូមពិនិត្យក្នុង Telegram របស់អ្នក។");
   else alert("❌ បរាជ័យ៖ " + res.error);
 }
@@ -789,29 +789,31 @@ function updateLot() {
   document.getElementById('lotRes').innerHTML = `${lot.toFixed(2)} Lot ($${rUSD.toFixed(1)})`;
 }
 
-// ប្រព័ន្ធទាញទិន្នន័យ CORS-Free សម្រាប់ Safari/iPhone & Chrome (OKX + TwelveData + CryptoCompare)
-async function fetchCorsFreeCandles(tdSym, okxSym, tdTf, okxTf, size, ttlMs = 15000) {
-  const key = `${tdSym}_${tdTf}`;
+// ប្រព័ន្ធទាញទិន្នន័យ Unblocked 100% លើបណ្តាញ 4G កម្ពុជា (Kraken Public API + Proxy + TwelveData)
+async function fetchUnblockedCandles(tdSym, krakenPair, intervalMin, tdTf, size, ttlMs = 15000) {
+  const key = `${tdSym}_${intervalMin}`;
   const now = Date.now();
   if (dataCache[key] && (now - dataCache[key].ts < ttlMs)) {
     return { candles: dataCache[key].data, source: dataCache[key].source };
   }
 
-  // ប្រភពទី 1: OKX Global Institutional API (CORS-Enabled 100% លើ iPhone/Safari គ្មានដែនកំណត់ 24/7)
-  if (okxSym && okxSym !== "NONE") {
-    try {
-      const rOkx = await fetch(`https://www.okx.com/api/v5/market/candles?instId=${okxSym}&bar=${okxTf}&limit=${size}`);
-      const dOkx = await rOkx.json();
-      if (dOkx && dOkx.code === "0" && Array.isArray(dOkx.data) && dOkx.data.length > 25) {
-        const parsedOkx = dOkx.data.slice().reverse().map(k => ({
+  // ប្រភពទី 1: Kraken Global Public OHLC API (ដើរ 100% លើបណ្តាញ 4G កម្ពុជា គ្មានការរារាំង CORS គ្មានកូតា)
+  try {
+    const rKrak = await fetch(`https://api.kraken.com/0/public/OHLC?pair=${krakenPair}&interval=${intervalMin}`);
+    const dKrak = await rKrak.json();
+    if (dKrak && dKrak.result) {
+      const pairKey = Object.keys(dKrak.result).find(k => k !== "last");
+      const list = dKrak.result[pairKey];
+      if (Array.isArray(list) && list.length > 25) {
+        const parsedKrak = list.slice(-size).map(k => ({
           o: parseFloat(k[1]), h: parseFloat(k[2]), l: parseFloat(k[3]), c: parseFloat(k[4])
         }));
-        const labelSrc = tdSym === "XAU/USD" ? "OKX Institutional Gold Feed (24/7)" : "OKX Global Live Feed";
-        dataCache[key] = { ts: now, data: parsedOkx, source: labelSrc };
-        return { candles: parsedOkx, source: labelSrc };
+        const labelSrc = tdSym === "XAU/USD" ? "Kraken Institutional Gold Feed (24/7)" : "Kraken Global FX Feed (24/7)";
+        dataCache[key] = { ts: now, data: parsedKrak, source: labelSrc };
+        return { candles: parsedKrak, source: labelSrc };
       }
-    } catch (e) {}
-  }
+    }
+  } catch (e) {}
 
   // ប្រភពទី 2: TwelveData API
   try {
@@ -826,23 +828,23 @@ async function fetchCorsFreeCandles(tdSym, okxSym, tdTf, okxTf, size, ttlMs = 15
     }
   } catch (e) {}
 
-  // ប្រភពទី 3: CryptoCompare Minute/Hour API (CORS-Free 100%)
-  if (tdSym === "XAU/USD" || tdSym === "BTC/USD") {
-    try {
-      const fsym = tdSym === "XAU/USD" ? "PAXG" : "BTC";
-      const ep = tdTf.includes("h") ? "histohour" : "histominute";
-      const agg = tdTf === "5min" ? 5 : (tdTf === "15min" ? 15 : 1);
-      const rCc = await fetch(`https://min-api.cryptocompare.com/data/v2/${ep}?fsym=${fsym}&tsym=USD&limit=${size}&aggregate=${agg}`);
-      const dCc = await rCc.json();
-      if (dCc && dCc.Data && Array.isArray(dCc.Data.Data) && dCc.Data.Data.length > 25) {
-        const parsedCc = dCc.Data.Data.map(x => ({
-          o: x.open, h: x.high, l: x.low, c: x.close
+  // ប្រភពទី 3: Kraken ឆ្លងកាត់ CORS Proxy (ករណី ISP រារាំង)
+  try {
+    const targetUrl = encodeURIComponent(`https://api.kraken.com/0/public/OHLC?pair=${krakenPair}&interval=${intervalMin}`);
+    const rProxy = await fetch(`https://api.allorigins.win/raw?url=${targetUrl}`);
+    const dProxy = await rProxy.json();
+    if (dProxy && dProxy.result) {
+      const pairKey = Object.keys(dProxy.result).find(k => k !== "last");
+      const list = dProxy.result[pairKey];
+      if (Array.isArray(list) && list.length > 25) {
+        const parsedProxy = list.slice(-size).map(k => ({
+          o: parseFloat(k[1]), h: parseFloat(k[2]), l: parseFloat(k[3]), c: parseFloat(k[4])
         }));
-        dataCache[key] = { ts: now, data: parsedCc, source: "CryptoCompare Backup Feed" };
-        return { candles: parsedCc, source: "CryptoCompare Backup Feed" };
+        dataCache[key] = { ts: now, data: parsedProxy, source: "Cloud Relay Feed (24/7)" };
+        return { candles: parsedProxy, source: "Cloud Relay Feed (24/7)" };
       }
-    } catch (e) {}
-  }
+    }
+  } catch (e) {}
 
   if (dataCache[key]) {
     return { candles: dataCache[key].data, source: dataCache[key].source + " (Cached)" };
@@ -1026,8 +1028,8 @@ function drawLiveCandlestickChart() {
 
 async function runApexAI(manual = false) {
   updateSession();
-  const [sym, okxSym, name, decStr, pipStr] = document.getElementById('pairSel').value.split('|');
-  const [tdTf, okxTf] = document.getElementById('tfSel').value.split('|');
+  const [sym, krakSym, name, decStr, pipStr] = document.getElementById('pairSel').value.split('|');
+  const [krakTf, tdTf] = document.getElementById('tfSel').value.split('|');
   const dec = parseInt(decStr);
   pipValue = parseFloat(pipStr);
 
@@ -1035,9 +1037,9 @@ async function runApexAI(manual = false) {
   const confLine = document.getElementById('confLine');
   if (manual) pillWrap.innerHTML = '<span class="apex-pill a-wait">⚡ កំពុងស្កេន APEX...</span>';
 
-  const entryRes = await fetchCorsFreeCandles(sym, okxSym, tdTf, okxTf, 90, 10000);
-  const h1Res = tdTf === "1h" ? entryRes : await fetchCorsFreeCandles(sym, okxSym, "1h", "1H", 60, 180000);
-  const h4Res = await fetchCorsFreeCandles(sym, okxSym, "4h", "4H", 60, 300000);
+  const entryRes = await fetchUnblockedCandles(sym, krakSym, krakTf, tdTf, 90, 10000);
+  const h1Res = krakTf === "60" ? entryRes : await fetchUnblockedCandles(sym, krakSym, "60", "1h", 60, 180000);
+  const h4Res = await fetchUnblockedCandles(sym, krakSym, "240", "4h", 60, 300000);
   const news = await fetchNewsFast(sym);
 
   document.getElementById('tNews').innerHTML = news.label;
