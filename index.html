@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>QUANT AI APEX v12.0 - ChatGPT & TradingView Edition</title>
+<title>QUANT AI APEX v12.5 - GPT-6.3 Astra & TradingView Edition</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -69,7 +69,7 @@
     cursor: pointer;
   }
 
-  /* ផ្ទាំងកំណត់ OpenAI ChatGPT & Telegram */
+  /* ផ្ទាំងកំណត់ OpenAI GPT-6.3 Astra & Telegram */
   .cfg-drawer {
     display: none;
     background: #0f172a;
@@ -413,21 +413,21 @@
 
 <div class="apex-wrap">
   <div class="top-bar">
-    <div class="brand-apex"><span class="live-orb"></span> QUANT AI APEX v12.0</div>
+    <div class="brand-apex"><span class="live-orb"></span> QUANT AI APEX v12.5</div>
     <div class="top-actions">
       <span class="ses-tag" id="sesPill">ម៉ោងទីផ្សារ...</span>
       <button class="btn-cfg" onclick="toggleCfg()">⚙️ ChatGPT &amp; TG</button>
     </div>
   </div>
 
-  <!-- ផ្ទាំងកំណត់ OpenAI ChatGPT & Telegram -->
+  <!-- ផ្ទាំងកំណត់ OpenAI GPT-6.3 Astra & Telegram -->
   <div class="cfg-drawer" id="cfgDrawer">
-    <h4>⚙️ ភ្ជាប់ OpenAI ChatGPT API &amp; Telegram Alert</h4>
+    <h4>⚙️ ភ្ជាប់ OpenAI GPT-6.3 Astra &amp; Telegram Alert</h4>
     <div class="cfg-inputs">
       <label>1. OpenAI API Key (ពី platform.openai.com/api-keys)</label>
       <input type="password" id="openaiIn" placeholder="sk-proj-...">
-      <label>2. ChatGPT Model Name (ឧ. gpt-4o, gpt-4o-mini, o1...)</label>
-      <input type="text" id="modelIn" value="gpt-4o-mini" placeholder="gpt-4o-mini">
+      <label>2. ChatGPT Model ID (GPT-6.3 Astra ថ្មីបំផុត)</label>
+      <input type="text" id="modelIn" value="gpt-6.3-astra" placeholder="gpt-6.3-astra">
       <label>3. Telegram Bot Token (ពី @BotFather)</label>
       <input type="text" id="tgTokIn" placeholder="Telegram Bot Token">
       <label>4. Telegram Chat ID (លេខសុទ្ធ ពី @userinfobot)</label>
@@ -548,7 +548,7 @@
   <!-- ប្រអប់ ChatGPT AI Analyst -->
   <div class="ai-card">
     <div class="ai-controls-top">
-      <span class="ai-badge" id="aiTag">🤖 CHATGPT AI ANALYST</span>
+      <span class="ai-badge" id="aiTag">🤖 CHATGPT (gpt-6.3-astra)</span>
       <div class="mode-switch">
         <button class="m-btn active" id="btnShort" onclick="switchReportMode('short')">⚡ វិភាគខ្លី</button>
         <button class="m-btn" id="btnLong" onclick="switchReportMode('long')">📖 វិភាគវែងលម្អិត</button>
@@ -599,7 +599,7 @@ const dataCache = {};
 
 window.addEventListener('DOMContentLoaded', () => {
   document.getElementById('openaiIn').value = localStorage.getItem('openai_key') || '';
-  document.getElementById('modelIn').value = localStorage.getItem('openai_model') || 'gpt-4o-mini';
+  document.getElementById('modelIn').value = localStorage.getItem('openai_model') || 'gpt-6.3-astra';
   document.getElementById('tgTokIn').value = localStorage.getItem('tg_token') || '';
   document.getElementById('tgIdIn').value = localStorage.getItem('tg_chat') || '';
   loadTradingViewChart();
@@ -660,10 +660,10 @@ function toggleCfg() {
 
 function saveCfg() {
   localStorage.setItem('openai_key', document.getElementById('openaiIn').value.trim());
-  localStorage.setItem('openai_model', document.getElementById('modelIn').value.trim() || 'gpt-4o-mini');
+  localStorage.setItem('openai_model', document.getElementById('modelIn').value.trim() || 'gpt-6.3-astra');
   localStorage.setItem('tg_token', document.getElementById('tgTokIn').value.trim());
   localStorage.setItem('tg_chat', document.getElementById('tgIdIn').value.trim());
-  alert("✅ រក្សាទុកការកំណត់ ChatGPT & Telegram រួចរាល់!");
+  alert("✅ រក្សាទុកការកំណត់ GPT-6.3 Astra & Telegram រួចរាល់!");
   toggleCfg();
   runApexAI(true);
 }
@@ -694,7 +694,7 @@ async function testTelegram() {
   }
   localStorage.setItem('tg_token', tok);
   localStorage.setItem('tg_chat', cid);
-  const res = await sendTgMessage("✅ <b>តេស្តជោគជ័យ!</b> QUANT AI APEX v12.0 (ChatGPT + TradingView) បានភ្ជាប់ជាមួយ Telegram របស់អ្នករួចរាល់។");
+  const res = await sendTgMessage("✅ <b>តេស្តជោគជ័យ!</b> QUANT AI APEX v12.5 (GPT-6.3 Astra + TradingView) បានភ្ជាប់ជាមួយ Telegram របស់អ្នករួចរាល់។");
   if (res.ok) alert("🎉 ផ្ញើសារជោគជ័យ! សូមពិនិត្យក្នុង Telegram របស់អ្នក។");
   else alert("❌ បរាជ័យ៖ " + res.error);
 }
@@ -926,10 +926,10 @@ async function fetchNewsFast(sym) {
   return { headline: "ទីផ្សារកំពុងដំណើរការធម្មតា", score: 0, label: "⚪ Neutral" };
 }
 
-// ភ្ជាប់ជាមួយ OpenAI ChatGPT API
+// ភ្ជាប់ជាមួយ OpenAI GPT-6.3 Astra API
 async function askOpenAIDualMode(promptData) {
   const openAiKey = localStorage.getItem('openai_key');
-  const modelName = localStorage.getItem('openai_model') || 'gpt-4o-mini';
+  const modelName = localStorage.getItem('openai_model') || 'gpt-6.3-astra';
   if (!openAiKey) return null;
   try {
     const res = await fetch("https://api.openai.com/v1/chat/completions", {
@@ -943,15 +943,22 @@ async function askOpenAIDualMode(promptData) {
         messages: [
           {
             role: "system",
-            content: "អ្នកជាអ្នកជំនាញវិភាគ Forex & Gold កម្រិតស្ថាប័ន។ សូមឆ្លើយជាភាសាខ្មែរដោយបែងចែកជា 2 ផ្នែកដាច់ពីគ្នាដោយសញ្ញា ||| ៖ ផ្នែកទី 1 (មុន |||) សរសេរវិភាគខ្លីបំផុត 2 ប្រយោគសម្រាប់ Scalping។ ផ្នែកទី 2 (ក្រោយ |||) សរសេរវិភាគវែងលម្អិត 5 ប្រយោគ អំពីរចនាសម្ព័ន្ធ Market Structure, Order Block, H1/H4, ព័ត៌មានសេដ្ឋកិច្ច និងការគ្រប់គ្រងហានិភ័យ។"
+            content: "អ្នកជាអ្នកជំនាញវិភាគ Forex & Gold កម្រិតស្ថាប័ន (Price Action & SMC)។ សូមអានទិន្នន័យភ្លើងទៀន OHLC 10 ទៀនចុងក្រោយឱ្យច្បាស់លាស់ (មើលប្រវែងកន្ទុយទៀន Rejection, តួទៀន Engulfing, ទិសដៅតម្លៃបិទ) រួចផ្ទៀងផ្ទាត់ជាមួយ BOS, OB, FVG, H1/H4 និងព័ត៌មាន។ សូមឆ្លើយជាភាសាខ្មែរដោយបែងចែកជា 2 ផ្នែកដាច់ពីគ្នាដោយសញ្ញា ||| ៖\nផ្នែកទី 1 (មុន |||): សរសេរវិភាគខ្លីច្បាស់ 2 ប្រយោគ បញ្ជាក់ពីទម្រង់ភ្លើងទៀនចុងក្រោយ និងសកម្មភាព (Buy/Sell/Wait)។\nផ្នែកទី 2 (ក្រោយ |||): សរសេរវិភាគវែងលម្អិត 5 ប្រយោគ អំពីការអានភ្លើងទៀន 3-5 ទៀនចុងក្រោយ (Wicks & Body), Market Structure, Order Block, H1/H4, ព័ត៌មាន និងការដាក់ SL/TP ប្រកបដោយសុវត្ថិភាព។"
           },
           { role: "user", content: promptData }
         ],
-        temperature: 0.25,
-        max_tokens: 450
+        temperature: 0.2,
+        max_tokens: 550
       })
     });
     const data = await res.json();
+    if (data.error) {
+      return {
+        short: `⚠️ OpenAI Error: ${data.error.message}`,
+        long: `⚠️ មិនអាចទាញពី ${modelName} បានទេ៖ ${data.error.message}`,
+        model: modelName
+      };
+    }
     const raw = data.choices?.[0]?.message?.content;
     if (raw && raw.includes("|||")) {
       const parts = raw.split("|||");
@@ -1262,15 +1269,27 @@ async function runApexAI(manual = false) {
 
   const openAiKey = localStorage.getItem('openai_key');
   if (openAiKey) {
-    document.getElementById('aiTag').innerHTML = `🤖 CHATGPT (${localStorage.getItem('openai_model') || 'gpt-4o-mini'})`;
-    const prompt = `គូ: ${name} (${tdTf}), តម្លៃ: ${price.toFixed(dec)}, សញ្ញា: ${action}, Entry: ${entryStr}, SL: ${slStr}, TP1: ${tp1Str}, Structure: ${mss}, OrderBlock: ${ob}, H1: ${h1Bull ? 'ឡើង' : 'ចុះ'}, H4: ${h4Bull ? 'ឡើង' : 'ចុះ'}, RSI: ${rsi.toFixed(1)}, ADX: ${adx.toFixed(1)}, SMC: ${pdPct.toFixed(0)}%, News: ${news.headline}`;
+    const activeModel = localStorage.getItem('openai_model') || 'gpt-6.3-astra';
+    document.getElementById('aiTag').innerHTML = `🤖 CHATGPT (${activeModel})`;
+
+    // រៀបចំទិន្នន័យភ្លើងទៀន 10 ទៀនចុងក្រោយ (OHLC + ទិសដៅ + កន្ទុយទៀន)
+    const last10 = analysisCandles.slice(-10).map((c, idx) => {
+      const dir = c.c >= c.o ? "BULL(បៃតង)" : "BEAR(ក្រហម)";
+      const body = Math.abs(c.c - c.o).toFixed(dec);
+      const upWick = (c.h - Math.max(c.o, c.c)).toFixed(dec);
+      const dnWick = (Math.min(c.o, c.c) - c.l).toFixed(dec);
+      return `T-${10 - idx}: ${dir} O=${c.o.toFixed(dec)} H=${c.h.toFixed(dec)} L=${c.l.toFixed(dec)} C=${c.c.toFixed(dec)} [Body:${body}, UpWick:${upWick}, DnWick:${dnWick}]`;
+    }).join("\n");
+
+    const prompt = `គូ: ${name} (${tdTf})\nតម្លៃបច្ចុប្បន្ន: ${price.toFixed(dec)}\nសញ្ញាបឋម: ${action} | Entry: ${entryStr} | SL: ${slStr} | TP1: ${tp1Str} | TP2: ${tp2Str}\nStructure: ${mss} | OrderBlock: ${ob} | FVG: ${fvg} | Liquidity: ${liq}\nH1 Trend: ${h1Bull ? 'ឡើង' : (h1Bear ? 'ចុះ' : 'ទទឹង')} | H4 Trend: ${h4Bull ? 'ឡើង' : (h4Bear ? 'ចុះ' : 'ទទឹង')}\nRSI: ${rsi.toFixed(1)} | ADX: ${adx.toFixed(1)} | SMC Position: ${pdPct.toFixed(0)}%\nSupport S1: ${s1.toFixed(dec)} | Resistance R1: ${r1.toFixed(dec)}\nNews: ${news.headline}\n\nទិន្នន័យភ្លើងទៀន 10 ទៀនចុងក្រោយ (សម្រាប់ផ្ទៀងផ្ទាត់ TradingView):\n${last10}`;
+
     const aiDual = await askOpenAIDualMode(prompt);
     if (aiDual) {
-      shortAnalysisText = `⚡ <b>ChatGPT សង្ខេបខ្លី (${aiDual.model})៖</b> ${aiDual.short}`;
-      longAnalysisText = `📖 <b>ChatGPT វិភាគលម្អិត (${aiDual.model})៖</b> ${aiDual.long}`;
+      shortAnalysisText = `⚡ <b>GPT-6.3 សង្ខេបខ្លី (${aiDual.model})៖</b> ${aiDual.short}`;
+      longAnalysisText = `📖 <b>GPT-6.3 វិភាគលម្អិត (${aiDual.model})៖</b> ${aiDual.long}`;
     }
   } else {
-    document.getElementById('aiTag').innerHTML = "🚀 APEX BEYOND-PRO AI (ភ្ជាប់ Key ដើម្បីប្រើ ChatGPT)";
+    document.getElementById('aiTag').innerHTML = "🚀 APEX BEYOND-PRO AI (ភ្ជាប់ Key ដើម្បីប្រើ GPT-6.3)";
   }
 
   document.getElementById('aiOutput').innerHTML = reportMode === 'short' ? shortAnalysisText : longAnalysisText;
