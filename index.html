@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>QUANT FAST v1.0 - Free Telegram Signal & TradingView</title>
+<title>QUANT FAST v1.1 - Free Telegram Signal & TradingView</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -192,7 +192,7 @@
 
 <div class="wrap">
   <div class="top-bar">
-    <div class="brand"><span class="dot"></span> QUANT FAST v1.0</div>
+    <div class="brand"><span class="dot"></span> QUANT FAST v1.1</div>
     <button class="btn-cfg" onclick="toggleCfg()">⚙️ Telegram</button>
   </div>
 
@@ -304,7 +304,7 @@ async function sendTG(msg) {
 
 async function testTG() {
   saveCfg();
-  const ok = await sendTG("✅ <b>តេស្តជោគជ័យ!</b> QUANT FAST v1.0 បានភ្ជាប់ជាមួយ Telegram របស់អ្នកហើយ។");
+  const ok = await sendTG("✅ <b>តេស្តជោគជ័យ!</b> QUANT FAST v1.1 បានភ្ជាប់ជាមួយ Telegram របស់អ្នកហើយ។");
   alert(ok ? "🎉 ផ្ញើសារជោគជ័យ!" : "❌ បរាជ័យ! សូមពិនិត្យ Bot Token និង Chat ID ឡើងវិញ។");
 }
 
@@ -382,7 +382,29 @@ function calcATR(candles, p = 14) {
   return sum / p;
 }
 
+// ទាញទិន្នន័យ ៣ ជាន់ (Binance → Kraken → Proxy)
 async function fetchCandles(krakenPair, interval) {
+  const [sym] = document.getElementById('pairSel').value.split('|');
+
+  // 1. សាកល្បងទាញពី Binance Public API (លឿនបំផុត និងមិនសូវប្លុក CORS)
+  try {
+    const binanceSym = sym === "XAU/USD" ? "PAXGUSDT" : (sym === "BTC/USD" ? "BTCUSDT" : null);
+    if (binanceSym) {
+      const bTf = interval === "60" ? "1h" : interval + "m";
+      const rB = await fetch(`https://api.binance.com/api/v3/klines?symbol=${binanceSym}&interval=${bTf}&limit=100`);
+      const dB = await rB.json();
+      if (Array.isArray(dB) && dB.length > 50) {
+        return {
+          src: "Binance",
+          candles: dB.map(k => ({
+            o: parseFloat(k[1]), h: parseFloat(k[2]), l: parseFloat(k[3]), c: parseFloat(k[4])
+          }))
+        };
+      }
+    }
+  } catch (e) {}
+
+  // 2. សាកល្បងទាញពី Kraken ដោយផ្ទាល់
   try {
     const r = await fetch(`https://api.kraken.com/0/public/OHLC?pair=${krakenPair}&interval=${interval}`);
     const d = await r.json();
@@ -390,12 +412,35 @@ async function fetchCandles(krakenPair, interval) {
       const key = Object.keys(d.result).find(k => k !== "last");
       const list = d.result[key];
       if (Array.isArray(list) && list.length > 50) {
-        return list.slice(-100).map(k => ({
-          o: parseFloat(k[1]), h: parseFloat(k[2]), l: parseFloat(k[3]), c: parseFloat(k[4])
-        }));
+        return {
+          src: "Kraken",
+          candles: list.slice(-100).map(k => ({
+            o: parseFloat(k[1]), h: parseFloat(k[2]), l: parseFloat(k[3]), c: parseFloat(k[4])
+          }))
+        };
       }
     }
   } catch (e) {}
+
+  // 3. សាកល្បងទាញតាម Proxy (ការពារករណី Safari/iPhone ប្លុក)
+  try {
+    const target = encodeURIComponent(`https://api.kraken.com/0/public/OHLC?pair=${krakenPair}&interval=${interval}`);
+    const rP = await fetch(`https://api.allorigins.win/raw?url=${target}`);
+    const dP = await rP.json();
+    if (dP && dP.result) {
+      const key = Object.keys(dP.result).find(k => k !== "last");
+      const list = dP.result[key];
+      if (Array.isArray(list) && list.length > 50) {
+        return {
+          src: "Proxy",
+          candles: list.slice(-100).map(k => ({
+            o: parseFloat(k[1]), h: parseFloat(k[2]), l: parseFloat(k[3]), c: parseFloat(k[4])
+          }))
+        };
+      }
+    }
+  } catch (e) {}
+
   return null;
 }
 
@@ -406,14 +451,15 @@ async function scanFast(manual) {
   const tfLabel = krakTf === "60" ? "H1" : "M" + krakTf;
 
   if (manual) document.getElementById('srcTxt').innerHTML = "⚡ កំពុងស្កេនល្បឿនលឿន...";
-  const candles = await fetchCandles(krakPair, krakTf);
-  if (!candles) {
-    document.getElementById('srcTxt').innerHTML = "⚠️ កំពុងភ្ជាប់ទិន្នន័យឡើងវិញ...";
+  const res = await fetchCandles(krakPair, krakTf);
+  if (!res || !res.candles) {
+    document.getElementById('srcTxt').innerHTML = "⚠️ មិនអាចទាញទិន្នន័យបានទេ (សូមពិនិត្យអ៊ីនធឺណិត)";
     return;
   }
 
+  const candles = res.candles;
   const now = new Date();
-  document.getElementById('srcTxt').innerHTML = `🟢 LIVE • ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
+  document.getElementById('srcTxt').innerHTML = `🟢 LIVE (${res.src}) • ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
 
   const closes = candles.map(x => x.c);
   const price = closes[closes.length - 1];
