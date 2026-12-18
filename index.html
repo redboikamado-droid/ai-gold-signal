@@ -367,7 +367,7 @@
   <script>
     let currentTF = "60";
     let currentApiTF = "1h";
-    let lastSentSignal = "WAIT"; // ការពារកុំឱ្យផ្ញើសារជាន់គ្នា
+    let lastSentSignal = "WAIT";
 
     function loadChart(interval) {
       currentTF = interval;
@@ -419,9 +419,26 @@
 
       try {
         timeEl.textContent = `កំពុងវិភាគ (${currentApiTF})...`;
-        const res = await fetch(`https://api.binance.com/api/v3/klines?symbol=PAXGUSDT&interval=${currentApiTF}&limit=250`);
-        if (!res.ok) throw new Error('API Error');
-        const klines = await res.json();
+
+        let klines = null;
+        const endpoints = [
+          `https://data-api.binance.vision/api/v3/klines?symbol=PAXGUSDT&interval=${currentApiTF}&limit=250`,
+          `https://api.binance.com/api/v3/klines?symbol=PAXGUSDT&interval=${currentApiTF}&limit=250`
+        ];
+
+        let lastErr = '';
+        for (const url of endpoints) {
+          try {
+            const res = await fetch(url);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            klines = await res.json();
+            break;
+          } catch (err) {
+            lastErr = err.message;
+          }
+        }
+        if (!klines) throw new Error(lastErr || 'Cannot connect API');
+
         const closes = klines.map(k => parseFloat(k[4]));
 
         const price = closes[closes.length - 1];
@@ -457,7 +474,6 @@
         reasonEl.textContent = reason;
         timeEl.textContent = `Timeframe: ${currentApiTF} • Update ចុងក្រោយ៖ ${new Date().toLocaleTimeString('km-KH')}`;
 
-        // Auto-Send Logic: ផ្ញើតែពេលសញ្ញាប្តូរទៅ BUY ឬ SELL ខុសពីលើកមុន
         if (autoSend && (signal === 'BUY' || signal === 'SELL') && signal !== lastSentSignal) {
           lastSentSignal = signal;
           await sendTelegram(signal, true);
@@ -466,7 +482,7 @@
         }
       } catch (e) {
         timeEl.textContent = 'មិនអាចទាញទិន្នន័យ API បានទេ';
-        reasonEl.textContent = 'សូមពិនិត្យអ៊ីនធឺណិត ឬសាកល្បង Refresh ម្តងទៀត';
+        reasonEl.textContent = 'មូលហេតុ៖ ' + e.message;
         badgeEl.textContent = 'WAIT';
         badgeEl.className = 'signal-badge signal-wait';
       }
@@ -477,7 +493,7 @@
         document.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         currentApiTF = btn.dataset.api;
-        lastSentSignal = 'WAIT'; // Reset ពេលប្តូរ Timeframe
+        lastSentSignal = 'WAIT';
         loadChart(btn.dataset.tf);
         runAutoAnalysis();
       });
