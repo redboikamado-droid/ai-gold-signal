@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>XAU/USD Pro Trading Dashboard</title>
+  <title>XAU/USD Auto Signal + Telegram Bot Dashboard</title>
   <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -11,7 +11,6 @@
       --card: #1e293b;
       --border: #334155;
       --gold: #f59e0b;
-      --gold-soft: rgba(245, 158, 11, 0.15);
       --text: #f8fafc;
       --muted: #cbd5e1;
       --green: #10b981;
@@ -57,16 +56,58 @@
       margin-bottom: 12px;
       border-bottom: 1px solid var(--border);
       padding-bottom: 8px;
-    }
-
-    /* Timeframe Buttons */
-    .tf-bar {
       display: flex;
+      justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 12px;
     }
 
+    /* Auto Signal Box */
+    .signal-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background-color: rgba(15, 23, 42, 0.7);
+      margin-bottom: 14px;
+    }
+
+    .signal-badge {
+      font-size: 1.5rem;
+      font-weight: 700;
+      padding: 6px 20px;
+      border-radius: 10px;
+      letter-spacing: 1px;
+    }
+
+    .signal-buy { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid var(--green); }
+    .signal-sell { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid var(--red); }
+    .signal-wait { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid var(--gold); }
+
+    .ind-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+    }
+
+    .ind-item {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .ind-item span { display: block; font-size: 0.8rem; color: var(--muted); }
+    .ind-item strong { font-size: 1.05rem; color: var(--text); }
+
+    /* Timeframe Buttons */
+    .tf-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .tf-btn {
       font-family: 'Kantumruy Pro', sans-serif;
       background-color: var(--bg);
@@ -77,40 +118,16 @@
       font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s;
     }
-
     .tf-btn:hover { border-color: var(--gold); color: var(--text); }
-    .tf-btn.active {
-      background-color: var(--gold);
-      color: #0f172a;
-      border-color: var(--gold);
-    }
+    .tf-btn.active { background-color: var(--gold); color: #0f172a; border-color: var(--gold); }
 
-    .chart-box {
-      height: 440px;
-      width: 100%;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
+    .chart-box { height: 420px; width: 100%; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
 
     /* Inputs & Grids */
-    .calc-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .input-group label {
-      display: block;
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-bottom: 5px;
-    }
-
-    .input-group input, .input-group select {
+    .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .input-group label { display: block; font-size: 0.88rem; color: var(--muted); margin-bottom: 5px; }
+    .input-group input {
       width: 100%;
       padding: 10px 12px;
       border-radius: 8px;
@@ -120,11 +137,7 @@
       font-family: 'Kantumruy Pro', sans-serif;
       font-size: 0.95rem;
     }
-
-    .input-group input:focus, .input-group select:focus {
-      outline: none;
-      border-color: var(--gold);
-    }
+    .input-group input:focus { outline: none; border-color: var(--gold); }
 
     .calc-result {
       display: grid;
@@ -136,84 +149,59 @@
       padding: 14px;
       text-align: center;
     }
-
     .result-item span { display: block; font-size: 0.82rem; color: var(--muted); }
     .result-item strong { font-size: 1.25rem; color: var(--gold); }
     .result-item.safe strong { color: var(--green); }
     .result-item.risk strong { color: #fca5a5; }
 
-    /* Telegram Box */
-    .tg-actions {
+    /* Auto-Send Toggle */
+    .auto-toggle {
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
       gap: 10px;
-      margin-top: 12px;
+      background: rgba(59, 130, 246, 0.12);
+      border: 1px solid var(--blue);
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      cursor: pointer;
+      font-size: 0.92rem;
     }
+    .auto-toggle input { width: 18px; height: 18px; accent-color: var(--blue); cursor: pointer; }
 
+    /* Buttons */
+    .tg-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
     .btn-primary {
       font-family: 'Kantumruy Pro', sans-serif;
       background-color: var(--blue);
       color: #fff;
       border: none;
-      padding: 10px 18px;
+      padding: 9px 16px;
       border-radius: 8px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
     }
-
     .btn-buy { background-color: var(--green); color: #0f172a; }
     .btn-sell { background-color: var(--red); color: #fff; }
-
     .btn-outline {
       font-family: 'Kantumruy Pro', sans-serif;
       background-color: transparent;
       color: var(--muted);
       border: 1px solid var(--border);
-      padding: 8px 14px;
+      padding: 7px 14px;
       border-radius: 8px;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       cursor: pointer;
     }
-
     .btn-outline:hover { border-color: var(--gold); color: var(--text); }
 
-    .tg-status {
-      margin-top: 10px;
-      font-size: 0.88rem;
-      padding: 8px 12px;
-      border-radius: 6px;
-      display: none;
-    }
+    .tg-status { margin-top: 10px; font-size: 0.88rem; padding: 8px 12px; border-radius: 6px; display: none; }
     .tg-status.ok { display: block; background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border: 1px solid var(--green); }
     .tg-status.err { display: block; background: rgba(239, 68, 68, 0.15); color: #fca5a5; border: 1px solid var(--red); }
 
-    /* Table */
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; min-width: 520px; font-size: 0.9rem; }
-    th, td { padding: 10px 12px; border: 1px solid var(--border); vertical-align: top; text-align: left; }
-    th { background-color: var(--gold-soft); color: var(--gold); }
-    td ul { padding-left: 18px; }
-
-    .note {
-      margin-top: 12px;
-      background-color: rgba(239, 68, 68, 0.12);
-      border-left: 4px solid var(--red);
-      padding: 10px 12px;
-      border-radius: 6px;
-      font-size: 0.88rem;
-      color: #fecaca;
-    }
-
     /* Checklist */
-    .progress-bar-wrap {
-      background-color: var(--bg);
-      border-radius: 999px;
-      height: 10px;
-      overflow: hidden;
-      margin-bottom: 6px;
-      border: 1px solid var(--border);
-    }
+    .progress-bar-wrap { background-color: var(--bg); border-radius: 999px; height: 10px; overflow: hidden; margin-bottom: 6px; border: 1px solid var(--border); }
     .progress-bar { height: 100%; width: 0%; background-color: var(--green); transition: width 0.25s ease; }
     .progress-text { display: flex; justify-content: space-between; font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
     .group-title { font-size: 0.95rem; font-weight: 600; color: #93c5fd; margin: 12px 0 6px; }
@@ -233,38 +221,61 @@
     .check-item.done { background-color: rgba(16, 185, 129, 0.12); border-color: var(--green); text-decoration: line-through; color: var(--muted); }
     .status-badge { text-align: center; padding: 10px; border-radius: 8px; margin-top: 12px; font-weight: 600; font-size: 0.92rem; display: none; }
     .status-badge.ready { display: block; background-color: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid var(--green); }
-    .actions { display: flex; justify-content: flex-end; margin-top: 10px; }
   </style>
 </head>
 <body>
 
   <div class="container">
     <header>
-      <h1>XAU/USD Pro Trading Dashboard</h1>
-      <p>TradingView Multi-Timeframe • គណនា Lot Size • Telegram Alerts • Checklist</p>
+      <h1>XAU/USD Auto Signal + Telegram Bot</h1>
+      <p>Auto Analyze (PAXG API) • Auto-Send Telegram • TradingView • Lot Calculator</p>
     </header>
 
-    <!-- 1. TradingView Live Chart with Timeframe Buttons -->
+    <!-- 1. Auto Signal Analyzer -->
     <section class="card">
-      <h2>១. ក្រាហ្វផ្ទាល់ មាស (XAU/USD)</h2>
+      <h2>
+        <span>១. ប្រព័ន្ធវិភាគស្វ័យប្រវត្តិ (Live PAXG/USDT)</span>
+        <button type="button" class="btn-outline" id="refreshSignalBtn">Refresh ឥឡូវនេះ</button>
+      </h2>
+
+      <div class="signal-banner">
+        <div>
+          <div style="font-size:0.85rem;color:var(--muted);" id="signalTime">កំពុងទាញទិន្នន័យ...</div>
+          <div style="font-size:0.95rem;margin-top:4px;" id="signalReason">រង់ចាំការគណនា EMA (20, 50, 200) និង RSI (14)</div>
+        </div>
+        <div class="signal-badge signal-wait" id="signalBadge">WAIT</div>
+      </div>
+
+      <div class="ind-grid">
+        <div class="ind-item"><span>តម្លៃបច្ចុប្បន្ន (PAXG)</span><strong id="valPrice">-</strong></div>
+        <div class="ind-item"><span>EMA 20</span><strong id="valEma20">-</strong></div>
+        <div class="ind-item"><span>EMA 50</span><strong id="valEma50">-</strong></div>
+        <div class="ind-item"><span>EMA 200</span><strong id="valEma200">-</strong></div>
+        <div class="ind-item"><span>RSI (14)</span><strong id="valRsi">-</strong></div>
+      </div>
+    </section>
+
+    <!-- 2. TradingView Chart -->
+    <section class="card">
+      <h2>២. ក្រាហ្វផ្ទាល់ មាស (XAU/USD)</h2>
       <div class="tf-bar" id="tfBar">
-        <button class="tf-btn" data-tf="1">1m</button>
-        <button class="tf-btn" data-tf="5">5m</button>
-        <button class="tf-btn" data-tf="15">15m</button>
-        <button class="tf-btn" data-tf="30">30m</button>
-        <button class="tf-btn active" data-tf="60">1h</button>
-        <button class="tf-btn" data-tf="120">2h</button>
-        <button class="tf-btn" data-tf="240">4h</button>
-        <button class="tf-btn" data-tf="D">1d</button>
+        <button class="tf-btn" data-tf="1" data-api="1m">1m</button>
+        <button class="tf-btn" data-tf="5" data-api="5m">5m</button>
+        <button class="tf-btn" data-tf="15" data-api="15m">15m</button>
+        <button class="tf-btn" data-tf="30" data-api="30m">30m</button>
+        <button class="tf-btn active" data-tf="60" data-api="1h">1h</button>
+        <button class="tf-btn" data-tf="120" data-api="2h">2h</button>
+        <button class="tf-btn" data-tf="240" data-api="4h">4h</button>
+        <button class="tf-btn" data-tf="D" data-api="1d">1d</button>
       </div>
       <div class="chart-box">
         <div id="tradingview_xauusd" style="height:100%;width:100%"></div>
       </div>
     </section>
 
-    <!-- 2. Lot Size Calculator -->
+    <!-- 3. Lot Size Calculator -->
     <section class="card">
-      <h2>២. ប្រអប់គណនា Lot Size & Risk (សម្រាប់ XAU/USD)</h2>
+      <h2>៣. គណនា Lot Size & Risk (សម្រាប់ XAU/USD)</h2>
       <div class="calc-grid">
         <div class="input-group">
           <label for="balance">ដើមទុន (Balance USD)</label>
@@ -275,7 +286,7 @@
           <input type="number" id="riskPct" value="1" min="0.1" max="10" step="0.1">
         </div>
         <div class="input-group">
-          <label for="slPoints">ចម្ងាយ Stop Loss (USD លើក្រាហ្វ)</label>
+          <label for="slPoints">ចម្ងាយ Stop Loss (USD)</label>
           <input type="number" id="slPoints" value="5" min="0.5" step="0.5">
         </div>
         <div class="input-group">
@@ -283,26 +294,22 @@
           <input type="number" id="rrRatio" value="2" min="1" step="0.5">
         </div>
       </div>
-
       <div class="calc-result">
-        <div class="result-item">
-          <span>Lot Size សមស្រប</span>
-          <strong id="outLot">0.02</strong>
-        </div>
-        <div class="result-item risk">
-          <span>ទឹកប្រាក់ហានិភ័យ (SL)</span>
-          <strong id="outRisk">$10.00</strong>
-        </div>
-        <div class="result-item safe">
-          <span>គោលដៅចំណេញ (TP)</span>
-          <strong id="outProfit">$20.00</strong>
-        </div>
+        <div class="result-item"><span>Lot Size សមស្រប</span><strong id="outLot">0.02</strong></div>
+        <div class="result-item risk"><span>ហានិភ័យ (SL)</span><strong id="outRisk">$10.00</strong></div>
+        <div class="result-item safe"><span>គោលដៅចំណេញ (TP)</span><strong id="outProfit">$20.00</strong></div>
       </div>
     </section>
 
-    <!-- 3. Telegram Notification Sender -->
+    <!-- 4. Telegram Auto-Send & Manual Sender -->
     <section class="card">
-      <h2>៣. ផ្ញើសញ្ញា & ផែនការជួញដូរចូល Telegram</h2>
+      <h2>៤. ផ្ញើសញ្ញាចូល Telegram (Manual & Auto-Send)</h2>
+
+      <label class="auto-toggle">
+        <input type="checkbox" id="autoSendToggle" />
+        <span><strong>បើកការផ្ញើសញ្ញា Auto-Send ចូល Telegram</strong> (ផ្ញើភ្លាមៗពេលសញ្ញាប្តូរទៅ BUY ឬ SELL)</span>
+      </label>
+
       <div class="calc-grid">
         <div class="input-group">
           <label for="tgToken">Telegram Bot Token</label>
@@ -310,100 +317,48 @@
         </div>
         <div class="input-group">
           <label for="tgChatId">Telegram Chat ID</label>
-          <input type="text" id="tgChatId" placeholder="ឧទាហរណ៍៖ 123456789 ឬ -100...">
+          <input type="text" id="tgChatId" placeholder="ឧ. 123456789 ឬ -100...">
         </div>
         <div class="input-group">
-          <label for="entryPrice">តម្លៃចូល (Entry Price)</label>
-          <input type="number" id="entryPrice" placeholder="ឧ. 2650.00" step="0.1">
+          <label for="entryPrice">តម្លៃចូល (Auto-fill ពី API)</label>
+          <input type="number" id="entryPrice" step="0.01">
         </div>
         <div class="input-group">
           <label for="tgNote">ចំណាំបន្ថែម</label>
-          <input type="text" id="tgNote" placeholder="ឧ. Support + EMA200 Bounce">
+          <input type="text" id="tgNote" placeholder="ឧ. Auto Signal + Support">
         </div>
       </div>
 
       <div class="tg-actions">
-        <button type="button" class="btn-primary btn-buy" onclick="sendTelegram('BUY')">ផ្ញើសញ្ញា BUY</button>
-        <button type="button" class="btn-primary btn-sell" onclick="sendTelegram('SELL')">ផ្ញើសញ្ញា SELL</button>
+        <button type="button" class="btn-primary btn-buy" onclick="sendTelegram('BUY', false)">ផ្ញើសញ្ញា BUY</button>
+        <button type="button" class="btn-primary btn-sell" onclick="sendTelegram('SELL', false)">ផ្ញើសញ្ញា SELL</button>
         <button type="button" class="btn-outline" onclick="saveTgConfig()">រក្សាទុក Token/Chat ID</button>
       </div>
       <div class="tg-status" id="tgStatus"></div>
     </section>
 
-    <!-- 4. Daily Schedule -->
-    <section class="card">
-      <h2>៤. កាលវិភាគប្រចាំថ្ងៃ (៣០ នាទី/ថ្ងៃ)</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>ពេលវេលា (កម្ពុជា UTC+7)</th>
-              <th>រយៈពេល</th>
-              <th>កិច្ចការសំខាន់ៗ</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>វេនទី ១៖</strong> 12:30 – 1:00 PM<br><span style="color:var(--muted);font-size:0.82rem;">មុន London Session</span></td>
-              <td><strong>១៥ នាទី</strong></td>
-              <td>
-                <ul>
-                  <li>ពិនិត្យព័ត៌មានសេដ្ឋកិច្ច (ForexFactory)</li>
-                  <li>មើល Trend ធំ (H4/H1) និងគូស Support/Resistance</li>
-                  <li>ដាក់ Alert ឬ Pending Order (Buy/Sell Limit)</li>
-                </ul>
-              </td>
-            </tr>
-            <tr>
-              <td><strong>វេនទី ២៖</strong> 7:00 – 7:15 PM<br><span style="color:var(--muted);font-size:0.82rem;">មុន New York Session</span></td>
-              <td><strong>១៥ នាទី</strong></td>
-              <td>
-                <ul>
-                  <li>ពិនិត្យ Order ដែលបានដាក់ពេលថ្ងៃ</li>
-                  <li>រំកិល SL មកស្មើដើម (Break Even) បើចំណេញខ្លះហើយ</li>
-                  <li>ស្វែងរកឱកាសថ្មីបើតម្លៃមកដល់តំបន់ Alert</li>
-                </ul>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="note">
-        <strong>ប្រយ័ត្ន៖</strong> ជៀសវាងចូល Trade មុនពេលព័ត៌មានក្រហមធំៗរបស់អាមេរិក (CPI, NFP, Fed) ចេញ ១៥ នាទី។
-      </div>
-    </section>
-
     <!-- 5. Pre-Trade Checklist -->
     <section class="card">
-      <h2>៥. បញ្ជីត្រួតពិនិត្យមុនចូល Trade (Checklist)</h2>
-      <div class="progress-bar-wrap">
-        <div class="progress-bar" id="progressBar"></div>
-      </div>
+      <h2>
+        <span>៥. បញ្ជីត្រួតពិនិត្យមុនចូល Trade (Checklist)</span>
+        <button type="button" class="btn-outline" id="resetBtn">Reset</button>
+      </h2>
+      <div class="progress-bar-wrap"><div class="progress-bar" id="progressBar"></div></div>
       <div class="progress-text">
         <span id="progressLabel">បានបំពេញ៖ 0 / 7</span>
         <span id="progressPercent">0%</span>
       </div>
-
       <div class="group-title">ព័ត៌មាន និងនិន្នាការធំ</div>
       <label class="check-item"><input type="checkbox" class="trade-check" /><span>គ្មានព័ត៌មានក្រហមធំៗ (USD) ក្នុងរយៈពេល ៣០ នាទីខាងមុខ</span></label>
       <label class="check-item"><input type="checkbox" class="trade-check" /><span>ស្គាល់ទិសដៅធំ (Trend) ច្បាស់នៅលើ H4/H1 (Swing High/Low)</span></label>
       <label class="check-item"><input type="checkbox" class="trade-check" /><span>តម្លៃស្របតាមទីតាំងខ្សែ EMA (20, 50, 200)</span></label>
-
       <div class="group-title">ចំណុចចូល និងសញ្ញាបញ្ជាក់</div>
-      <label class="check-item"><input type="checkbox" class="trade-check" /><span>តម្លៃបានមកដល់តំបន់ Support/Resistance សំខាន់ៗ (មិនដេញតម្លៃ)</span></label>
-      <label class="check-item"><input type="checkbox" class="trade-check" /><span>មានសញ្ញាបញ្ជាក់ពី RSI/MACD ឬទម្រង់ទៀនជប៉ុន (Engulfing / Pin Bar)</span></label>
-
+      <label class="check-item"><input type="checkbox" class="trade-check" /><span>តម្លៃបានមកដល់តំបន់ Support/Resistance សំខាន់ៗ</span></label>
+      <label class="check-item"><input type="checkbox" class="trade-check" /><span>មានសញ្ញាបញ្ជាក់ពី RSI/MACD ឬទម្រង់ទៀនជប៉ុន</span></label>
       <div class="group-title">ការគ្រប់គ្រងហានិភ័យ</div>
-      <label class="check-item"><input type="checkbox" class="trade-check" /><span>បានគណនា Lot Size ដោយហានិភ័យ (SL) មិនលើស 1%–2% នៃដើមទុន</span></label>
-      <label class="check-item"><input type="checkbox" class="trade-check" /><span>បានដាក់ Stop Loss (SL) និង Take Profit (TP) កម្រិត Risk-to-Reward យ៉ាងតិច 1:2</span></label>
-
-      <div class="status-badge" id="statusBadge">
-        គ្រប់លក្ខខណ្ឌទាំងអស់ហើយ! អ្នកអាចចូល Order ដោយមានវិន័យបាន។
-      </div>
-
-      <div class="actions">
-        <button type="button" class="btn-outline" id="resetBtn">សម្អាតទាំងអស់ (Reset)</button>
-      </div>
+      <label class="check-item"><input type="checkbox" class="trade-check" /><span>បានគណនា Lot Size (SL មិនលើស 1%–2% នៃដើមទុន)</span></label>
+      <label class="check-item"><input type="checkbox" class="trade-check" /><span>បានដាក់ SL និង TP កម្រិត Risk-to-Reward យ៉ាងតិច 1:2</span></label>
+      <div class="status-badge" id="statusBadge">គ្រប់លក្ខខណ្ឌទាំងអស់ហើយ! អ្នកអាចចូល Order ដោយមានវិន័យបាន។</div>
     </section>
   </div>
 
@@ -411,6 +366,8 @@
   <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
   <script>
     let currentTF = "60";
+    let currentApiTF = "1h";
+    let lastSentSignal = "WAIT"; // ការពារកុំឱ្យផ្ញើសារជាន់គ្នា
 
     function loadChart(interval) {
       currentTF = interval;
@@ -423,30 +380,110 @@
         "theme": "dark",
         "style": "1",
         "locale": "en",
-        "toolbar_bg": "#1e293b",
-        "enable_publishing": false,
         "hide_side_toolbar": true,
         "allow_symbol_change": true,
-        "studies": [
-          "MASimple@tv-basicstudies",
-          "RSI@tv-basicstudies",
-          "MACD@tv-basicstudies"
-        ],
+        "studies": ["MASimple@tv-basicstudies", "RSI@tv-basicstudies", "MACD@tv-basicstudies"],
         "container_id": "tradingview_xauusd"
       });
     }
 
-    // Initialize chart on load
-    loadChart(currentTF);
+    function calcEMA(closes, period) {
+      if (closes.length < period) return null;
+      const k = 2 / (period + 1);
+      let ema = closes.slice(0, period).reduce((a, b) => a + b, 0) / period;
+      for (let i = period; i < closes.length; i++) ema = closes[i] * k + ema * (1 - k);
+      return ema;
+    }
 
-    // Timeframe button click handlers
+    function calcRSI(closes, period = 14) {
+      if (closes.length <= period) return null;
+      let gains = 0, losses = 0;
+      for (let i = 1; i <= period; i++) {
+        const diff = closes[i] - closes[i - 1];
+        if (diff >= 0) gains += diff; else losses -= diff;
+      }
+      let avgGain = gains / period, avgLoss = losses / period;
+      for (let i = period + 1; i < closes.length; i++) {
+        const diff = closes[i] - closes[i - 1];
+        avgGain = (avgGain * (period - 1) + (diff > 0 ? diff : 0)) / period;
+        avgLoss = (avgLoss * (period - 1) + (diff < 0 ? -diff : 0)) / period;
+      }
+      return avgLoss === 0 ? 100 : 100 - (100 / (1 + avgGain / avgLoss));
+    }
+
+    async function runAutoAnalysis() {
+      const timeEl = document.getElementById('signalTime');
+      const reasonEl = document.getElementById('signalReason');
+      const badgeEl = document.getElementById('signalBadge');
+      const autoSend = document.getElementById('autoSendToggle').checked;
+
+      try {
+        timeEl.textContent = `កំពុងវិភាគ (${currentApiTF})...`;
+        const res = await fetch(`https://api.binance.com/api/v3/klines?symbol=PAXGUSDT&interval=${currentApiTF}&limit=250`);
+        if (!res.ok) throw new Error('API Error');
+        const klines = await res.json();
+        const closes = klines.map(k => parseFloat(k[4]));
+
+        const price = closes[closes.length - 1];
+        const ema20 = calcEMA(closes, 20);
+        const ema50 = calcEMA(closes, 50);
+        const ema200 = calcEMA(closes, 200);
+        const rsi = calcRSI(closes, 14);
+
+        document.getElementById('valPrice').textContent = '$' + price.toFixed(2);
+        document.getElementById('valEma20').textContent = ema20.toFixed(2);
+        document.getElementById('valEma50').textContent = ema50.toFixed(2);
+        document.getElementById('valEma200').textContent = ema200.toFixed(2);
+        document.getElementById('valRsi').textContent = rsi.toFixed(1);
+        document.getElementById('entryPrice').value = price.toFixed(2);
+
+        let signal = 'WAIT';
+        let reason = 'ទីផ្សារ Sideway ឬលក្ខខណ្ឌមិនទាន់ស្របគ្នា';
+
+        if (price > ema200 && ema20 > ema50 && rsi >= 45 && rsi <= 70) {
+          signal = 'BUY';
+          reason = 'Uptrend: តម្លៃ > EMA200, EMA20 > EMA50 និង RSI កំពុងមានកម្លាំងទិញ';
+        } else if (price < ema200 && ema20 < ema50 && rsi <= 55 && rsi >= 30) {
+          signal = 'SELL';
+          reason = 'Downtrend: តម្លៃ < EMA200, EMA20 < EMA50 និង RSI កំពុងមានកម្លាំងលក់';
+        } else if (rsi > 70) {
+          reason = 'ប្រយ័ត្ន Overbought (RSI > 70) — រង់ចាំតម្លៃកែតម្រូវ';
+        } else if (rsi < 30) {
+          reason = 'ប្រយ័ត្ន Oversold (RSI < 30) — រង់ចាំសញ្ញាត្រឡប់ទិស';
+        }
+
+        badgeEl.textContent = signal;
+        badgeEl.className = 'signal-badge signal-' + signal.toLowerCase();
+        reasonEl.textContent = reason;
+        timeEl.textContent = `Timeframe: ${currentApiTF} • Update ចុងក្រោយ៖ ${new Date().toLocaleTimeString('km-KH')}`;
+
+        // Auto-Send Logic: ផ្ញើតែពេលសញ្ញាប្តូរទៅ BUY ឬ SELL ខុសពីលើកមុន
+        if (autoSend && (signal === 'BUY' || signal === 'SELL') && signal !== lastSentSignal) {
+          lastSentSignal = signal;
+          await sendTelegram(signal, true);
+        } else if (signal === 'WAIT') {
+          lastSentSignal = 'WAIT';
+        }
+      } catch (e) {
+        timeEl.textContent = 'មិនអាចទាញទិន្នន័យ API បានទេ';
+        reasonEl.textContent = 'សូមពិនិត្យអ៊ីនធឺណិត ឬសាកល្បង Refresh ម្តងទៀត';
+        badgeEl.textContent = 'WAIT';
+        badgeEl.className = 'signal-badge signal-wait';
+      }
+    }
+
     document.querySelectorAll('.tf-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
+        currentApiTF = btn.dataset.api;
+        lastSentSignal = 'WAIT'; // Reset ពេលប្តូរ Timeframe
         loadChart(btn.dataset.tf);
+        runAutoAnalysis();
       });
     });
+
+    document.getElementById('refreshSignalBtn').addEventListener('click', runAutoAnalysis);
 
     // Calculator
     const balanceEl = document.getElementById('balance');
@@ -462,55 +499,49 @@
       const riskPct = parseFloat(riskPctEl.value) || 0;
       const slPoints = parseFloat(slPointsEl.value) || 0;
       const rrRatio = parseFloat(rrRatioEl.value) || 0;
-
       const riskAmount = balance * (riskPct / 100);
       const lotSize = slPoints > 0 ? riskAmount / (slPoints * 100) : 0;
-      const profitAmount = riskAmount * rrRatio;
-
       outLot.textContent = lotSize.toFixed(2);
       outRisk.textContent = '$' + riskAmount.toFixed(2);
-      outProfit.textContent = '$' + profitAmount.toFixed(2);
+      outProfit.textContent = '$' + (riskAmount * rrRatio).toFixed(2);
     }
-
     [balanceEl, riskPctEl, slPointsEl, rrRatioEl].forEach(el => el.addEventListener('input', calculateLot));
     calculateLot();
 
     // Checklist
     const checkboxes = document.querySelectorAll('.trade-check');
-    const progressBar = document.getElementById('progressBar');
-    const progressLabel = document.getElementById('progressLabel');
-    const progressPercent = document.getElementById('progressPercent');
-    const statusBadge = document.getElementById('statusBadge');
-
     function updateProgress() {
-      const total = checkboxes.length;
       let checkedCount = 0;
-      checkboxes.forEach((cb) => {
+      checkboxes.forEach(cb => {
         const parent = cb.closest('.check-item');
         if (cb.checked) { checkedCount++; parent.classList.add('done'); }
         else { parent.classList.remove('done'); }
       });
-      const percent = Math.round((checkedCount / total) * 100);
-      progressBar.style.width = percent + '%';
-      progressLabel.textContent = `បានបំពេញ៖ ${checkedCount} / ${total}`;
-      progressPercent.textContent = `${percent}%`;
-      statusBadge.classList.toggle('ready', checkedCount === total);
+      const pct = Math.round((checkedCount / checkboxes.length) * 100);
+      document.getElementById('progressBar').style.width = pct + '%';
+      document.getElementById('progressLabel').textContent = `បានបំពេញ៖ ${checkedCount} / ${checkboxes.length}`;
+      document.getElementById('progressPercent').textContent = `${pct}%`;
+      document.getElementById('statusBadge').classList.toggle('ready', checkedCount === checkboxes.length);
     }
-
     checkboxes.forEach(cb => cb.addEventListener('change', updateProgress));
     document.getElementById('resetBtn').addEventListener('click', () => {
       checkboxes.forEach(cb => cb.checked = false);
       updateProgress();
     });
 
-    // Telegram Config & Sender
+    // Telegram Sender
     const tgTokenEl = document.getElementById('tgToken');
     const tgChatIdEl = document.getElementById('tgChatId');
     const tgStatus = document.getElementById('tgStatus');
+    const autoSendToggle = document.getElementById('autoSendToggle');
 
-    // Load saved credentials from browser localStorage
     if (localStorage.getItem('xau_tg_token')) tgTokenEl.value = localStorage.getItem('xau_tg_token');
     if (localStorage.getItem('xau_tg_chat')) tgChatIdEl.value = localStorage.getItem('xau_tg_chat');
+    if (localStorage.getItem('xau_auto_send') === '1') autoSendToggle.checked = true;
+
+    autoSendToggle.addEventListener('change', () => {
+      localStorage.setItem('xau_auto_send', autoSendToggle.checked ? '1' : '0');
+    });
 
     function showTgStatus(msg, isOk) {
       tgStatus.textContent = msg;
@@ -520,42 +551,32 @@
     function saveTgConfig() {
       localStorage.setItem('xau_tg_token', tgTokenEl.value.trim());
       localStorage.setItem('xau_tg_chat', tgChatIdEl.value.trim());
-      showTgStatus('✅ បានរក្សាទុក Bot Token និង Chat ID ក្នុងទូរស័ព្ទ/កម្មវិធីរុករករួចរាល់។', true);
+      showTgStatus('✅ បានរក្សាទុក Token និង Chat ID រួចរាល់។', true);
     }
 
-    async function sendTelegram(direction) {
+    async function sendTelegram(direction, isAuto) {
       const token = tgTokenEl.value.trim();
       const chatId = tgChatIdEl.value.trim();
-      if (!token || !chatId) {
-        showTgStatus('⚠️ សូមបញ្ចូល Telegram Bot Token និង Chat ID ជាមុនសិន!', false);
-        return;
-      }
+      if (!token || !chatId) return showTgStatus('⚠️ សូមបញ្ចូល Token និង Chat ID ជាមុនសិន!', false);
 
       const entry = parseFloat(document.getElementById('entryPrice').value) || 0;
       const slDist = parseFloat(slPointsEl.value) || 0;
       const rr = parseFloat(rrRatioEl.value) || 2;
-      const note = document.getElementById('tgNote').value.trim() || '-';
-
-      let slText = slDist + ' USD', tpText = (slDist * rr).toFixed(2) + ' USD';
-      if (entry > 0) {
-        const slPrice = direction === 'BUY' ? (entry - slDist) : (entry + slDist);
-        const tpPrice = direction === 'BUY' ? (entry + slDist * rr) : (entry - slDist * rr);
-        slText = `${slPrice.toFixed(2)} (-$${slDist})`;
-        tpText = `${tpPrice.toFixed(2)} (+$${(slDist * rr).toFixed(2)})`;
-      }
-
-      const checkedCount = document.querySelectorAll('.trade-check:checked').length;
+      const note = document.getElementById('tgNote').value.trim() || document.getElementById('signalReason').textContent;
+      const slPrice = direction === 'BUY' ? entry - slDist : entry + slDist;
+      const tpPrice = direction === 'BUY' ? entry + slDist * rr : entry - slDist * rr;
       const icon = direction === 'BUY' ? '🟢 BUY' : '🔴 SELL';
+      const prefix = isAuto ? '🤖 [AUTO] ' : '';
 
       const text = [
-        `📊 *XAU/USD SIGNAL — ${icon}*`,
-        `⏱ Timeframe: ${currentTF}`,
-        `💰 Entry: ${entry > 0 ? entry.toFixed(2) : 'Market Price'}`,
-        `🛑 SL: ${slText}`,
-        `🎯 TP: ${tpText}`,
-        `📦 Lot Size: ${outLot.textContent} (Risk: ${outRisk.textContent} | Reward: ${outProfit.textContent})`,
-        `✅ Checklist: ${checkedCount}/${checkboxes.length}`,
-        `📝 Note: ${note}`
+        `${prefix}📊 *XAU/USD SIGNAL — ${icon}*`,
+        `⏱ Timeframe: ${currentApiTF}`,
+        `💰 Entry: ${entry > 0 ? entry.toFixed(2) : 'Market'}`,
+        `🛑 SL: ${entry > 0 ? slPrice.toFixed(2) : slDist + ' USD'}`,
+        `🎯 TP: ${entry > 0 ? tpPrice.toFixed(2) : (slDist * rr).toFixed(2) + ' USD'}`,
+        `📦 Lot Size: ${outLot.textContent} (Risk: ${outRisk.textContent} | TP: ${outProfit.textContent})`,
+        `📈 EMA20: ${document.getElementById('valEma20').textContent} | EMA50: ${document.getElementById('valEma50').textContent} | RSI: ${document.getElementById('valRsi').textContent}`,
+        `📝 ${note}`
       ].join('\n');
 
       try {
@@ -563,18 +584,19 @@
         const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ chat_id: chatId, text: text, parse_mode: 'Markdown' })
+          body: JSON.stringify({ chat_id: chatId, text, parse_mode: 'Markdown' })
         });
         const data = await res.json();
-        if (data.ok) {
-          showTgStatus('✅ បានផ្ញើសញ្ញាចូល Telegram ដោយជោគជ័យ!', true);
-        } else {
-          showTgStatus('❌ បរាជ័យ៖ ' + (data.description || 'ពិនិត្យ Token/Chat ID ឡើងវិញ'), false);
-        }
-      } catch (err) {
-        showTgStatus('❌ មានបញ្ហាតភ្ជាប់អ៊ីនធឺណិត ឬ Token មិនត្រឹមត្រូវ។', false);
+        showTgStatus(data.ok ? `✅ បានផ្ញើសញ្ញា ${direction} ចូល Telegram ជោគជ័យ!` : '❌ ' + (data.description || 'បរាជ័យ'), data.ok);
+      } catch {
+        showTgStatus('❌ មានបញ្ហាតភ្ជាប់អ៊ីនធឺណិត។', false);
       }
     }
+
+    // Init
+    loadChart(currentTF);
+    runAutoAnalysis();
+    setInterval(runAutoAnalysis, 60000);
   </script>
 </body>
 </html>
